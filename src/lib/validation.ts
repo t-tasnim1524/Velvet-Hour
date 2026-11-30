@@ -1,0 +1,173 @@
+import { z } from 'zod';
+import {
+  VOICE_MAX_DURATION_SECONDS,
+  VOICE_MAX_FILE_BYTES,
+} from '@/lib/voice-config';
+
+export const signUpSchema = z
+  .object({
+    fullName: z.string().trim().min(2, 'Please enter your full name').max(80),
+    email: z.string().trim().email('Please enter a valid email address'),
+    password: z
+      .string()
+      .min(8, 'Password must be at least 8 characters')
+      .max(72),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match',
+    path: ['confirmPassword'],
+  });
+
+export const loginSchema = z.object({
+  email: z.string().trim().email('Please enter a valid email address'),
+  password: z.string().min(1, 'Please enter your password'),
+});
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email('Please enter a valid email address'),
+});
+
+export const resetPasswordSchema = z
+  .object({
+    password: z.string().min(8, 'Password must be at least 8 characters').max(72),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match',
+    path: ['confirmPassword'],
+  });
+
+export const onboardingSpaceSchema = z.object({
+  partner1Name: z.string().trim().min(1, 'Your name is required').max(60),
+  partner2Name: z.string().trim().min(1, "Your partner's name is required").max(60),
+  relationshipStartDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Select a valid date'),
+  theme: z.enum([
+    'deep-burgundy',
+    'wine-red',
+    'dusty-rose',
+    'champagne',
+    'midnight-burgundy',
+  ]),
+});
+
+export const memorySchema = z.object({
+  title: z.string().trim().min(1, 'Title is required').max(120),
+  caption: z.string().trim().max(200).default(''),
+  description: z.string().trim().max(4000).default(''),
+  memoryDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Valid memory date is required'),
+  location: z.string().trim().max(150).default(''),
+});
+
+export const letterSchema = z.object({
+  title: z.string().trim().min(1, 'Envelope title is required').max(140),
+  category: z.string().trim().min(1, 'Category is required').max(100),
+  envelopeColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Choose a valid color'),
+  content: z.string().trim().min(1, 'Letter message cannot be empty').max(15000),
+  unlockDate: z.string().nullable().optional(),
+});
+
+export const locationSchema = z.object({
+  title: z.string().trim().min(1, 'Place name is required').max(140),
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
+  visitDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Valid visit date is required'),
+  story: z.string().trim().max(4000).default(''),
+});
+
+export const milestoneSchema = z.object({
+  title: z.string().trim().min(1, 'Milestone title is required').max(140),
+  category: z.enum([
+    'First Meeting',
+    'First Date',
+    'First Trip',
+    'Special Moments',
+    'Anniversaries',
+    'Custom Milestones',
+  ]),
+  milestoneDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Valid date is required'),
+  description: z.string().trim().max(2000).default(''),
+  locationId: z.string().uuid().nullable().optional(),
+});
+
+export const datePlanSchema = z.object({
+  title: z.string().trim().min(1, 'Title is required').max(140),
+  description: z.string().trim().max(2000).default(''),
+  scheduledAt: z.string().min(1, 'Date and time is required'),
+});
+
+export const quizBuilderSchema = z.object({
+  title: z.string().trim().min(2, 'Quiz title is required').max(120),
+  category: z.enum([
+    'How Well Do You Know Me?',
+    'Who Is More Likely To?',
+    'This or That',
+    'Our Favorite Things',
+    'Custom Couple Quiz',
+  ]),
+  description: z.string().trim().max(500).default(''),
+  questions: z
+    .array(
+      z.object({
+        questionText: z.string().trim().min(2, 'Question text is required').max(300),
+        options: z
+          .array(
+            z.object({
+              optionText: z.string().trim().min(1, 'Option cannot be empty').max(150),
+              isCorrect: z.boolean(),
+            })
+          )
+          .min(2, 'At least 2 options required')
+          .max(6),
+      })
+    )
+    .min(1, 'Add at least 1 question')
+    .max(25),
+});
+
+export const voiceUploadInitSchema = z.object({
+  fileName: z.string().trim().min(1, 'File name is required').max(255),
+  mimeType: z.string().trim().max(120).optional().default(''),
+  fileSizeBytes: z
+    .number()
+    .int()
+    .positive('Audio file cannot be empty')
+    .max(
+      VOICE_MAX_FILE_BYTES,
+      `Audio file exceeds ${Math.round(VOICE_MAX_FILE_BYTES / (1024 * 1024))}MB limit`
+    ),
+});
+
+export const voiceRecordingSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(1, 'Please give this recording a title')
+    .max(140, 'Title must be 140 characters or fewer'),
+  message: z
+    .string()
+    .trim()
+    .max(1000, 'Personal message must be 1000 characters or fewer')
+    .default(''),
+  storagePath: z.string().trim().min(3).max(512),
+  mimeType: z.string().trim().min(1).max(120),
+  fileSizeBytes: z
+    .number()
+    .int()
+    .positive()
+    .max(VOICE_MAX_FILE_BYTES),
+  durationSeconds: z
+    .number()
+    .int()
+    .min(0)
+    .max(
+      VOICE_MAX_DURATION_SECONDS,
+      `Recording duration cannot exceed ${Math.round(VOICE_MAX_DURATION_SECONDS / 60)} minutes`
+    ),
+  waveformPeaks: z
+    .array(z.number().min(0).max(1))
+    .max(80)
+    .optional()
+    .default([]),
+  clientUploadId: z.string().trim().min(8).max(100).optional(),
+});

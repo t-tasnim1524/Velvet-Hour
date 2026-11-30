@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.next-dev/
+out/
+.vercel/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+tsconfig.tsbuildinfo
+npm-debug.log*
+.DS_Store
+coverage/

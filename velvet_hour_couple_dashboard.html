@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Couple Dashboard — Velvet Hour</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-burgundy': '#4B0718',
+        'dark-wine': '#360410',
+        'burgundy': '#741F36',
+        'velvet-red': '#8D3048',
+        'dusty-rose': '#D9A6A0',
+        'champagne': '#D8B98B',
+        'warm-cream': '#F2E5D5',
+        'soft-ivory': '#FFF9F2',
+        'surface': '#360410',
+        'on-surface': '#FFF9F2',
+        'surface-container-low': '#4B0718',
+        'surface-container': '#561C27',
+        'surface-container-high': '#600F28',
+        'on-surface-variant': '#F2E5D5',
+        'primary': '#741F36',
+        'on-primary': '#FFF9F2',
+        'primary-container': '#8D3048',
+        'on-primary-container': '#FFF9F2',
+        'secondary': '#D9A6A0',
+        'on-secondary': '#360410',
+        'tertiary': '#D8B98B',
+        'on-tertiary': '#360410',
+        'outline': '#D8B98B',
+        'outline-variant': '#72323D',
+        'error': '#FF897D',
+        'on-error': '#410002',
+        'success': '#A8D5BA',
+        'on-success': '#0E2E1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'quote': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '56px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['28px', { lineHeight: '36px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'quote-md': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-velvet-red selection:text-soft-ivory">
+  <div class="min-h-[1024px] flex bg-gradient-to-br from-dark-wine via-deep-burgundy to-dark-wine relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="drawer-backdrop" class="fixed inset-0 bg-dark-wine/80 backdrop-blur-sm z-30 hidden lg:hidden" onclick="toggleDrawer(false)"></div>
+
+    <!-- SIDEBAR NAVIGATION (Authenticated App Shell) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed lg:sticky top-0 left-0 z-40 min-h-[1024px] w-72 shrink-0 bg-dark-wine/95 lg:bg-dark-wine/80 backdrop-blur-md border-r border-champagne/20 flex flex-col justify-between p-gutter-lg -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-3 pb-4 border-b border-champagne/15">
+          <a href="#home" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-champagne shrink-0">
+              <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"></circle>
+              <path d="M21.5 9.5C16.8 10.2 13.5 14.3 13.5 19C13.5 23.7 16.8 27.8 21.5 28.5C15.9 29.1 10.8 24.8 10.8 19C10.8 13.2 15.9 8.9 21.5 9.5Z" fill="currentColor" fill-opacity="0.9"></path>
+              <path d="M22.5 14.5L25 22L27.5 14.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-body-lg text-soft-ivory leading-tight" data-design-text-token="body-lg">Velvet Hour</span>
+              <span class="font-quote italic text-body-sm text-champagne/80 leading-tight" data-design-text-token="body-sm">Private Sanctuary</span>
+            </div>
+          </a>
+          <button type="button" aria-label="Close navigation" onclick="toggleDrawer(false)" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full text-champagne hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Nav Links -->
+        <nav class="flex flex-col gap-1">
+          <a href="#home" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-gradient-to-r from-velvet-red/80 to-burgundy/60 border border-champagne/35 text-soft-ivory shadow-sm">
+            <span class="material-symbols-outlined text-champagne text-[20px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#memory-book" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-warm-cream/85 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-champagne/80 text-[20px]" aria-hidden="true">auto_stories</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Our Memory Book</span>
+          </a>
+          <a href="#date-night" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-warm-cream/85 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-champagne/80 text-[20px]" aria-hidden="true">movie</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Virtual Date Night</span>
+          </a>
+          <a href="#open-when" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded text-warm-cream/85 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-champagne/80 text-[20px]" aria-hidden="true">mail</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Open When...</span>
+            </span>
+            <span class="rounded-full bg-velvet-red px-2 py-0.5 font-label text-label-sm text-soft-ivory tabular-nums" data-design-text-token="label-sm">4</span>
+          </a>
+          <a href="#journey" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-warm-cream/85 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-champagne/80 text-[20px]" aria-hidden="true">explore</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Our Journey</span>
+          </a>
+          <a href="#quiz-zone" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-warm-cream/85 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-champagne/80 text-[20px]" aria-hidden="true">quiz</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Quiz Zone</span>
+          </a>
+        </nav>
+
+        <!-- Secondary Nav Links -->
+        <div class="pt-4 border-t border-champagne/15 flex flex-col gap-1">
+          <span class="px-3.5 pb-1 font-label text-label-sm text-champagne/70 uppercase tracking-widest" data-design-text-token="label-sm">Our Space</span>
+          <a href="#our-space" class="flex items-center gap-3 px-3.5 py-2 rounded text-warm-cream/80 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-champagne/75 text-[18px]" aria-hidden="true">favorite</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Our Space</span>
+          </a>
+          <a href="#customize-theme" class="flex items-center gap-3 px-3.5 py-2 rounded text-warm-cream/80 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-champagne/75 text-[18px]" aria-hidden="true">palette</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Customize Theme</span>
+          </a>
+          <a href="#manage-content" class="flex items-center gap-3 px-3.5 py-2 rounded text-warm-cream/80 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-champagne/75 text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Manage Content</span>
+          </a>
+          <a href="#invite-partner" class="flex items-center gap-3 px-3.5 py-2 rounded text-warm-cream/80 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-champagne/75 text-[18px]" aria-hidden="true">person_add</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Invite Partner</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3.5 py-2 rounded text-warm-cream/80 hover:bg-surface-container/70 hover:text-soft-ivory transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-champagne/75 text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Couple Profile Footer & Day Counter -->
+      <div class="pt-4 border-t border-champagne/15 flex flex-col gap-3">
+        <div class="rounded-md bg-surface-container/80 border border-champagne/25 p-3 flex items-center gap-3">
+          <div class="flex -space-x-2 shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJBPTcMWXFdh_5cPfS7s813srl-IcRZuVintbLzHjMO6bTL2mRbl9IqfLxsMtFC_CL0lfIHxIOU-MgzMtsKK6zpPKbbC2fZXUyIV1l27K0ZbGpN03ZOQ1irKwDZUBKnk6uzcKQ_VCKuZjsUrXwQLBk1MLWH_Lr6jdP_xLfmKkOwaWj7XCaXqrr_ZCtDT0KCg8qShXVifY7d3Eo6r_6zgOXSX1UUikZn0TvWStm7N8_y8y5nZ4lbw" alt="Tasnim" class="w-9 h-9 rounded-full object-cover border-2 border-champagne/70">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwSah_1j3cc1Qeak3YCTVuE3otFochu1uLgEJgPtKWSPneoTzjYn7xn7Swmk6kasr3dNG811vi4oyE6KYQz8KgC-I56LFPI2hQN-QH95WY0aTTyWkm1qPQ6b2Yt2ilvXR6z80iJAk240wJ5zhFdg_tEEwgGI_aM00fj4NwZz-k4GU2tZFJxIgFOzsy-YzD_dMSCr2z1JdcXNxDRmA4KcZIsYbrhN64k-ng16f01pY1gjxQWwCN" alt="Alinur" class="w-9 h-9 rounded-full object-cover border-2 border-champagne/70">
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-headline text-label-lg text-soft-ivory" data-design-text-token="label-lg">Tasnim ♡ Alinur</span>
+            <span class="font-body text-label-sm text-champagne tabular-nums" data-design-text-token="label-sm">1,096 days together</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Mobile Top Bar -->
+      <header class="lg:hidden sticky top-0 z-20 flex items-center justify-between px-gutter-md py-3 bg-dark-wine/90 backdrop-blur-md border-b border-champagne/20">
+        <button type="button" aria-label="Open navigation" onclick="toggleDrawer(true)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container/80 text-champagne border border-champagne/25">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+        <span class="font-headline text-body-lg text-soft-ivory" data-design-text-token="body-lg">Velvet Hour</span>
+        <span class="font-label text-label-sm text-champagne tabular-nums" data-design-text-token="label-sm">1,096d</span>
+      </header>
+
+      <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-8">
+
+        <!-- TOP COUPLE HERO BANNER -->
+        <section aria-label="Couple welcome" class="relative rounded-xl overflow-hidden border border-champagne/25 bg-gradient-to-r from-surface-container via-deep-burgundy to-surface-container-low p-gutter-lg md:p-gutter-xl shadow-2xl shadow-dark-wine/70">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+              <!-- Couple Avatars -->
+              <div class="flex -space-x-3 shrink-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-16 h-16 rounded-full overflow-hidden border-2 border-champagne shadow-lg shadow-dark-wine">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJBPTcMWXFdh_5cPfS7s813srl-IcRZuVintbLzHjMO6bTL2mRbl9IqfLxsMtFC_CL0lfIHxIOU-MgzMtsKK6zpPKbbC2fZXUyIV1l27K0ZbGpN03ZOQ1irKwDZUBKnk6uzcKQ_VCKuZjsUrXwQLBk1MLWH_Lr6jdP_xLfmKkOwaWj7XCaXqrr_ZCtDT0KCg8qShXVifY7d3Eo6r_6zgOXSX1UUikZn0TvWStm7N8_y8y5nZ4lbw" alt="Tasnim portrait" class="w-full h-full object-cover">
+                </div>
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-16 h-16 rounded-full overflow-hidden border-2 border-champagne shadow-lg shadow-dark-wine">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwSah_1j3cc1Qeak3YCTVuE3otFochu1uLgEJgPtKWSPneoTzjYn7xn7Swmk6kasr3dNG811vi4oyE6KYQz8KgC-I56LFPI2hQN-QH95WY0aTTyWkm1qPQ6b2Yt2ilvXR6z80iJAk240wJ5zhFdg_tEEwgGI_aM00fj4NwZz-k4GU2tZFJxIgFOzsy-YzD_dMSCr2z1JdcXNxDRmA4KcZIsYbrhN64k-ng16f01pY1gjxQWwCN" alt="Alinur portrait" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <span class="font-quote italic text-quote-md text-champagne" data-design-text-token="quote-md">Welcome to Velvet Hour.</span>
+                <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-soft-ivory" data-design-text-token="headline-lg">Tasnim ♡ Alinur</h1>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <span class="font-body text-body-sm text-warm-cream/80" data-design-text-token="body-sm">Since October 14, 2023</span>
+                  <span class="text-champagne/50" aria-hidden="true">•</span>
+                  <span class="font-label text-label-md text-champagne tabular-nums" data-design-text-token="label-md">Together for 1,096 days</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- COMPONENT: button-with-icon -->
+              <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-velvet-red to-burgundy px-5 py-2.5 text-on-primary border border-champagne/35 shadow-md shadow-dark-wine/60 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-champagne/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Memory</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD 2-COLUMN EDITORIAL GRID (Main Modules + Right Widgets) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+
+          <!-- LEFT / MAIN CONTENT CARDS (8 columns on xl) -->
+          <div class="xl:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+            <!-- A. OUR MEMORY BOOK -->
+            <article class="md:col-span-2 rounded-lg bg-surface-container/70 backdrop-blur-md border border-champagne/25 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col justify-between gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                <div class="sm:col-span-7 flex flex-col gap-3">
+                  <header class="flex items-center justify-between">
+                    <div>
+                      <h2 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Our Memory Book</h2>
+                      <p class="font-body text-body-sm text-champagne tabular-nums" data-design-text-token="body-sm">48 preserved memories</p>
+                    </div>
+                    <span class="material-symbols-outlined text-champagne text-[22px]" aria-hidden="true">auto_stories</span>
+                  </header>
+                  <p class="font-body text-body-md text-warm-cream/90 text-pretty" data-design-text-token="body-md">
+                    Recent: <strong class="font-medium text-soft-ivory">Autumn in Kyoto</strong> — Lanterns along the river walk and warm matcha after the rain cleared.
+                  </p>
+                </div>
+                <div class="sm:col-span-5 grid grid-cols-2 gap-3">
+                  <figure class="bg-warm-cream p-1.5 pb-3 rounded-sm shadow-lg -rotate-2">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYLHICqhQdSNbi-lE_pam3YfzmQXtrGtYqkYIVrkwwfuwjMBjpWPPj7sc7y_ofDnkIQJslG1IjEpGniM6ZjmBYQLwa71q5uqvUCNR1A4b-8OZPKZTOOv9SwzHchImuhoOZegimCIlj--gXCdgLyBcXr8Ws9TE83sEqd3sWez6pR2FLQfDfHbZysCzwQv7vyeS-CWTpPw-l6_cUhFyfNFNNBdd8TeSS7Hnv4bZF2I2j-4MGsi1f54bogc6JTUEFSQ" alt="Autumn in Kyoto" class="w-full h-24 object-cover rounded-sm">
+                    <figcaption class="font-quote italic text-label-sm text-dark-wine text-center pt-1" data-design-text-token="label-sm">Kyoto</figcaption>
+                  </figure>
+                  <figure class="bg-warm-cream p-1.5 pb-3 rounded-sm shadow-lg rotate-2">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3-Xp_YUCEzH663URZFOHuloyZX6_yQPz0zW5N2Bz_T9p_yZoHjTbukxuvoDTRZ75gS9zQrs-2bPxT8sRKoXgSSbx9e_Axe_OiVHfsZuodZWPmvBhcth7jmR6IMVHt2jScsvJ_8l96ghO526wc2zd-68qwUq4UBks664MoJfjyK-1iDQ8jpaszdKscrCcdq4GEEn3zIxfWXq568uePApNBHDfH-QkugXkEBXL_iVoBmoWJHNQuG-f1BOqmvL3N9M8" alt="Paris evening" class="w-full h-24 object-cover rounded-sm">
+                    <figcaption class="font-quote italic text-label-sm text-dark-wine text-center pt-1" data-design-text-token="label-sm">Paris</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-champagne/15 flex items-center justify-between">
+                <span class="font-quote italic text-quote-md text-dusty-rose" data-design-text-token="quote-md">Updated 2 days ago</span>
+                <a href="#memory-book" class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-velvet-red to-burgundy px-5 py-2 text-on-primary border border-champagne/30 font-label text-label-lg hover:border-champagne/65 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Open Book</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- B. OPEN WHEN... -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container/70 backdrop-blur-md border border-champagne/25 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col justify-between gap-5 h-full">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-center justify-between">
+                  <div>
+                    <h2 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Open When...</h2>
+                    <p class="font-body text-body-sm text-champagne tabular-nums" data-design-text-token="body-sm">4 unopened letters</p>
+                  </div>
+                  <span class="material-symbols-outlined text-champagne text-[22px]" aria-hidden="true">mail</span>
+                </header>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHUC9JO74Xd_9PeaaBOCETQreZzi_bqE_OMXngdu2mMRYDeeWHM0EpOd6O81nebfJl7GtcCcHvK3WxRhr9D4T0vS76Lmzc55f3IooeNz-B1uvtsHonfGV9X31DN9wjNzDb1m6qursuu_564lHoddkKxEjheMDWyGwF4JlITQYUNJgekqBelORBpAdbK-PWIylk87XP1ymXHoxllPpVuwpyFBgPIOapZAqjPy6lvKE6Y22qkrApwffrRg" alt="Sealed wax envelope" class="w-full h-36 object-cover rounded">
+                <p class="font-body text-body-md text-warm-cream/85 text-pretty" data-design-text-token="body-md">
+                  Next sealed letter: <span class="text-soft-ivory font-medium">“Open when you miss me”</span> — unlocked &amp; ready to read.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-champagne/15 flex items-center justify-between">
+                <span class="font-label text-label-sm text-dusty-rose" data-design-text-token="label-sm">1 date-locked</span>
+                <a href="#open-when" class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-velvet-red to-burgundy px-4 py-2 text-on-primary border border-champagne/30 font-label text-label-lg hover:border-champagne/65 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Create Letter</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- C. OUR JOURNEY -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container/70 backdrop-blur-md border border-champagne/25 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col justify-between gap-5 h-full">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-center justify-between">
+                  <div>
+                    <h2 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Our Journey</h2>
+                    <p class="font-body text-body-sm text-champagne tabular-nums" data-design-text-token="body-sm">14 pinned places</p>
+                  </div>
+                  <span class="material-symbols-outlined text-champagne text-[22px]" aria-hidden="true">explore</span>
+                </header>
+                <div class="w-full h-36 rounded bg-deep-burgundy border border-champagne/20 relative overflow-hidden flex items-center justify-center p-4">
+                  <div class="flex items-center gap-6">
+                    <div class="flex flex-col items-center gap-1">
+                      <span class="material-symbols-outlined text-champagne text-[24px]" aria-hidden="true">location_on</span>
+                      <span class="font-label text-label-sm text-warm-cream/85" data-design-text-token="label-sm">First Café</span>
+                    </div>
+                    <div class="w-12 h-px border-t border-dashed border-champagne/50"></div>
+                    <div class="flex flex-col items-center gap-1">
+                      <span class="material-symbols-outlined text-dusty-rose text-[24px]" aria-hidden="true">favorite</span>
+                      <span class="font-label text-label-sm text-warm-cream/85" data-design-text-token="label-sm">Big Sur</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="font-body text-body-md text-warm-cream/85 text-pretty" data-design-text-token="body-md">
+                  Latest milestone: <span class="text-soft-ivory font-medium">3rd Year Coastal Roadtrip</span>.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-champagne/15 flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-dusty-rose" data-design-text-token="label-sm">6 cities</span>
+                <a href="#journey" class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-velvet-red to-burgundy px-4 py-2 text-on-primary border border-champagne/30 font-label text-label-lg hover:border-champagne/65 transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-lg">Explore Map</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- D. VIRTUAL DATE NIGHT -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container/70 backdrop-blur-md border border-champagne/25 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col justify-between gap-5 h-full">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-center justify-between">
+                  <div>
+                    <h2 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Date Night</h2>
+                    <p class="font-body text-body-sm text-champagne" data-design-text-token="body-sm">Movie night &amp; wheel</p>
+                  </div>
+                  <span class="material-symbols-outlined text-champagne text-[22px]" aria-hidden="true">movie</span>
+                </header>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEzJB90-OnY3o8fdJLynfoV9CSHJKWSlQ9jI12D_zim0U5oUuyaFXtN0EwxNAjqtqSBvGklFfm8NChAOAei3vFsI501eHXsv9wWRcUeMBj_aoGwJgVDEcjjGsYJy2_Qq0qHs-JmUgzwSIqaS8t0sN31NohyiF74b9BsBawYgxtpQl817vyHigrpblQzvi2XWJwTPuF38PyEnPqLJwtwxyKYV-qFa28HVdfjIw9p8R3CDFZOux9F2G44sk" alt="Cozy virtual movie night" class="w-full h-36 object-cover rounded">
+                <p class="font-body text-body-md text-warm-cream/85 text-pretty" data-design-text-token="body-md">
+                  Tonight’s idea: <span class="text-soft-ivory font-medium">Candlelit jazz &amp; homemade tiramisu</span>.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-champagne/15 flex items-center justify-between">
+                <span class="font-label text-label-sm text-dusty-rose" data-design-text-token="label-sm">Partner online</span>
+                <a href="#date-night" class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-velvet-red to-burgundy px-4 py-2 text-on-primary border border-champagne/30 font-label text-label-lg hover:border-champagne/65 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Start a Date</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- E. QUIZ ZONE -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container/70 backdrop-blur-md border border-champagne/25 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col justify-between gap-5 h-full">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-center justify-between">
+                  <div>
+                    <h2 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Quiz Zone</h2>
+                    <p class="font-body text-body-sm text-champagne tabular-nums" data-design-text-token="body-sm">98% Soulmate Level</p>
+                  </div>
+                  <span class="material-symbols-outlined text-champagne text-[22px]" aria-hidden="true">quiz</span>
+                </header>
+                <div class="w-full h-36 rounded bg-deep-burgundy border border-champagne/20 flex flex-col items-center justify-center gap-1 p-4">
+                  <span class="font-display text-display-md-mobile md:text-display-md text-champagne tabular-nums" data-design-text-token="display-md">98%</span>
+                  <span class="font-quote italic text-quote-md text-warm-cream/90" data-design-text-token="quote-md">“How Well Do You Know Me?”</span>
+                </div>
+                <p class="font-body text-body-md text-warm-cream/85 text-pretty" data-design-text-token="body-md">
+                  You both matched 19 out of 20 answers on your last Friday night session.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-champagne/15 flex items-center justify-between">
+                <span class="font-label text-label-sm text-dusty-rose" data-design-text-token="label-sm">5 categories</span>
+                <a href="#quiz-zone" class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-velvet-red to-burgundy px-4 py-2 text-on-primary border border-champagne/30 font-label text-label-lg hover:border-champagne/65 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Play Quiz</span>
+                </a>
+              </footer>
+            </article>
+
+          </div>
+
+          <!-- RIGHT-SIDE WIDGETS (4 columns on xl) -->
+          <aside class="xl:col-span-4 flex flex-col gap-6">
+
+            <!-- Quick Actions Widget -->
+            <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container/65 backdrop-blur-md border border-champagne/20 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Quick Actions</h2>
+              <div class="grid grid-cols-2 gap-3">
+                <a href="#add-memory" class="flex flex-col items-start gap-2 rounded bg-surface-container-low/80 border border-champagne/20 p-3 hover:border-champagne/55 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-champagne text-[20px]" aria-hidden="true">auto_stories</span>
+                  <span class="font-label text-label-md text-soft-ivory" data-design-text-token="label-md">New Memory</span>
+                </a>
+                <a href="#write-letter" class="flex flex-col items-start gap-2 rounded bg-surface-container-low/80 border border-champagne/20 p-3 hover:border-champagne/55 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-champagne text-[20px]" aria-hidden="true">mail</span>
+                  <span class="font-label text-label-md text-soft-ivory" data-design-text-token="label-md">Write Letter</span>
+                </a>
+                <a href="#plan-date" class="flex flex-col items-start gap-2 rounded bg-surface-container-low/80 border border-champagne/20 p-3 hover:border-champagne/55 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-champagne text-[20px]" aria-hidden="true">calendar_month</span>
+                  <span class="font-label text-label-md text-soft-ivory" data-design-text-token="label-md">Plan Date</span>
+                </a>
+                <a href="#pin-place" class="flex flex-col items-start gap-2 rounded bg-surface-container-low/80 border border-champagne/20 p-3 hover:border-champagne/55 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-champagne text-[20px]" aria-hidden="true">location_on</span>
+                  <span class="font-label text-label-md text-soft-ivory" data-design-text-token="label-md">Pin Place</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- Upcoming Anniversary Widget -->
+            <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container/65 backdrop-blur-md border border-champagne/20 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-champagne uppercase tracking-widest" data-design-text-token="label-sm">Upcoming Anniversary</span>
+                <span class="material-symbols-outlined text-champagne text-[20px]" aria-hidden="true">auto_awesome</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">4th Year Together</h3>
+              <p class="font-body text-body-sm text-warm-cream/85" data-design-text-token="body-sm">October 14, 2027 • 319 days away</p>
+              <div class="pt-2 border-t border-champagne/15 flex items-center justify-between gap-2">
+                <span class="font-quote italic text-quote-md text-champagne" data-design-text-token="quote-md">Countdown</span>
+                <a href="#date-night" class="font-label text-label-md text-soft-ivory hover:text-champagne transition-colors shrink-0" data-design-text-token="label-md">Plan Date →</a>
+              </div>
+            </section>
+
+            <!-- Recent Activities Widget -->
+            <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container/65 backdrop-blur-md border border-champagne/20 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Recent Activities</h2>
+              <ul class="flex flex-col gap-3">
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-champagne text-[18px] pt-0.5" aria-hidden="true">auto_stories</span>
+                  <div class="flex flex-col">
+                    <span class="font-body text-body-sm text-soft-ivory" data-design-text-token="body-sm">Alinur added “Autumn in Kyoto”</span>
+                    <span class="font-label text-label-sm text-warm-cream/60" data-design-text-token="label-sm">2 days ago</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-dusty-rose text-[18px] pt-0.5" aria-hidden="true">mail</span>
+                  <div class="flex flex-col">
+                    <span class="font-body text-body-sm text-soft-ivory" data-design-text-token="body-sm">Tasnim sealed a new letter</span>
+                    <span class="font-label text-label-sm text-warm-cream/60" data-design-text-token="label-sm">5 days ago</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-champagne text-[18px] pt-0.5" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col">
+                    <span class="font-body text-body-sm text-soft-ivory" data-design-text-token="body-sm">Completed “This or That” quiz</span>
+                    <span class="font-label text-label-sm text-warm-cream/60" data-design-text-token="label-sm">Last Friday</span>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Couple Settings & Invite Partner Quick Card -->
+            <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container/65 backdrop-blur-md border border-champagne/20 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Couple Space</h2>
+              <p class="font-body text-body-sm text-warm-cream/80" data-design-text-token="body-sm">Both partners are connected. Manage your shared theme, privacy, or invitation link anytime.</p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <a href="#settings" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-low border border-champagne/30 px-4 py-1.5 font-label text-label-md text-warm-cream hover:border-champagne/65 transition-colors" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">settings</span>
+                  <span>Couple Settings</span>
+                </a>
+                <a href="#invite-partner" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-low border border-champagne/30 px-4 py-1.5 font-label text-label-md text-champagne hover:border-champagne/65 transition-colors" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+                  <span>Invite Partner</span>
+                </a>
+              </div>
+            </section>
+
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleDrawer(open) {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('drawer-backdrop');
+      if (!sidebar || !backdrop) return;
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

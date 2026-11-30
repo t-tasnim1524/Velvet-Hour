@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velvet Hour — A little world, made for two.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-burgundy': '#4B0718',
+        'dark-wine': '#360410',
+        'burgundy': '#741F36',
+        'velvet-red': '#8D3048',
+        'dusty-rose': '#D9A6A0',
+        'champagne': '#D8B98B',
+        'warm-cream': '#F2E5D5',
+        'soft-ivory': '#FFF9F2',
+        'surface': '#360410',
+        'on-surface': '#FFF9F2',
+        'surface-container-low': '#4B0718',
+        'surface-container': '#561C27',
+        'surface-container-high': '#600F28',
+        'on-surface-variant': '#F2E5D5',
+        'primary': '#741F36',
+        'on-primary': '#FFF9F2',
+        'primary-container': '#8D3048',
+        'on-primary-container': '#FFF9F2',
+        'secondary': '#D9A6A0',
+        'on-secondary': '#360410',
+        'tertiary': '#D8B98B',
+        'on-tertiary': '#360410',
+        'outline': '#D8B98B',
+        'outline-variant': '#72323D',
+        'error': '#FF897D',
+        'on-error': '#410002',
+        'success': '#A8D5BA',
+        'on-success': '#0E2E1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'quote': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '56px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['28px', { lineHeight: '36px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'quote-md': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(-2deg); }
+    }
+    @keyframes floatSlowAlt {
+      0%, 100% { transform: translateY(0px) rotate(4deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+    .polaroid-float-a { animation: floatSlow 7s ease-in-out infinite; }
+    .polaroid-float-b { animation: floatSlowAlt 8.5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .polaroid-float-a, .polaroid-float-b { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-velvet-red selection:text-soft-ivory">
+  <div class="min-h-[1024px] flex flex-col bg-gradient-to-b from-dark-wine via-deep-burgundy to-dark-wine relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Ambient Candlelight Glows -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-velvet-red/20 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-champagne/10 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-burgundy/25 blur-3xl"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="relative z-20 w-full border-b border-champagne/15 bg-dark-wine/75 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-4 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded">
+          <!-- Custom Crescent Moon & VH Monogram -->
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-champagne shrink-0">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"></circle>
+            <path d="M21.5 9.5C16.8 10.2 13.5 14.3 13.5 19C13.5 23.7 16.8 27.8 21.5 28.5C15.9 29.1 10.8 24.8 10.8 19C10.8 13.2 15.9 8.9 21.5 9.5Z" fill="currentColor" fill-opacity="0.9"></path>
+            <path d="M22.5 14.5L25 22L27.5 14.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-body-lg text-soft-ivory tracking-wide leading-tight" data-design-text-token="body-lg">Velvet Hour</span>
+            <span class="font-quote italic text-body-sm text-champagne/85 leading-tight" data-design-text-token="body-sm">Made for two</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+          <a href="#story" class="font-label text-label-lg text-warm-cream/85 hover:text-champagne transition-colors duration-state-change" data-design-text-token="label-lg">The Story</a>
+          <a href="#memories" class="font-label text-label-lg text-warm-cream/85 hover:text-champagne transition-colors duration-state-change" data-design-text-token="label-lg">Memories</a>
+          <a href="#letters" class="font-label text-label-lg text-warm-cream/85 hover:text-champagne transition-colors duration-state-change" data-design-text-token="label-lg">Open When</a>
+          <a href="#date-night" class="font-label text-label-lg text-warm-cream/85 hover:text-champagne transition-colors duration-state-change" data-design-text-token="label-lg">Date Night</a>
+          <a href="#journey" class="font-label text-label-lg text-warm-cream/85 hover:text-champagne transition-colors duration-state-change" data-design-text-token="label-lg">Journey</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="#signin" class="hidden sm:inline-flex font-label text-label-lg text-champagne hover:text-soft-ivory px-4 py-2 transition-colors duration-state-change" data-design-text-token="label-lg">Sign In</a>
+          <a href="#create-space" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-velvet-red to-burgundy px-5 py-2.5 text-on-primary border border-champagne/35 shadow-lg shadow-dark-wine/60 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-champagne/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne shrink-0">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Started</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="relative z-10 flex-1">
+      <!-- HERO SECTION -->
+      <section class="relative max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Editorial Copy -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-6">
+            <div class="inline-flex items-center gap-2 rounded-full bg-surface-container/80 border border-champagne/30 px-4 py-1.5">
+              <span class="material-symbols-outlined text-champagne text-[16px]" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md text-champagne tracking-wider uppercase" data-design-text-token="label-md">Private Couple Sanctuary</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-soft-ivory text-balance" data-design-text-token="display-lg">
+              A little world, made for two.
+            </h1>
+
+            <p class="font-body text-body-lg text-warm-cream/90 max-w-prose text-pretty" data-design-text-token="body-lg">
+              Your memories, letters, adventures and everything that makes your story yours. A quiet, candlelit digital diary crafted exclusively for the two of you.
+            </p>
+
+            <p class="font-quote italic text-quote-md text-champagne" data-design-text-token="quote-md">
+              “Every moment has a place in our story.”
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <a href="#create-space" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-velvet-red to-burgundy px-6 py-3 text-on-primary border border-champagne/40 shadow-xl shadow-dark-wine/70 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-champagne/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Your Space</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#story" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-surface-container/70 px-6 py-3 text-warm-cream border border-champagne/35 backdrop-blur-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-champagne/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore the Experience</span>
+              </a>
+            </div>
+
+            <div class="flex items-center gap-6 pt-4 border-t border-champagne/15 w-full max-w-lg">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-headline text-headline-md text-champagne tabular-nums" data-design-text-token="headline-md">100%</span>
+                <span class="font-body text-body-sm text-warm-cream/75" data-design-text-token="body-sm">Private encrypted space</span>
+              </div>
+              <div class="h-8 w-px bg-champagne/20"></div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-headline text-headline-md text-champagne" data-design-text-token="headline-md">2 Souls</span>
+                <span class="font-body text-body-sm text-warm-cream/75" data-design-text-token="body-sm">Connected by one invite link</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Composition with Floating Polaroids -->
+          <div class="lg:col-span-5 relative flex items-center justify-center min-h-[460px]">
+            <!-- Main Candlelight Frame -->
+            <div class="relative w-full max-w-md rounded-xl overflow-hidden border border-champagne/30 shadow-2xl shadow-dark-wine bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHM-TjLhUEAxzQjWeN1xDhpBS9X5CoS6aU5Gp_lop-q9WmwSYzX7LPbpqGRMSsfFc6pEZvdoL7zP-ai4PQwxC2V-s6GCDiBiX_YJIlHK7CbTUFQlP3ZR8fMbXCLtVVlTFTQvFeE1Ss2FRPgb-qdeg5IFwxePCibwZ9OLPdl6HfBJqKF4h1DwGcf436wSlmWJyS4SZgfKGY8oyfW8-RravyvLEIIvIv0MlQ0jmckb716dpTAWmkO2z_BGZq_RgUI3HX" alt="Couple sharing a quiet candlelit evening together" class="w-full h-96 object-cover opacity-90">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark-wine via-dark-wine/60 to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                <div>
+                  <span class="font-label text-label-sm text-champagne uppercase tracking-widest" data-design-text-token="label-sm">Chapter IV</span>
+                  <p class="font-quote italic text-quote-md text-soft-ivory" data-design-text-token="quote-md">Evening espresso &amp; rain</p>
+                </div>
+                <span class="font-label text-label-md text-warm-cream/90 tabular-nums" data-design-text-token="label-md">Day 1,096</span>
+              </div>
+            </div>
+
+            <!-- Floating Polaroid 1 -->
+            <figure class="polaroid-float-a hidden sm:flex flex-col gap-2 bg-warm-cream p-2.5 pb-4 rounded-sm shadow-2xl shadow-dark-wine/80 border border-champagne/40 w-40 absolute -top-4 -left-4 lg:-left-8">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3-Xp_YUCEzH663URZFOHuloyZX6_yQPz0zW5N2Bz_T9p_yZoHjTbukxuvoDTRZ75gS9zQrs-2bPxT8sRKoXgSSbx9e_Axe_OiVHfsZuodZWPmvBhcth7jmR6IMVHt2jScsvJ_8l96ghO526wc2zd-68qwUq4UBks664MoJfjyK-1iDQ8jpaszdKscrCcdq4GEEn3zIxfWXq568uePApNBHDfH-QkugXkEBXL_iVoBmoWJHNQuG-f1BOqmvL3N9M8" alt="Evening walk under warm streetlamps" class="w-full h-36 object-cover rounded-sm">
+              <figcaption class="font-quote italic text-body-sm text-dark-wine text-center" data-design-text-token="body-sm">Paris, Nov 12</figcaption>
+            </figure>
+
+            <!-- Floating Polaroid 2 -->
+            <figure class="polaroid-float-b hidden sm:flex flex-col gap-2 bg-warm-cream p-2.5 pb-4 rounded-sm shadow-2xl shadow-dark-wine/80 border border-champagne/40 w-40 absolute -bottom-6 -right-2 lg:-right-6">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYLHICqhQdSNbi-lE_pam3YfzmQXtrGtYqkYIVrkwwfuwjMBjpWPPj7sc7y_ofDnkIQJslG1IjEpGniM6ZjmBYQLwa71q5uqvUCNR1A4b-8OZPKZTOOv9SwzHchImuhoOZegimCIlj--gXCdgLyBcXr8Ws9TE83sEqd3sWez6pR2FLQfDfHbZysCzwQv7vyeS-CWTpPw-l6_cUhFyfNFNNBdd8TeSS7Hnv4bZF2I2j-4MGsi1f54bogc6JTUEFSQ" alt="Lanterns and autumn leaves" class="w-full h-36 object-cover rounded-sm">
+              <figcaption class="font-quote italic text-body-sm text-dark-wine text-center" data-design-text-token="body-sm">Kyoto lanterns</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: THE STORY BEGINS -->
+      <section id="story" class="border-t border-champagne/15 bg-deep-burgundy/60 py-section">
+        <div class="max-w-5xl mx-auto px-gutter-lg lg:px-page-margin text-center flex flex-col items-center gap-6">
+          <span class="font-label text-label-md text-champagne uppercase tracking-widest" data-design-text-token="label-md">The Story Begins</span>
+          <h2 class="font-display text-display-md-mobile md:text-display-md text-soft-ivory text-balance" data-design-text-token="display-md">
+            An intimate sanctuary, away from the noise.
+          </h2>
+          <p class="font-body text-body-lg text-warm-cream/85 max-w-2xl text-pretty" data-design-text-token="body-lg">
+            Social feeds fade, and camera rolls bury your favorite evenings. Velvet Hour gives every couple a dedicated private space—part heirloom scrapbook, part letterbox, part shared living room.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: OUR MEMORIES (Scrapbook Preview) -->
+      <section id="memories" class="py-section max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 grid grid-cols-2 gap-6 items-center">
+            <figure class="bg-warm-cream p-3 pb-6 rounded-sm shadow-xl shadow-dark-wine/80 -rotate-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9n78Bu97hrKBHVtaiBMgMpHrg23V1mfPwIS6cYuqMp7ozYOv7MzIL1yec55v29BiA4QGJgScZwxJ_nF7QQn_o0lgqau7PlT-af2zLlVFO_ipHQkDlMFUiQzklIcF8LIR0rQXesN0UUqhyGIoyB5KSnnNUzGjAeGOobbMdFWgviGG6U7ch937Ei04LGmjoewqWEZQfqTuBhKxDf_Wq-RbbijfJUWOSCieSSdrHRwt8lbe7Azf-_5EHS-z4WyktwVk" alt="Coastal cliff at golden hour" class="w-full h-48 object-cover rounded-sm">
+              <figcaption class="font-quote italic text-quote-md text-dark-wine pt-3 text-center" data-design-text-token="quote-md">Big Sur, Golden Hour</figcaption>
+            </figure>
+            <figure class="bg-warm-cream p-3 pb-6 rounded-sm shadow-xl shadow-dark-wine/80 rotate-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3-Xp_YUCEzH663URZFOHuloyZX6_yQPz0zW5N2Bz_T9p_yZoHjTbukxuvoDTRZ75gS9zQrs-2bPxT8sRKoXgSSbx9e_Axe_OiVHfsZuodZWPmvBhcth7jmR6IMVHt2jScsvJ_8l96ghO526wc2zd-68qwUq4UBks664MoJfjyK-1iDQ8jpaszdKscrCcdq4GEEn3zIxfWXq568uePApNBHDfH-QkugXkEBXL_iVoBmoWJHNQuG-f1BOqmvL3N9M8" alt="Cobblestone walk at dusk" class="w-full h-48 object-cover rounded-sm">
+              <figcaption class="font-quote italic text-quote-md text-dark-wine pt-3 text-center" data-design-text-token="quote-md">Midnight Rue Cler</figcaption>
+            </figure>
+          </div>
+          <div class="lg:col-span-6 flex flex-col items-start gap-5">
+            <span class="font-label text-label-md text-champagne uppercase tracking-widest" data-design-text-token="label-md">Our Memory Book</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-soft-ivory text-balance" data-design-text-token="headline-lg">
+              Turn photographs and quiet notes into a living scrapbook.
+            </h2>
+            <p class="font-body text-body-md text-warm-cream/85 max-w-prose text-pretty" data-design-text-token="body-md">
+              Flip through two-page spreads with Polaroid frames, handwritten captions, dates, and locations—or switch to a searchable archive organized by year and season.
+            </p>
+            <a href="#create-space" class="inline-flex items-center gap-2 font-label text-label-lg text-champagne hover:text-soft-ivory transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span>Preview the Memory Book</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: OPEN WHEN... (Letters Preview) -->
+      <section id="letters" class="border-y border-champagne/15 bg-surface-container-low/70 py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 flex flex-col items-start gap-5 order-2 lg:order-1">
+            <span class="font-label text-label-md text-champagne uppercase tracking-widest" data-design-text-token="label-md">Open When...</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-soft-ivory text-balance" data-design-text-token="headline-lg">
+              Wax-sealed letters waiting for the exact moment they are needed.
+            </h2>
+            <p class="font-body text-body-md text-warm-cream/85 max-w-prose text-pretty" data-design-text-token="body-md">
+              Write letters for rainy afternoons, anniversaries, or long-distance nights. Attach voice notes, photographs, and date-locks that keep each envelope sealed until the right day arrives.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <span class="rounded-full bg-surface-container/90 border border-champagne/25 px-4 py-1.5 font-label text-label-md text-warm-cream" data-design-text-token="label-md">Open when you miss me</span>
+              <span class="rounded-full bg-surface-container/90 border border-champagne/25 px-4 py-1.5 font-label text-label-md text-warm-cream" data-design-text-token="label-md">Open on our anniversary</span>
+              <span class="rounded-full bg-surface-container/90 border border-champagne/25 px-4 py-1.5 font-label text-label-md text-warm-cream" data-design-text-token="label-md">Open when you need courage</span>
+            </div>
+          </div>
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="rounded-xl overflow-hidden border border-champagne/30 shadow-2xl shadow-dark-wine bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHUC9JO74Xd_9PeaaBOCETQreZzi_bqE_OMXngdu2mMRYDeeWHM0EpOd6O81nebfJl7GtcCcHvK3WxRhr9D4T0vS76Lmzc55f3IooeNz-B1uvtsHonfGV9X31DN9wjNzDb1m6qursuu_564lHoddkKxEjheMDWyGwF4JlITQYUNJgekqBelORBpAdbK-PWIylk87XP1ymXHoxllPpVuwpyFBgPIOapZAqjPy6lvKE6Y22qkrApwffrRg" alt="Cream paper envelope with deep burgundy wax seal" class="w-full h-80 object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: VIRTUAL DATE NIGHT & OUR JOURNEY & QUIZ PREVIEW -->
+      <section id="date-night" class="py-section max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-col gap-10">
+          <div class="flex flex-col items-center text-center gap-3">
+            <span class="font-label text-label-md text-champagne uppercase tracking-widest" data-design-text-token="label-md">Shared Rituals</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-soft-ivory text-balance" data-design-text-token="headline-lg">
+              Evenings together, milestones mapped, and playful discovery.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- Virtual Date Night Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container/65 backdrop-blur-md border border-champagne/20 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col gap-4 h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEzJB90-OnY3o8fdJLynfoV9CSHJKWSlQ9jI12D_zim0U5oUuyaFXtN0EwxNAjqtqSBvGklFfm8NChAOAei3vFsI501eHXsv9wWRcUeMBj_aoGwJgVDEcjjGsYJy2_Qq0qHs-JmUgzwSIqaS8t0sN31NohyiF74b9BsBawYgxtpQl817vyHigrpblQzvi2XWJwTPuF38PyEnPqLJwtwxyKYV-qFa28HVdfjIw9p8R3CDFZOux9F2G44sk" alt="Cozy virtual movie night setting" class="w-full h-44 object-cover rounded">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Virtual Date Night</h3>
+                <span class="material-symbols-outlined text-champagne text-[20px]" aria-hidden="true">movie</span>
+              </div>
+              <p class="font-body text-body-md text-warm-cream/85 text-pretty" data-design-text-token="body-md">
+                Synchronized cinema, live chat reactions, a spinning date-idea wheel, and shared doodle canvases.
+              </p>
+            </article>
+
+            <!-- Our Journey Card -->
+            <article id="journey" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container/65 backdrop-blur-md border border-champagne/20 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col gap-4 h-full">
+              <div class="w-full h-44 rounded bg-deep-burgundy border border-champagne/20 flex flex-col items-center justify-center gap-2 p-4">
+                <span class="material-symbols-outlined text-champagne text-[32px]" aria-hidden="true">explore</span>
+                <span class="font-quote italic text-quote-md text-warm-cream" data-design-text-token="quote-md">14 places pinned together</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Our Journey</h3>
+                <span class="material-symbols-outlined text-champagne text-[20px]" aria-hidden="true">location_on</span>
+              </div>
+              <p class="font-body text-body-md text-warm-cream/85 text-pretty" data-design-text-token="body-md">
+                Pin every city, café, and milestone along an interactive map and horizontal relationship timeline.
+              </p>
+            </article>
+
+            <!-- Quiz Zone Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container/65 backdrop-blur-md border border-champagne/20 p-gutter-lg shadow-xl shadow-dark-wine/60 flex flex-col gap-4 h-full">
+              <div class="w-full h-44 rounded bg-deep-burgundy border border-champagne/20 flex flex-col items-center justify-center gap-1 p-4">
+                <span class="font-display text-display-md-mobile md:text-display-md text-champagne tabular-nums" data-design-text-token="display-md">98%</span>
+                <span class="font-label text-label-md text-dusty-rose uppercase tracking-widest" data-design-text-token="label-md">Soulmate Level</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-headline-md text-soft-ivory" data-design-text-token="headline-md">Love Is A Little Game</h3>
+                <span class="material-symbols-outlined text-champagne text-[20px]" aria-hidden="true">quiz</span>
+              </div>
+              <p class="font-body text-body-md text-warm-cream/85 text-pretty" data-design-text-token="body-md">
+                Play “How Well Do You Know Me?”, “This or That”, and custom couple quizzes with playful comparisons.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section id="create-space" class="border-t border-champagne/20 bg-gradient-to-b from-deep-burgundy to-dark-wine py-section">
+        <div class="max-w-4xl mx-auto px-gutter-lg lg:px-page-margin text-center flex flex-col items-center gap-6">
+          <span class="font-quote italic text-title-lg text-champagne" data-design-text-token="title-lg">Made for just the two of you.</span>
+          <h2 class="font-display text-display-md-mobile md:text-display-md text-soft-ivory text-balance" data-design-text-token="display-md">
+            Create Your Own Little World
+          </h2>
+          <p class="font-body text-body-lg text-warm-cream/85 max-w-xl text-pretty" data-design-text-token="body-lg">
+            Set up your private Couple Space in under two minutes and invite your partner with a single secret link.
+          </p>
+          <a href="#signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-velvet-red to-burgundy px-6 py-3 text-on-primary border border-champagne/40 shadow-xl shadow-dark-wine/70 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-champagne/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Your Space</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-champagne/15 bg-dark-wine py-10">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-champagne">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"></circle>
+            <path d="M21.5 9.5C16.8 10.2 13.5 14.3 13.5 19C13.5 23.7 16.8 27.8 21.5 28.5C15.9 29.1 10.8 24.8 10.8 19C10.8 13.2 15.9 8.9 21.5 9.5Z" fill="currentColor" fill-opacity="0.9"></path>
+          </svg>
+          <span class="font-headline text-body-md text-soft-ivory" data-design-text-token="body-md">Velvet Hour</span>
+          <span class="font-quote italic text-body-sm text-champagne/80" data-design-text-token="body-sm">— Every moment has a place in our story.</span>
+        </div>
+
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-6">
+          <a href="#story" class="font-body text-body-sm text-warm-cream/75 hover:text-champagne" data-design-text-token="body-sm">Experience</a>
+          <a href="#privacy" class="font-body text-body-sm text-warm-cream/75 hover:text-champagne" data-design-text-token="body-sm">Privacy &amp; Encryption</a>
+          <a href="#terms" class="font-body text-body-sm text-warm-cream/75 hover:text-champagne" data-design-text-token="body-sm">Terms</a>
+        </nav>
+
+        <p class="font-body text-body-sm text-warm-cream/60" data-design-text-token="body-sm">© 2026 Velvet Hour. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

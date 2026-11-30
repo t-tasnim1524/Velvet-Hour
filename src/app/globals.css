@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  /* Candlelit Velvet Wine Palette (Exact Reference Tokens):
+     Dark Wine (#380508), Deep Burgundy (#4A080C), Burgundy (#5D0E12),
+     Surface Card (#591015), Surface High (#6B161C), Velvet Red (#7A161D),
+     Soft Ivory (#FAF6F2), Warm Cream (#EFE3DC), Champagne (#D8B98B), Dusty Rose (#D9C5BE) */
+  --vh-oxblood: #4A080C;
+  --vh-oxblood-soft: #5D0E12;
+  --vh-midnight-plum: #380508;
+  --vh-warm-ivory: #FAF6F2;
+  --vh-soft-ivory: #FAF6F2;
+  --vh-champagne: #D8B98B;
+  --vh-dusty-rose: #D9C5BE;
+
+  /* Canonical Brand Tokens */
+  --vh-deep-burgundy: #4A080C;
+  --vh-burgundy: #5D0E12;
+  --vh-velvet-red: #7A161D;
+  --vh-dark-wine: #380508;
+  --vh-warm-cream: #EFE3DC;
+  --vh-sage: #7A161D;
+  --vh-muted-teal: #4A080C;
+
+  /* Architectural Navigation Rail */
+  --vh-rail-bg: #380508;
+  --vh-rail-card: #4A080C;
+  --vh-rail-border: #7E3236;
+  --vh-rail-text: #FAF6F2;
+  --vh-rail-muted: #E6D5CE;
+
+  /* Dark Wine Surfaces & Luminous Ivory Ink */
+  --vh-surface: #380508;
+  --vh-surface-container-low: #4A080C;
+  --vh-surface-container: #591015;
+  --vh-surface-container-high: #6B161C;
+  --vh-on-surface: #FAF6F2;
+  --vh-on-surface-variant: #E6D5CE;
+  --vh-on-surface-muted: #D9C5BE;
+  --vh-heading: #FAF6F2;
+  --vh-champagne-text: #D8B98B;
+  --vh-sage-text: #D8B98B;
+  --vh-rose-text: #D9C5BE;
+
+  --vh-input-bg: #4A080C;
+  --vh-input-text: #FAF6F2;
+  --vh-input-placeholder: #D9C5BE;
+
+  --vh-primary: #FAF6F2;
+  --vh-on-primary: #380508;
+  --vh-primary-container: #7A161D;
+  --vh-on-primary-container: #FAF6F2;
+  --vh-secondary: #D9C5BE;
+  --vh-on-secondary: #380508;
+  --vh-tertiary: #D8B98B;
+  --vh-on-tertiary: #380508;
+  --vh-outline: #D8B98B;
+  --vh-outline-variant: #7E3236;
+  --vh-error: #FF897D;
+  --vh-success: #A8D5BA;
+
+  /* RGB Channels for Tailwind Opacity Modifiers */
+  --vh-oxblood-rgb: 74 8 12;
+  --vh-oxblood-soft-rgb: 93 14 18;
+  --vh-midnight-plum-rgb: 56 5 8;
+  --vh-deep-burgundy-rgb: 74 8 12;
+  --vh-burgundy-rgb: 93 14 18;
+  --vh-velvet-red-rgb: 122 22 29;
+  --vh-dark-wine-rgb: 56 5 8;
+  --vh-warm-ivory-rgb: 250 246 242;
+  --vh-warm-cream-rgb: 239 227 220;
+  --vh-soft-ivory-rgb: 250 246 242;
+  --vh-champagne-rgb: 216 185 139;
+  --vh-sage-rgb: 122 22 29;
+  --vh-dusty-rose-rgb: 217 197 190;
+  --vh-muted-teal-rgb: 74 8 12;
+
+  --vh-rail-bg-rgb: 56 5 8;
+  --vh-rail-card-rgb: 74 8 12;
+  --vh-rail-border-rgb: 126 50 54;
+  --vh-rail-text-rgb: 250 246 242;
+  --vh-rail-muted-rgb: 230 213 206;
+
+  --vh-surface-rgb: 56 5 8;
+  --vh-surface-container-low-rgb: 74 8 12;
+  --vh-surface-container-rgb: 89 16 21;
+  --vh-surface-container-high-rgb: 107 22 28;
+  --vh-on-surface-rgb: 250 246 242;
+  --vh-on-surface-variant-rgb: 230 213 206;
+  --vh-on-surface-muted-rgb: 217 197 190;
+  --vh-heading-rgb: 250 246 242;
+  --vh-champagne-text-rgb: 216 185 139;
+  --vh-sage-text-rgb: 216 185 139;
+  --vh-rose-text-rgb: 217 197 190;
+
+  --vh-input-bg-rgb: 74 8 12;
+  --vh-input-text-rgb: 250 246 242;
+  --vh-primary-rgb: 250 246 242;
+  --vh-on-primary-rgb: 56 5 8;
+  --vh-primary-container-rgb: 122 22 29;
+  --vh-on-primary-container-rgb: 250 246 242;
+  --vh-secondary-rgb: 217 197 190;
+  --vh-on-secondary-rgb: 56 5 8;
+  --vh-tertiary-rgb: 216 185 139;
+  --vh-on-tertiary-rgb: 56 5 8;
+  --vh-outline-rgb: 216 185 139;
+  --vh-outline-variant-rgb: 126 50 54;
+  --vh-error-rgb: 255 137 125;
+  --vh-success-rgb: 168 213 186;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--vh-surface);
+    color: var(--vh-on-surface);
+    font-family: var(--font-inter), 'Inter', sans-serif;
+  }
+
+  button,
+  a,
+  [role='button'],
+  input,
+  select,
+  textarea,
+  label {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:not(:disabled):active,
+  a[href]:active {
+    opacity: 0.9;
+  }
+
+  [data-nav-pending='true'] {
+    opacity: 0.78;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.paper-ivory),
+  textarea:not(.paper-ivory),
+  select:not(.paper-ivory) {
+    background-color: var(--vh-input-bg);
+    color: var(--vh-input-text);
+    caret-color: var(--vh-champagne);
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.paper-ivory)::placeholder,
+  textarea:not(.paper-ivory)::placeholder {
+    color: var(--vh-input-placeholder);
+  }
+
+  select option {
+    background-color: var(--vh-surface-container);
+    color: var(--vh-on-surface);
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--vh-input-text);
+    -webkit-box-shadow: 0 0 0 1000px var(--vh-input-bg) inset;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: var(--vh-champagne);
+  }
+}
+
+/* Polaroid floating animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+@keyframes floatSlowAlt {
+  0%, 100% {
+    transform: translateY(0px) rotate(4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+.polaroid-float-a {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.polaroid-float-b {
+  animation: floatSlowAlt 8.5s ease-in-out infinite;
+}
+
+/* Warm Ivory editorial paper surface for scrapbook and personal letters */
+.paper-cream {
+  background-color: #EFE3DC;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(250, 246, 242, 0.85) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(216, 185, 139, 0.16) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(250, 246, 242, 0.6) 0%, rgba(239, 227, 220, 0.96) 100%);
+  color: #380508;
+}
+
+.paper-ivory {
+  color-scheme: light;
+  background-color: #FAF6F2;
+  background-image:
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      rgba(74, 8, 12, 0.08) 32px
+    );
+  color: #380508;
+  caret-color: #4A080C;
+}
+
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(216, 185, 139, 0.56),
+    rgba(217, 197, 190, 0.52)
+  );
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(56, 5, 8, 0.28);
+}
+
+/* 3D Scrapbook Page Perspective */
+.book-perspective {
+  perspective: 2200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .polaroid-float-a,
+  .polaroid-float-b {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(33, 23, 28, 0.06);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 164, 119, 0.55);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(53, 19, 33, 0.55);
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#360410"/>
+      <stop offset="50%" stop-color="#4B0718"/>
+      <stop offset="100%" stop-color="#29030C"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9F2"/>
+      <stop offset="100%" stop-color="#F2E5D5"/>
+    </linearGradient>
+    <radialGradient id="candle" cx="0.2" cy="0.2" r="0.6">
+      <stop offset="0%" stop-color="#D8B98B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D8B98B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#desk)"/>
+  <rect width="800" height="500" fill="url(#candle)"/>
+  <!-- Envelope shadow -->
+  <rect x="155" y="108" width="490" height="295" rx="16" fill="#1D0108" fill-opacity="0.55"/>
+  <!-- Envelope body -->
+  <rect x="145" y="96" width="490" height="295" rx="14" fill="url(#paper)" stroke="#D8B98B" stroke-width="2"/>
+  <!-- Envelope fold lines -->
+  <path d="M150 102 L390 258 L630 102" stroke="#D8B98B" stroke-width="2" fill="#F2E5D5" fill-opacity="0.65"/>
+  <path d="M150 385 L315 245" stroke="#D8B98B" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M630 385 L465 245" stroke="#D8B98B" stroke-opacity="0.5" stroke-width="1.5"/>
+  <!-- Deep burgundy wax seal -->
+  <circle cx="390" cy="252" r="42" fill="#741F36" stroke="#D8B98B" stroke-width="2.5"/>
+  <circle cx="390" cy="252" r="32" fill="#8D3048" stroke="#D8B98B" stroke-opacity="0.5" stroke-width="1.2"/>
+  <!-- Heart emblem inside seal -->
+  <path d="M390 268 C390 268 370 256 370 243 C370 237 375 233 380 233 C384 233 388 236 390 239 C392 236 396 233 400 233 C405 233 410 237 410 243 C410 256 390 268 390 268 Z" fill="#D8B98B"/>
+  <!-- Decorative sparkles -->
+  <circle cx="110" cy="120" r="3" fill="#D8B98B" fill-opacity="0.65"/>
+  <circle cx="695" cy="390" r="4" fill="#D8B98B" fill-opacity="0.5"/>
+</svg>

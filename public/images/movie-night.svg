@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#360410"/>
+      <stop offset="55%" stop-color="#4B0718"/>
+      <stop offset="100%" stop-color="#561C27"/>
+    </linearGradient>
+    <radialGradient id="screenGlow" cx="0.5" cy="0.42" r="0.45">
+      <stop offset="0%" stop-color="#D8B98B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D8B98B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#room)"/>
+  <rect width="640" height="360" fill="url(#screenGlow)"/>
+  <!-- Cinema screen -->
+  <rect x="130" y="46" width="380" height="205" rx="14" fill="#21030D" stroke="#D8B98B" stroke-width="2.5"/>
+  <rect x="148" y="64" width="344" height="169" rx="8" fill="#4B0718"/>
+  <!-- Crescent & play button -->
+  <circle cx="320" cy="148" r="34" fill="#741F36" stroke="#D8B98B" stroke-width="2"/>
+  <path d="M312 134 L336 148 L312 162 Z" fill="#FFF9F2"/>
+  <!-- Fairy lights -->
+  <path d="M60 32 Q320 75 580 32" stroke="#D8B98B" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="120" cy="43" r="4" fill="#FFF9F2"/>
+  <circle cx="210" cy="52" r="4" fill="#D8B98B"/>
+  <circle cx="320" cy="55" r="4.5" fill="#FFF9F2"/>
+  <circle cx="430" cy="52" r="4" fill="#D8B98B"/>
+  <circle cx="520" cy="43" r="4" fill="#FFF9F2"/>
+  <!-- Two warm mugs -->
+  <rect x="240" y="286" width="38" height="34" rx="8" fill="#F2E5D5" stroke="#D8B98B" stroke-width="1.5"/>
+  <rect x="362" y="286" width="38" height="34" rx="8" fill="#F2E5D5" stroke="#D8B98B" stroke-width="1.5"/>
+  <path d="M259 278 Q263 268 258 260" stroke="#D8B98B" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M381 278 Q385 268 380 260" stroke="#D8B98B" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+</svg>
