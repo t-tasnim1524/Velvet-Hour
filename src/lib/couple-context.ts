@@ -35,7 +35,8 @@ export const getSignedUrlForPath = cache(async function getSignedUrlForPath(
     | 'letter-audio'
     | 'voice-recordings'
     | 'dream-destination-images'
-    | 'live-moments',
+    | 'live-moments'
+    | 'future-home-images',
   path: string | null | undefined,
   expiresIn = 3600
 ): Promise<string | null> {

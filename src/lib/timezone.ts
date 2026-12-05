@@ -190,3 +190,193 @@ export function evaluatePartnerReminderState(
   }
   return { status: 'due', localInfo, shouldNotify: true };
 }
+
+export function getLocalDateString(
+  timezone: string,
+  now: Date = new Date()
+): string {
+  const clean = timezone.trim();
+  if (!isValidIanaTimezone(clean)) {
+    throw new Error(`Invalid IANA timezone: ${timezone}`);
+  }
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: clean,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+
+  const year = parts.find((p) => p.type === 'year')?.value;
+  const month = parts.find((p) => p.type === 'month')?.value;
+  const day = parts.find((p) => p.type === 'day')?.value;
+  if (!year || !month || !day) {
+    throw new Error(`Unable to format date in timezone: ${clean}`);
+  }
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Returns the exact UTC offset in minutes for an IANA timezone at a given instant.
+ * Automatically reflects Daylight Saving Time (e.g., Europe/Malta CET +60 vs CEST +120).
+ */
+export function getTimeZoneOffsetMinutes(
+  timezone: string,
+  instant: Date
+): number {
+  const clean = timezone.trim();
+  if (!isValidIanaTimezone(clean)) {
+    throw new Error(`Invalid IANA timezone: ${timezone}`);
+  }
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: clean,
+    hour12: false,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+  const parts = formatter.formatToParts(instant);
+  const getNum = (type: string) =>
+    Number.parseInt(parts.find((p) => p.type === type)?.value ?? '0', 10);
+
+  let hour = getNum('hour');
+  if (hour === 24) hour = 0;
+
+  const zonedAsUtcMs = Date.UTC(
+    getNum('year'),
+    getNum('month') - 1,
+    getNum('day'),
+    hour,
+    getNum('minute'),
+    getNum('second')
+  );
+  const exactUtcMs = Math.floor(instant.getTime() / 1000) * 1000;
+  return Math.round((zonedAsUtcMs - exactUtcMs) / 60000);
+}
+
+/**
+ * Converts a local calendar date (`YYYY-MM-DD`) and local clock time (`HH:mm`)
+ * in a given IANA timezone to the corresponding UTC ISO 8601 timestamp.
+ * Handles Malta DST transitions cleanly with two-pass offset convergence.
+ */
+export function zonedDateTimeToUtcIso(
+  dateStr: string,
+  timeStr: string,
+  timezone: string
+): string {
+  const cleanTz = timezone.trim();
+  if (!isValidIanaTimezone(cleanTz)) {
+    throw new Error(`Invalid IANA timezone: ${timezone}`);
+  }
+  const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+  const timeMatch = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(timeStr.trim());
+  if (!dateMatch || !timeMatch) {
+    throw new Error('Invalid date or time format.');
+  }
+
+  const year = Number(dateMatch[1]);
+  const month = Number(dateMatch[2]);
+  const day = Number(dateMatch[3]);
+  const hour = Number(timeMatch[1]);
+  const minute = Number(timeMatch[2]);
+
+  // Verify real calendar date (reject e.g. Feb 30)
+  const checkUtc = new Date(Date.UTC(year, month - 1, day, hour, minute, 0));
+  if (
+    checkUtc.getUTCFullYear() !== year ||
+    checkUtc.getUTCMonth() + 1 !== month ||
+    checkUtc.getUTCDate() !== day
+  ) {
+    throw new Error('Invalid calendar date.');
+  }
+
+  const targetWallMs = Date.UTC(year, month - 1, day, hour, minute, 0);
+  const guessOffset = getTimeZoneOffsetMinutes(cleanTz, new Date(targetWallMs));
+  let candidate = new Date(targetWallMs - guessOffset * 60000);
+  const refinedOffset = getTimeZoneOffsetMinutes(cleanTz, candidate);
+  if (refinedOffset !== guessOffset) {
+    candidate = new Date(targetWallMs - refinedOffset * 60000);
+  }
+  return candidate.toISOString();
+}
+
+export function formatEventInTimezone(
+  iso: string,
+  timezone: string
+): {
+  dateKey: string;
+  timeLabel: string;
+  shortDateLabel: string;
+  fullDateLabel: string;
+  zoneName: string;
+} {
+  const cleanTz = timezone.trim();
+  if (!isValidIanaTimezone(cleanTz)) {
+    throw new Error(`Invalid IANA timezone: ${timezone}`);
+  }
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) {
+    throw new Error('Invalid timestamp.');
+  }
+
+  const dateKey = getLocalDateString(cleanTz, date);
+  const timeLabel = new Intl.DateTimeFormat('en-US', {
+    timeZone: cleanTz,
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(date);
+
+  const shortDateLabel = new Intl.DateTimeFormat('en-US', {
+    timeZone: cleanTz,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(date);
+
+  const fullDateLabel = new Intl.DateTimeFormat('en-US', {
+    timeZone: cleanTz,
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(date);
+
+  const tzParts = new Intl.DateTimeFormat('en-US', {
+    timeZone: cleanTz,
+    timeZoneName: 'short',
+  }).formatToParts(date);
+  const zoneName =
+    tzParts.find((p) => p.type === 'timeZoneName')?.value ?? cleanTz;
+
+  return {
+    dateKey,
+    timeLabel,
+    shortDateLabel,
+    fullDateLabel,
+    zoneName,
+  };
+}
+
+export function formatTimeInputInTimezone(
+  iso: string,
+  timezone: string
+): string {
+  const cleanTz = timezone.trim();
+  if (!isValidIanaTimezone(cleanTz)) {
+    throw new Error(`Invalid IANA timezone: ${timezone}`);
+  }
+  const date = new Date(iso);
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: cleanTz,
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+  }).formatToParts(date);
+  let hh = parts.find((p) => p.type === 'hour')?.value ?? '00';
+  if (hh === '24') hh = '00';
+  const mm = parts.find((p) => p.type === 'minute')?.value ?? '00';
+  return `${hh}:${mm}`;
+}

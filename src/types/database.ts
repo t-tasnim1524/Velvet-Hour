@@ -512,3 +512,142 @@ export interface SharedSong {
   created_at: string;
   updated_at: string;
 }
+
+export interface VirtualTouch {
+  id: string;
+  couple_space_id: string;
+  sender_id: string;
+  touch_type: 'heartbeat' | 'pulse';
+  duration_ms: number;
+  message: string;
+  created_at: string;
+}
+
+export interface DailyLifeEntry {
+  id: string;
+  couple_space_id: string;
+  user_id: string;
+  entry_date: string;
+  author_timezone: string;
+  best_thing: string;
+  worst_thing: string;
+  wanted_to_tell: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export type SharedCalendarCategory =
+  | 'Video Call'
+  | 'Special Day'
+  | 'Birthday'
+  | 'Date Night'
+  | 'Travel'
+  | 'Personal Reminder';
+
+export interface SharedCalendarEvent {
+  id: string;
+  couple_space_id: string;
+  created_by: string;
+  title: string;
+  category: SharedCalendarCategory;
+  starts_at: string;
+  ends_at: string;
+  creator_timezone: string;
+  description: string;
+  location: string;
+  approaching_notified_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type FutureHomeSection =
+  | 'Dream House Exterior'
+  | 'Living Room'
+  | 'Bedroom'
+  | 'Kitchen'
+  | 'Bathroom'
+  | 'Garden & Balcony'
+  | 'Dream Location'
+  | 'Special Features';
+
+export type FutureHomeReactionEmoji = '❤️' | '🏡' | '✨' | '🔥' | '🥰' | '💭';
+
+export interface FutureHomeIdeaComment {
+  id: string;
+  idea_id: string;
+  couple_space_id: string;
+  user_id: string;
+  body: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FutureHomeIdeaReaction {
+  id: string;
+  idea_id: string;
+  couple_space_id: string;
+  user_id: string;
+  emoji: FutureHomeReactionEmoji;
+  created_at: string;
+}
+
+export interface FutureHomeFavorite {
+  id: string;
+  idea_id: string;
+  couple_space_id: string;
+  user_id: string;
+  created_at: string;
+}
+
+export interface FutureHomeIdea {
+  id: string;
+  couple_space_id: string;
+  created_by: string;
+  section: FutureHomeSection;
+  title: string;
+  description: string;
+  personal_notes: string;
+  image_path: string | null;
+  signed_image_url?: string | null;
+  created_at: string;
+  updated_at: string;
+  comments?: FutureHomeIdeaComment[];
+  reactions?: FutureHomeIdeaReaction[];
+  favorites?: FutureHomeFavorite[];
+}
+
+export type FutureHomeWishlistStatus = 'dreaming' | 'planned' | 'completed';
+
+export interface FutureHomeWishlistItem {
+  id: string;
+  couple_space_id: string;
+  created_by: string;
+  title: string;
+  section: FutureHomeSection;
+  notes: string;
+  status: FutureHomeWishlistStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TimeCapsuleMetadata {
+  id: string;
+  couple_space_id: string;
+  created_by: string;
+  title: string;
+  occasion: string;
+  envelope_theme: string;
+  unlock_at: string;
+  author_timezone: string;
+  unlock_notified_at: string | null;
+  opened_by_partner1_at: string | null;
+  opened_by_partner2_at: string | null;
+  partner1_reflection: string;
+  partner2_reflection: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TimeCapsuleDetail extends TimeCapsuleMetadata {
+  message: string;
+}

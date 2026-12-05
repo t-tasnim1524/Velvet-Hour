@@ -19,6 +19,9 @@ import {
   Copy,
   Share2,
   X,
+  Hourglass,
+  NotebookPen,
+  Building2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useToast } from '@/components/ui/Toast';
@@ -27,6 +30,7 @@ import {
   formatOrdinal,
   formatRelativeTime,
 } from '@/lib/date-utils';
+import { formatEventInTimezone } from '@/lib/timezone';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { RevealSection } from '@/components/ui/RevealSection';
 import type {
@@ -37,6 +41,7 @@ import type {
   LetterMetadata,
   Memory,
   QuizSession,
+  SharedCalendarEvent,
 } from '@/types/database';
 
 export interface DashboardActivityItem {
@@ -61,6 +66,7 @@ export interface DashboardData {
   latestCompletedQuiz: QuizSession | null;
   latestQuizTitle: string | null;
   activities: DashboardActivityItem[];
+  upcomingEvents?: SharedCalendarEvent[];
 }
 
 function formatCoupleDisplayName(name: string): string {
@@ -756,7 +762,91 @@ export function DashboardClient({
                   Pin Place
                 </span>
               </Link>
+              <Link
+                href="/virtual-touch"
+                className="flex flex-col items-start gap-2 rounded bg-surface-container-low border border-outline-variant p-3 hover:border-rose-accent transition-colors duration-state-change"
+              >
+                <Heart className="w-5 h-5 text-rose-accent" />
+                <span className="font-label text-label-md text-heading">
+                  Virtual Touch
+                </span>
+              </Link>
+              <Link
+                href="/day-in-my-life"
+                className="flex flex-col items-start gap-2 rounded bg-surface-container-low border border-outline-variant p-3 hover:border-champagne transition-colors duration-state-change"
+              >
+                <NotebookPen className="w-5 h-5 text-champagne" />
+                <span className="font-label text-label-md text-heading">
+                  Day in My Life
+                </span>
+              </Link>
+              <Link
+                href="/future-home"
+                className="flex flex-col items-start gap-2 rounded bg-surface-container-low border border-outline-variant p-3 hover:border-sage transition-colors duration-state-change"
+              >
+                <Building2 className="w-5 h-5 text-sage-accent" />
+                <span className="font-label text-label-md text-heading">
+                  Future Home
+                </span>
+              </Link>
+              <Link
+                href="/time-capsule"
+                className="flex flex-col items-start gap-2 rounded bg-surface-container-low border border-outline-variant p-3 hover:border-champagne transition-colors duration-state-change"
+              >
+                <Hourglass className="w-5 h-5 text-gold-accent" />
+                <span className="font-label text-label-md text-heading">
+                  Time Capsule
+                </span>
+              </Link>
             </div>
+          </section>
+
+          {/* Upcoming Shared Calendar Events Widget */}
+          <section className="rounded-lg bg-surface-container border border-champagne/40 p-gutter-lg shadow-lg shadow-deep-burgundy/10 flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-headline text-headline-md text-heading">
+                Upcoming Shared Events
+              </h2>
+              <Link
+                href="/calendar"
+                className="font-label text-label-sm text-champagne hover:underline shrink-0"
+              >
+                Open Calendar →
+              </Link>
+            </div>
+            {!data.upcomingEvents || data.upcomingEvents.length === 0 ? (
+              <p className="font-body text-body-sm text-on-surface-muted">
+                No upcoming shared dates yet. Add video calls, birthdays, or anniversaries to sync across Dhaka &amp; Malta.
+              </p>
+            ) : (
+              <ul className="flex flex-col gap-3">
+                {data.upcomingEvents.map((ev) => {
+                  const dhaka = formatEventInTimezone(ev.starts_at, 'Asia/Dhaka');
+                  const malta = formatEventInTimezone(ev.starts_at, 'Europe/Malta');
+                  return (
+                    <li
+                      key={ev.id}
+                      className="rounded-lg bg-surface-container-low border border-champagne/25 p-3 flex flex-col gap-1"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-headline text-body-md text-heading truncate">
+                          {ev.title}
+                        </span>
+                        <span className="rounded-full bg-velvet-red/70 px-2 py-0.5 font-label text-[10px] text-soft-ivory shrink-0">
+                          {ev.category}
+                        </span>
+                      </div>
+                      <span className="font-body text-xs text-champagne">
+                        Dhaka: {dhaka.shortDateLabel} {dhaka.timeLabel}
+                      </span>
+                      <span className="font-body text-xs text-sage-accent">
+                        Malta ({malta.zoneName}): {malta.shortDateLabel} {malta.timeLabel}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </section>
 
           {/* Upcoming Anniversary Widget (Muted Teal Contrast Card) */}

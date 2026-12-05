@@ -16,6 +16,10 @@ import {
   HelpCircle,
   Gamepad2,
   Heart,
+  Hourglass,
+  Calendar,
+  NotebookPen,
+  Building2,
   Palette,
   Sliders,
   UserPlus,
@@ -24,6 +28,7 @@ import {
   X,
   Bell,
   LogOut,
+  Sparkles,
 } from 'lucide-react';
 import { VelvetHourLogo } from '@/components/brand/VelvetHourLogo';
 import { ThemeProvider, useVelvetTheme } from '@/components/layout/ThemeProvider';
@@ -99,6 +104,11 @@ function ShellInner({
   const [notifications, setNotifications] =
     useState<UserNotification[]>(initialNotifications);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [floatingTouch, setFloatingTouch] = useState<{
+    id: string;
+    senderLabel: string;
+    message: string;
+  } | null>(null);
   const notifContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -207,6 +217,32 @@ function ShellInner({
           );
         }
       )
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'virtual_touches',
+          filter: `couple_space_id=eq.${space.id}`,
+        },
+        (payload) => {
+          const touch = payload.new as {
+            id?: string;
+            sender_id?: string;
+            message?: string;
+          };
+          if (!touch.sender_id || touch.sender_id === userId) return;
+          const touchId = touch.id || String(Date.now());
+          setFloatingTouch({
+            id: touchId,
+            senderLabel: 'Virtual Touch',
+            message: touch.message || 'Someone is thinking about you ❤️',
+          });
+          window.setTimeout(() => {
+            setFloatingTouch((curr) => (curr?.id === touchId ? null : curr));
+          }, 4200);
+        }
+      )
       .subscribe();
 
     return () => {
@@ -257,43 +293,57 @@ function ShellInner({
     }
   }
 
-  const primaryNav = [
-    { href: '/dashboard', label: 'Home', icon: Home },
+  const homeNav = [{ href: '/dashboard', label: 'Home', icon: Home }];
+
+  const romanticNav = [
+    { href: '/virtual-touch', label: 'Virtual Touch', icon: Heart },
+    { href: '/day-in-my-life', label: 'A Day in My Life', icon: NotebookPen },
     { href: '/memories', label: 'Our Memory Book', icon: BookOpen },
-    { href: '/date-night', label: 'Virtual Date Night', icon: Film },
     {
       href: '/letters',
       label: 'Open When...',
       icon: Mail,
       badge: unopenedCount > 0 ? unopenedCount : undefined,
     },
+    { href: '/time-capsule', label: 'Time Capsule', icon: Hourglass },
     { href: '/your-voice', label: 'Your Voice', icon: Mic },
+  ];
+
+  const sharedLifeNav = [
+    { href: '/calendar', label: 'Our Shared Calendar', icon: Calendar },
+    { href: '/future-home', label: 'Our Future Home', icon: Building2 },
     { href: '/live-moments', label: 'Live Moments', icon: Camera },
     { href: '/our-music', label: 'Our Music', icon: Music2 },
     { href: '/dream-map', label: 'Dream Travel Map', icon: Globe2 },
     { href: '/journey', label: 'Our Journey', icon: Compass },
+    { href: '/date-night', label: 'Virtual Date Night', icon: Film },
     { href: '/quiz-zone', label: 'Quiz Zone', icon: HelpCircle },
     { href: '/game-zone', label: 'Game Zone', icon: Gamepad2 },
   ];
 
-  // Hourly Live Moments reminder check while Velvet Hour is open in the browser
+  // Hourly Live Moments & feature reminders check while Velvet Hour is open
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
     let lastCheckedSlot = '';
 
-    async function checkHourlyPrompt() {
+    async function checkPeriodicReminders() {
       const slot = getUtcHourSlot();
-      if (slot === lastCheckedSlot) return;
-      lastCheckedSlot = slot;
+      const shouldCheckHour = slot !== lastCheckedSlot;
+      if (shouldCheckHour) lastCheckedSlot = slot;
       try {
-        await fetch('/api/live-moments/tick', { method: 'POST' });
+        await Promise.all([
+          shouldCheckHour
+            ? fetch('/api/live-moments/tick', { method: 'POST' })
+            : Promise.resolve(),
+          fetch('/api/notifications/tick', { method: 'POST' }),
+        ]);
       } catch {
-        // fail quietly if table/migration not yet applied
+        // fail quietly if migration not yet applied
       }
     }
 
-    void checkHourlyPrompt();
-    const timer = window.setInterval(() => void checkHourlyPrompt(), 300000);
+    void checkPeriodicReminders();
+    const timer = window.setInterval(() => void checkPeriodicReminders(), 300000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -360,57 +410,76 @@ function ShellInner({
           </div>
 
           {/* Primary Nav Links */}
-          <nav className="flex flex-col gap-1">
-            {primaryNav.map((item) => {
-              const Icon = item.icon;
-              const isPending = pendingHref === item.href;
-              const isActive =
-                pendingHref !== null
-                  ? isPending
-                  : pathname === item.href ||
-                    (item.href !== '/dashboard' && pathname.startsWith(item.href));
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => {
-                    if (pathname !== item.href) {
-                      setPendingHref(item.href);
-                    }
-                    setDrawerOpen(false);
-                  }}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded transition-[background-color,color,border-color,opacity] duration-75 active:opacity-90 touch-manipulation ${
-                    isActive
-                      ? 'bg-gradient-to-r from-velvet-red to-burgundy border border-champagne/45 text-soft-ivory shadow-sm'
-                      : 'text-rail-muted hover:bg-rail-card hover:text-soft-ivory border border-transparent'
-                  }`}
-                >
-                  <span className="flex items-center gap-3">
-                    <Icon
-                      className={`w-[18px] h-[18px] ${
-                        isActive ? 'text-champagne' : 'text-champagne/75'
-                      }`}
-                    />
-                    <span className="font-label text-label-lg">
-                      {item.label}
-                    </span>
+          <nav className="flex flex-col gap-4">
+            {[
+              { title: null, items: homeNav },
+              { title: 'Romantic & Emotional Experiences', items: romanticNav },
+              { title: 'Shared Life & Play', items: sharedLifeNav },
+            ].map((group, groupIdx) => (
+              <div key={groupIdx} className="flex flex-col gap-1">
+                {group.title && (
+                  <span className="px-3.5 pb-1 pt-1 font-label text-[10px] text-champagne/80 uppercase tracking-widest">
+                    {group.title}
                   </span>
-                  {item.badge !== undefined && (
-                    <span
-                      className={`rounded-full px-2 py-0.5 font-label text-label-sm tabular-nums ${
+                )}
+                {group.items.map((item: {
+                  href: string;
+                  label: string;
+                  icon: React.ComponentType<{ className?: string }>;
+                  badge?: number;
+                }) => {
+                  const Icon = item.icon;
+                  const isPending = pendingHref === item.href;
+                  const isActive =
+                    pendingHref !== null
+                      ? isPending
+                      : pathname === item.href ||
+                        (item.href !== '/dashboard' &&
+                          pathname.startsWith(item.href));
+
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => {
+                        if (pathname !== item.href) {
+                          setPendingHref(item.href);
+                        }
+                        setDrawerOpen(false);
+                      }}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded transition-[background-color,color,border-color,opacity] duration-75 active:opacity-90 touch-manipulation ${
                         isActive
-                          ? 'bg-champagne text-midnight-plum'
-                          : 'bg-oxblood text-warm-ivory border border-champagne/35'
+                          ? 'bg-gradient-to-r from-velvet-red to-burgundy border border-champagne/45 text-soft-ivory shadow-sm'
+                          : 'text-rail-muted hover:bg-rail-card hover:text-soft-ivory border border-transparent'
                       }`}
                     >
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
+                      <span className="flex items-center gap-3 min-w-0">
+                        <Icon
+                          className={`w-[18px] h-[18px] shrink-0 ${
+                            isActive ? 'text-champagne' : 'text-champagne/75'
+                          }`}
+                        />
+                        <span className="font-label text-label-lg truncate">
+                          {item.label}
+                        </span>
+                      </span>
+                      {item.badge !== undefined && (
+                        <span
+                          className={`rounded-full px-2 py-0.5 font-label text-label-sm tabular-nums shrink-0 ${
+                            isActive
+                              ? 'bg-champagne text-midnight-plum'
+                              : 'bg-oxblood text-warm-ivory border border-champagne/35'
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
 
           {/* Secondary Nav Links */}
@@ -580,6 +649,28 @@ function ShellInner({
         >
           {children}
         </main>
+
+        {floatingTouch && pathname !== '/virtual-touch' && (
+          <div className="fixed bottom-4 right-4 z-50 max-w-xs w-[calc(100vw-2rem)]">
+            <Link
+              href="/virtual-touch"
+              onClick={() => setFloatingTouch(null)}
+              className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-velvet-red to-deep-burgundy border border-champagne/70 px-4 py-3 shadow-2xl shadow-dark-wine/80 text-soft-ivory hover:border-champagne transition-transform hover:scale-[1.02]"
+            >
+              <div className="w-10 h-10 rounded-full bg-dark-wine/80 border border-champagne flex items-center justify-center shrink-0">
+                <Heart className="w-5 h-5 text-champagne fill-champagne animate-pulse" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <span className="inline-flex items-center gap-1 font-label text-[10px] uppercase tracking-widest text-champagne">
+                  <Sparkles className="w-3 h-3" /> Virtual Touch
+                </span>
+                <p className="font-headline text-body-md text-soft-ivory truncate">
+                  {floatingTouch.message}
+                </p>
+              </div>
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );

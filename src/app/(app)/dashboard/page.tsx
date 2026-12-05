@@ -16,6 +16,7 @@ import type {
   Memory,
   MemoryPhoto,
   QuizSession,
+  SharedCalendarEvent,
 } from '@/types/database';
 
 export default async function DashboardPage() {
@@ -30,6 +31,7 @@ export default async function DashboardPage() {
     { data: milestoneData },
     { data: ideaData },
     { data: quizSessionData },
+    { data: upcomingEventsData },
   ] = await Promise.all([
     supabase
       .from('memories')
@@ -69,6 +71,13 @@ export default async function DashboardPage() {
       .eq('status', 'completed')
       .order('completed_at', { ascending: false })
       .limit(1),
+    supabase
+      .from('shared_calendar_events')
+      .select('*')
+      .eq('couple_space_id', spaceId)
+      .gte('ends_at', new Date().toISOString())
+      .order('starts_at', { ascending: true })
+      .limit(3),
   ]);
 
   // Sign thumbnails for recent memories
@@ -162,6 +171,7 @@ export default async function DashboardPage() {
         latestCompletedQuiz: latestQuizRaw ?? null,
         latestQuizTitle: latestQuizRaw?.quizzes?.title ?? null,
         activities: activities.slice(0, 5),
+        upcomingEvents: (upcomingEventsData as SharedCalendarEvent[]) ?? [],
       }}
     />
   );

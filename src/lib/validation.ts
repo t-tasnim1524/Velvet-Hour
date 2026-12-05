@@ -226,3 +226,119 @@ export const sharedSongSchema = z.object({
   title: z.string().trim().max(160).optional().default(''),
   message: z.string().trim().max(600).default(''),
 });
+
+export const VIRTUAL_TOUCH_TYPES = ['heartbeat', 'pulse'] as const;
+
+export const virtualTouchSchema = z.object({
+  touchType: z.enum(VIRTUAL_TOUCH_TYPES),
+  durationMs: z.number().int().min(100).max(15000).default(300),
+  message: z.string().trim().max(200).optional().default(''),
+});
+
+export const dailyLifeEntrySchema = z
+  .object({
+    entryDate: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Valid local date is required'),
+    authorTimezone: z.string().trim().min(1, 'Timezone is required').max(100),
+    bestThing: z.string().trim().max(3000).optional().default(''),
+    worstThing: z.string().trim().max(3000).optional().default(''),
+    wantedToTell: z.string().trim().max(3000).optional().default(''),
+  })
+  .refine(
+    (data) =>
+      data.bestThing.length > 0 ||
+      data.worstThing.length > 0 ||
+      data.wantedToTell.length > 0,
+    {
+      message: 'Please answer at least one of the three prompts before saving.',
+      path: ['bestThing'],
+    }
+  );
+
+export const CALENDAR_CATEGORIES = [
+  'Video Call',
+  'Special Day',
+  'Birthday',
+  'Date Night',
+  'Travel',
+  'Personal Reminder',
+] as const;
+
+export const calendarEventSchema = z.object({
+  title: z.string().trim().min(1, 'Event title is required').max(160),
+  category: z.enum(CALENDAR_CATEGORIES),
+  eventDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Select a valid event date'),
+  startTime: z
+    .string()
+    .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Enter a valid start time'),
+  endTime: z
+    .string()
+    .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Enter a valid end time'),
+  creatorTimezone: z.string().trim().min(1, 'Timezone is required').max(100),
+  description: z.string().trim().max(3000).optional().default(''),
+  location: z.string().trim().max(200).optional().default(''),
+});
+
+export const FUTURE_HOME_SECTIONS = [
+  'Dream House Exterior',
+  'Living Room',
+  'Bedroom',
+  'Kitchen',
+  'Bathroom',
+  'Garden & Balcony',
+  'Dream Location',
+  'Special Features',
+] as const;
+
+export const FUTURE_HOME_REACTIONS = ['❤️', '🏡', '✨', '🔥', '🥰', '💭'] as const;
+
+export const futureHomeIdeaSchema = z.object({
+  section: z.enum(FUTURE_HOME_SECTIONS),
+  title: z.string().trim().min(1, 'Idea title is required').max(160),
+  description: z.string().trim().max(3000).optional().default(''),
+  personalNotes: z.string().trim().max(2000).optional().default(''),
+  imagePath: z.string().trim().max(512).nullable().optional(),
+});
+
+export const futureHomeCommentSchema = z.object({
+  body: z
+    .string()
+    .trim()
+    .min(1, 'Comment cannot be empty')
+    .max(1500, 'Comment must be 1500 characters or fewer'),
+});
+
+export const futureHomeWishlistSchema = z.object({
+  title: z.string().trim().min(1, 'Wishlist item title is required').max(180),
+  section: z.enum(FUTURE_HOME_SECTIONS),
+  notes: z.string().trim().max(1000).optional().default(''),
+  status: z.enum(['dreaming', 'planned', 'completed']).optional().default('dreaming'),
+});
+
+export const timeCapsuleSchema = z.object({
+  title: z.string().trim().min(1, 'Capsule title is required').max(160),
+  occasion: z.string().trim().min(1, 'Occasion is required').max(100),
+  envelopeTheme: z
+    .string()
+    .regex(/^#[0-9A-Fa-f]{6}$/, 'Choose a valid theme color')
+    .default('#4A080C'),
+  message: z
+    .string()
+    .trim()
+    .min(1, 'Write your heartfelt message before sealing')
+    .max(20000),
+  unlockDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Select a future unlock date'),
+  unlockTime: z
+    .string()
+    .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Enter a valid unlock time')
+    .default('09:00'),
+  authorTimezone: z.string().trim().min(1, 'Timezone is required').max(100),
+});
+
+export const timeCapsuleReflectionSchema = z.object({
+  reflection: z
+    .string()
+    .trim()
+    .max(2000, 'Reflection must be 2000 characters or fewer'),
+});

@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { createAdminSupabaseClient } from '@/lib/supabase/server';
 import { dispatchHourlyLiveMomentReminders } from '@/lib/live-moments/dispatcher';
+import { dispatchCoupleFeatureReminders } from '@/lib/couple-reminders';
 
 function isAuthorizedCronRequest(request: Request): {
   authorized: boolean;
@@ -49,8 +50,11 @@ async function handleDispatch(request: Request) {
 
   try {
     const adminClient = createAdminSupabaseClient();
-    const report = await dispatchHourlyLiveMomentReminders(adminClient);
-    return NextResponse.json({ ok: true, report });
+    const [report, featureReminders] = await Promise.all([
+      dispatchHourlyLiveMomentReminders(adminClient),
+      dispatchCoupleFeatureReminders(adminClient),
+    ]);
+    return NextResponse.json({ ok: true, report, featureReminders });
   } catch (err) {
     return NextResponse.json(
       {
