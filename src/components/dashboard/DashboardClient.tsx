@@ -63,6 +63,17 @@ export interface DashboardData {
   activities: DashboardActivityItem[];
 }
 
+function formatCoupleDisplayName(name: string): string {
+  return name
+    .trim()
+    .replace(/\S+/g, (word) => {
+      if (word === word.toUpperCase() || word === word.toLowerCase()) {
+        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      }
+      return word;
+    });
+}
+
 function CoupleHeroAvatar({
   src,
   name,
@@ -188,7 +199,7 @@ export function DashboardClient({
         className="relative rounded-xl overflow-hidden border border-champagne/50 bg-gradient-to-r from-deep-burgundy via-burgundy to-dark-wine p-gutter-lg md:p-gutter-xl shadow-xl shadow-deep-burgundy/20 text-warm-ivory"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5 min-w-0">
             <div className="flex -space-x-3 shrink-0">
               <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-champagne shadow-lg shadow-dark-wine/40">
                 <CoupleHeroAvatar
@@ -204,36 +215,78 @@ export function DashboardClient({
               </div>
             </div>
 
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1.5 min-w-0">
               <span className="font-quote italic text-quote-md text-champagne">
                 Welcome to Velvet Hour.
               </span>
-              <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-soft-ivory">
-                {data.space.partner1_name} ♡ {data.space.partner2_name}
+              <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-soft-ivory break-words">
+                {formatCoupleDisplayName(data.space.partner1_name)}{' '}
+                <span aria-hidden="true" className="text-champagne">
+                  ♡
+                </span>{' '}
+                {formatCoupleDisplayName(data.space.partner2_name)}
               </h1>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <span className="font-body text-body-sm text-warm-ivory/85">
-                  Since {stats.formattedStartDate}
-                </span>
-                <span className="text-champagne/70" aria-hidden="true">
-                  •
-                </span>
-                <span className="font-label text-label-md text-champagne tabular-nums">
-                  Together for {stats.totalDays.toLocaleString()} days (
-                  {stats.years}y {stats.months}m)
-                </span>
+              <p className="font-body text-body-sm text-warm-ivory/85">
+                Since {stats.formattedStartDate}
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/memories?new=1"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-on-primary border border-soft-ivory shadow-md transition-[background-color,filter] duration-100 hover:bg-warm-cream active:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-ivory"
+                >
+                  <Plus className="w-[18px] h-[18px]" aria-hidden="true" />
+                  <span className="font-label text-label-lg font-semibold">
+                    Add Memory
+                  </span>
+                </Link>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/memories?new=1"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-on-primary border border-soft-ivory shadow-md transition-[background-color,filter] duration-100 hover:bg-warm-cream active:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-ivory"
+          {/* Love-Shape Relationship Day Counter */}
+          <div className="flex justify-center md:justify-end shrink-0">
+            <div
+              className="relative w-44 h-40 sm:w-48 sm:h-44 flex flex-col items-center justify-center text-center select-none"
+              aria-label={`Together for ${stats.totalDays.toLocaleString()} days (${stats.years}y ${stats.months}m)`}
             >
-              <Plus className="w-[18px] h-[18px]" aria-hidden="true" />
-              <span className="font-label text-label-lg font-semibold">Add Memory</span>
-            </Link>
+              <svg
+                viewBox="0 0 200 180"
+                className="absolute inset-0 w-full h-full drop-shadow-[0_10px_22px_rgba(30,2,6,0.55)]"
+                aria-hidden="true"
+              >
+                <defs>
+                  <radialGradient id="vhHeartFill" cx="50%" cy="38%" r="65%">
+                    <stop offset="0%" stopColor="#8D1E26" />
+                    <stop offset="60%" stopColor="#5D0E12" />
+                    <stop offset="100%" stopColor="#380508" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M100 167 C96 164 20 112 20 58 C20 29 43 10 69 10 C85 10 95 19 100 29 C105 19 115 10 131 10 C157 10 180 29 180 58 C180 112 104 164 100 167 Z"
+                  fill="url(#vhHeartFill)"
+                  stroke="#D8B98B"
+                  strokeWidth="3.5"
+                />
+                <path
+                  d="M100 157 C96 154 29 107 29 59 C29 35 48 19 69 19 C83 19 94 28 100 39 C106 28 117 19 131 19 C152 19 171 35 171 59 C171 107 104 154 100 157 Z"
+                  fill="none"
+                  stroke="#D8B98B"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.2"
+                />
+              </svg>
+              <div className="relative z-10 flex flex-col items-center justify-center -mt-2 px-4">
+                <span className="font-display text-3xl sm:text-4xl font-bold text-soft-ivory tabular-nums leading-none">
+                  {stats.totalDays.toLocaleString()}
+                </span>
+                <span className="font-label text-[11px] uppercase tracking-[0.18em] text-champagne mt-1">
+                  Days Together
+                </span>
+                <span className="font-body text-xs text-warm-cream/90 mt-0.5 tabular-nums">
+                  {stats.years}y {stats.months}m
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -271,7 +324,7 @@ export function DashboardClient({
             <input
               readOnly
               value={newInviteUrl}
-              className="flex-1 rounded-lg bg-input-surface border border-outline-variant px-3.5 py-2 text-body-sm text-on-surface font-mono select-all"
+              className="flex-1 min-w-0 w-full rounded-lg bg-input-surface border border-outline-variant px-3.5 py-2 text-body-sm text-on-surface font-mono select-all"
             />
             <div className="flex flex-wrap gap-2">
               <Button

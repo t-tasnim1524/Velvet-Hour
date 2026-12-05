@@ -666,12 +666,13 @@ export function OurSpaceClient({
                     <input
                       readOnly
                       value={freshInviteLink}
-                      className="flex-1 rounded bg-input-surface border border-outline-variant px-3 py-2 text-body-sm text-on-surface font-mono"
+                      className="flex-1 min-w-0 w-full rounded bg-input-surface border border-outline-variant px-3 py-2 text-body-sm text-on-surface font-mono"
                     />
                     <Button
                       type="button"
                       size="sm"
                       icon={<Copy className="w-4 h-4" />}
+                      className="shrink-0"
                       onClick={() =>
                         copyToClipboard(freshInviteLink, 'Invite link')
                       }

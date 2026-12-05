@@ -519,9 +519,9 @@ export function SettingsClient({
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="New password (min 8 characters)"
-            className="flex-1 rounded-lg bg-input-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-champagne"
+            className="flex-1 min-w-0 w-full rounded-lg bg-input-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-champagne"
           />
-          <Button type="submit" loading={savingPassword} variant="secondary">
+          <Button type="submit" loading={savingPassword} variant="secondary" className="shrink-0">
             Update Password
           </Button>
         </form>

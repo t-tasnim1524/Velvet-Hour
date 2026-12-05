@@ -532,19 +532,20 @@ export function MovieRoom({
             <h3 className="font-headline text-headline-md text-heading">
               Join Room by Code
             </h3>
-            <form onSubmit={handleJoinByCode} className="flex gap-2">
+            <form onSubmit={handleJoinByCode} className="flex flex-wrap sm:flex-nowrap gap-2">
               <input
                 type="text"
                 value={joinCodeInput}
                 onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
                 placeholder="ROOM CODE"
-                className="flex-1 rounded-lg bg-input-surface border border-outline-variant px-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-muted uppercase tracking-widest focus:outline-none focus:border-champagne"
+                className="flex-1 min-w-0 w-full rounded-lg bg-input-surface border border-outline-variant px-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-muted uppercase tracking-widest focus:outline-none focus:border-champagne"
               />
               <Button
                 type="submit"
                 variant="secondary"
                 loading={joining}
                 icon={<DoorOpen className="w-4 h-4" />}
+                className="shrink-0"
               >
                 Join
               </Button>
@@ -593,7 +594,7 @@ export function MovieRoom({
       <div className="xl:col-span-8 flex flex-col gap-4">
         <div className="rounded-xl bg-muted-teal border border-champagne/40 p-4 flex flex-wrap items-center justify-between gap-3 text-warm-ivory shadow-sm">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-sage animate-pulse" />
               <span className="font-label text-label-sm text-champagne uppercase tracking-widest">
                 Room {activeRoom.room_code} • {activeRoom.status}
@@ -700,7 +701,7 @@ export function MovieRoom({
               </Button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {REACTION_EMOJIS.map((emoji) => (
                 <button
                   key={emoji}
@@ -741,9 +742,9 @@ export function MovieRoom({
               value={youtubeInput}
               onChange={(e) => setYoutubeInput(e.target.value)}
               placeholder="Paste YouTube video URL..."
-              className="flex-1 rounded-lg bg-input-surface border border-outline-variant px-3.5 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-champagne"
+              className="flex-1 min-w-0 w-full rounded-lg bg-input-surface border border-outline-variant px-3.5 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-champagne"
             />
-            <Button type="submit" size="sm" variant="secondary">
+            <Button type="submit" size="sm" variant="secondary" className="shrink-0">
               Load Video
             </Button>
           </form>
@@ -801,13 +802,14 @@ export function MovieRoom({
             value={chatInput}
             onChange={(e) => setChatInput(e.target.value)}
             placeholder="Write a note..."
-            className="flex-1 rounded-full bg-input-surface border border-outline-variant px-4 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-champagne"
+            className="flex-1 min-w-0 w-full rounded-full bg-input-surface border border-outline-variant px-4 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-champagne"
           />
           <Button
             type="submit"
             size="sm"
             icon={<Send className="w-4 h-4" />}
             aria-label="Send message"
+            className="shrink-0"
           >
             Send
           </Button>

@@ -158,7 +158,7 @@ export default function LandingPage() {
                 <img
                   src="/images/hero-evening.jpg"
                   alt="Couple sharing a quiet candlelit evening together"
-                  className="w-full h-96 object-cover opacity-95"
+                  className="w-full h-72 sm:h-96 object-cover opacity-95"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark-wine via-dark-wine/50 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
@@ -227,24 +227,24 @@ export default function LandingPage() {
           className="py-section max-w-7xl mx-auto px-gutter-lg lg:px-page-margin"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 grid grid-cols-2 gap-6 items-center">
-              <figure className="bg-soft-ivory p-3 pb-6 rounded-sm shadow-xl shadow-deep-burgundy/15 border border-champagne/40 -rotate-2">
+            <div className="lg:col-span-6 grid grid-cols-2 gap-3.5 sm:gap-6 items-center">
+              <figure className="bg-soft-ivory p-2 sm:p-3 pb-3.5 sm:pb-6 rounded-sm shadow-xl shadow-deep-burgundy/15 border border-champagne/40 -rotate-2">
                 <img
                   src="/images/big-sur.svg"
                   alt="Coastal cliff at golden hour"
-                  className="w-full h-48 object-cover rounded-sm"
+                  className="w-full aspect-square sm:aspect-[4/3] lg:h-48 lg:aspect-auto object-cover rounded-sm"
                 />
-                <figcaption className="font-quote italic text-quote-md text-deep-burgundy pt-3 text-center">
+                <figcaption className="font-quote italic text-body-sm sm:text-quote-md text-deep-burgundy pt-2 sm:pt-3 text-center leading-snug">
                   Big Sur, Golden Hour
                 </figcaption>
               </figure>
-              <figure className="bg-soft-ivory p-3 pb-6 rounded-sm shadow-xl shadow-deep-burgundy/15 border border-champagne/40 rotate-2">
+              <figure className="bg-soft-ivory p-2 sm:p-3 pb-3.5 sm:pb-6 rounded-sm shadow-xl shadow-deep-burgundy/15 border border-champagne/40 rotate-2">
                 <img
                   src="/images/paris-walk.jpg"
                   alt="Cobblestone walk at dusk"
-                  className="w-full h-48 object-cover rounded-sm"
+                  className="w-full aspect-square sm:aspect-[4/3] lg:h-48 lg:aspect-auto object-cover rounded-sm"
                 />
-                <figcaption className="font-quote italic text-quote-md text-deep-burgundy pt-3 text-center">
+                <figcaption className="font-quote italic text-body-sm sm:text-quote-md text-deep-burgundy pt-2 sm:pt-3 text-center leading-snug">
                   Midnight Rue Cler
                 </figcaption>
               </figure>
@@ -304,11 +304,11 @@ export default function LandingPage() {
               </div>
             </div>
             <div className="lg:col-span-6 order-1 lg:order-2">
-              <div className="rounded-xl overflow-hidden border border-champagne/50 shadow-2xl shadow-deep-burgundy/15 bg-surface-container">
+              <div className="rounded-xl overflow-hidden border border-champagne/50 shadow-2xl shadow-deep-burgundy/15 bg-[#29030C]">
                 <img
                   src="/images/wax-envelope.svg"
                   alt="Cream paper envelope with deep burgundy wax seal"
-                  className="w-full h-80 object-cover"
+                  className="w-full aspect-[8/5] object-contain"
                 />
               </div>
             </div>

@@ -528,7 +528,7 @@ export function LiveMomentsClient({
                 setSelectedTimezone(nextTz);
                 void saveMyPreference({ timezone: nextTz });
               }}
-              className="flex-1 min-w-[200px] rounded-lg bg-input-surface border border-outline-variant px-3 py-1.5 font-body text-body-sm text-on-surface focus:outline-none focus:border-champagne"
+              className="flex-1 min-w-0 w-full sm:min-w-[200px] rounded-lg bg-input-surface border border-outline-variant px-3 py-1.5 font-body text-body-sm text-on-surface focus:outline-none focus:border-champagne"
             >
               {TIMEZONE_OPTIONS.map((tz) => (
                 <option key={tz.value} value={tz.value}>

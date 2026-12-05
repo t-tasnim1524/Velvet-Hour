@@ -296,13 +296,14 @@ export function OurMusicClient({
             value={personalMessage}
             onChange={(e) => setPersonalMessage(e.target.value)}
             placeholder={`Personal note for ${partnerName} (optional)...`}
-            className="flex-1 rounded-lg bg-input-surface border border-outline-variant px-3.5 py-2.5 text-body-sm text-on-surface focus:outline-none focus:border-champagne"
+            className="flex-1 min-w-0 w-full rounded-lg bg-input-surface border border-outline-variant px-3.5 py-2.5 text-body-sm text-on-surface focus:outline-none focus:border-champagne"
           />
           <Button
             type="submit"
             loading={submitting}
             disabled={!previewVideoId || submitting}
             icon={<Plus className="w-4 h-4" />}
+            className="shrink-0"
           >
             Add to Playlist
           </Button>

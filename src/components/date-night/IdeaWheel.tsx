@@ -303,9 +303,9 @@ export function IdeaWheel({
               value={newIdeaTitle}
               onChange={(e) => setNewIdeaTitle(e.target.value)}
               placeholder="e.g. Stargaze on the balcony with hot cocoa"
-              className="flex-1 rounded-lg bg-input-surface border border-outline-variant px-4 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-champagne"
+              className="flex-1 min-w-0 w-full rounded-lg bg-input-surface border border-outline-variant px-4 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-champagne"
             />
-            <Button type="submit" size="sm" icon={<Plus className="w-4 h-4" />}>
+            <Button type="submit" size="sm" icon={<Plus className="w-4 h-4" />} className="shrink-0">
               Add
             </Button>
           </form>

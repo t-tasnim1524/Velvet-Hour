@@ -473,7 +473,8 @@ function ShellInner({
             </div>
             <div className="min-w-0 flex flex-col">
               <span className="font-headline text-label-lg text-rail-text truncate">
-                {space.partner1_name} ♡ {space.partner2_name}
+                {space.partner1_name.trim().replace(/\S+/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())} ♡{' '}
+                {space.partner2_name.trim().replace(/\S+/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())}
               </span>
               <span className="font-body text-label-sm text-champagne tabular-nums">
                 {stats.totalDays.toLocaleString()} days together

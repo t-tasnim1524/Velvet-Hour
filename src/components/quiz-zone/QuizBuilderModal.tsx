@@ -302,7 +302,7 @@ export function QuizBuilderModal({
                         )
                       }
                       placeholder={`Option ${oIdx + 1}`}
-                      className="flex-1 rounded-lg bg-input-surface border border-outline-variant px-3 py-1.5 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-champagne"
+                      className="flex-1 min-w-0 w-full rounded-lg bg-input-surface border border-outline-variant px-3 py-1.5 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-champagne"
                     />
                   </div>
                 ))}

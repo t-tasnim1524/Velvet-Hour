@@ -315,7 +315,7 @@ export function GameRoomLobby({
           </Button>
 
           {/* Invitation Code Box */}
-          <div className="flex items-center gap-2 rounded-full bg-muted-teal border border-champagne/45 pl-4 pr-2 py-1.5 shadow-md text-warm-ivory">
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl sm:rounded-full bg-muted-teal border border-champagne/45 pl-4 pr-2 py-1.5 shadow-md text-warm-ivory max-w-full">
             <span className="font-label text-label-sm text-warm-ivory/80 uppercase tracking-wider">
               Room Code
             </span>

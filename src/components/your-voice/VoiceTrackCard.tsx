@@ -402,7 +402,7 @@ export function VoiceTrackCard({
                 disabled={effectiveDuration <= 0}
                 value={effectiveDuration > 0 ? currentTime : 0}
                 onChange={(e) => seekToTime(Number(e.target.value))}
-                className="flex-1 h-1.5 accent-champagne cursor-pointer disabled:opacity-40"
+                className="flex-1 min-w-0 h-1.5 accent-champagne cursor-pointer disabled:opacity-40"
               />
               <span className="font-label text-[11px] tabular-nums text-on-surface-muted shrink-0">
                 {effectiveDuration > 0

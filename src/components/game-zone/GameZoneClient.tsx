@@ -1164,13 +1164,14 @@ export function GameZoneClient({
                 }}
                 placeholder="VH-7K9M2P"
                 aria-label="Room invitation code"
-                className="flex-1 rounded-full bg-input-surface border border-outline-variant px-4 py-2.5 font-label text-body-md text-on-surface tracking-widest uppercase placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-champagne disabled:opacity-60"
+                className="flex-1 min-w-0 w-full rounded-full bg-input-surface border border-outline-variant px-4 py-2.5 font-label text-body-md text-on-surface tracking-widest uppercase placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-champagne disabled:opacity-60"
               />
               <Button
                 type="submit"
                 variant="secondary"
                 disabled={!supabaseReady}
                 loading={busyAction === 'join'}
+                className="shrink-0"
               >
                 Join Room
               </Button>

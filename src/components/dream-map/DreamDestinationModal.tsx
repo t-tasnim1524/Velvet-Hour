@@ -278,8 +278,8 @@ export function DreamDestinationModal({
           <label className="font-label text-label-sm text-champagne">
             Search City or Landmark
           </label>
-          <div className="flex gap-2">
-            <div className="relative flex-1">
+          <div className="flex flex-wrap sm:flex-nowrap gap-2">
+            <div className="relative flex-1 min-w-0 w-full">
               <Search className="w-4 h-4 text-champagne/80 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
