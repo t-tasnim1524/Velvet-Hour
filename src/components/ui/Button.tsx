@@ -25,11 +25,11 @@ export function Button({
 
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
     primary:
-      'bg-primary text-on-primary border border-soft-ivory shadow-lg shadow-dark-wine/60 hover:bg-warm-cream',
+      'bg-primary text-on-primary border border-primary/80 shadow-md shadow-deep-burgundy/20 hover:brightness-95',
     secondary:
-      'bg-dark-wine/70 text-warm-cream border border-champagne/40 hover:bg-primary hover:text-on-primary hover:border-soft-ivory',
+      'bg-surface-container-high text-heading border border-outline/50 hover:bg-primary hover:text-on-primary hover:border-primary',
     ghost:
-      'bg-transparent text-champagne hover:text-soft-ivory hover:bg-surface-container-high/70',
+      'bg-transparent text-champagne hover:text-heading hover:bg-surface-container-high/70',
     danger:
       'bg-error/15 text-error border border-error/40 hover:bg-error/25',
   };

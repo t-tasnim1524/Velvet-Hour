@@ -97,12 +97,12 @@ export function EnvelopeModal({
                       : { scale: 1, opacity: 1, rotate: 0 }
                   }
                   transition={{ duration: 0.45 }}
-                  className="relative z-10 w-16 h-16 rounded-full bg-dark-wine border-2 border-champagne shadow-xl flex items-center justify-center text-champagne"
+                  className="relative z-10 w-16 h-16 rounded-full bg-[#663E99] border-2 border-[#FCE7F3] shadow-xl flex items-center justify-center text-[#FCE7F3]"
                 >
                   <Heart className="w-7 h-7 fill-current" />
                 </motion.div>
 
-                <span className="absolute bottom-4 font-quote italic text-quote-md text-soft-ivory/95 px-4 text-center">
+                <span className="absolute bottom-4 font-quote italic text-quote-md text-white drop-shadow-sm px-4 text-center">
                   {letter.title}
                 </span>
               </div>
@@ -161,7 +161,7 @@ export function EnvelopeModal({
               )}
 
               {audioAttachments.length > 0 && (
-                <div className="rounded-lg bg-deep-burgundy/10 border border-burgundy/25 p-4 flex flex-col gap-2">
+                <div className="rounded-lg bg-[#F4EDFD] border border-[#663E99]/25 p-4 flex flex-col gap-2">
                   <div className="flex items-center gap-2 text-burgundy">
                     <Volume2 className="w-4 h-4" />
                     <span className="font-label text-label-md">

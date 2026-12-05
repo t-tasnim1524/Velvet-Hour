@@ -35,6 +35,7 @@ import { ThemeProvider, useVelvetTheme } from '@/components/layout/ThemeProvider
 import { useToast } from '@/components/ui/Toast';
 import { calculateRelationshipStats } from '@/lib/date-utils';
 import { getUtcHourSlot } from '@/lib/timezone';
+import { resolveSectionAtmosphere } from '@/lib/section-atmospheres';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import type { CoupleSpace, ThemeId, UserNotification } from '@/types/database';
 
@@ -94,6 +95,7 @@ function ShellInner({
 }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const sectionId = resolveSectionAtmosphere(pathname);
   const { setTheme } = useVelvetTheme();
   const { toast } = useToast();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -360,11 +362,13 @@ function ShellInner({
       <Suspense fallback={null}>
         <RouteChangeObserver onNavigate={clearPendingHref} />
       </Suspense>
-      {/* Subtle editorial ambient wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 transform-gpu bg-[radial-gradient(ellipse_at_top_right,rgb(var(--vh-dusty-rose-rgb)/0.10),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgb(var(--vh-champagne-rgb)/0.08),transparent_55%)]"
-      />
+      {/* Subtle editorial ambient wash (scoped to Home so section rooms keep pure atmospheres) */}
+      {sectionId === 'home' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 transform-gpu bg-[radial-gradient(ellipse_at_top_right,rgb(var(--vh-dusty-rose-rgb)/0.10),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgb(var(--vh-champagne-rgb)/0.08),transparent_55%)]"
+        />
+      )}
 
       {/* Mobile Drawer Backdrop */}
       {drawerOpen && (
@@ -622,28 +626,32 @@ function ShellInner({
         </div>
       </aside>
 
-      {/* MAIN CONTENT AREA */}
-      <div className="relative z-10 flex-1 flex flex-col min-w-0">
-        {/* Mobile Top Bar */}
-        <header className="lg:hidden sticky top-0 z-20 flex items-center justify-between px-gutter-md py-3 bg-surface-container-low/95 backdrop-blur-md border-b border-outline-variant/70">
+      {/* MAIN CONTENT AREA (Per-Section Atmosphere Stage) */}
+      <div
+        data-section={sectionId}
+        className="vh-stage relative z-10 flex-1 flex flex-col min-w-0"
+      >
+        {/* Mobile Top Bar (Consistent Velvet Hour Brand) */}
+        <header className="lg:hidden sticky top-0 z-20 flex items-center justify-between px-gutter-md py-3 bg-rail/95 backdrop-blur-md border-b border-rail-border text-rail-text">
           <button
             type="button"
             aria-label="Open navigation"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-heading border border-champagne/45"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-rail-card text-rail-text border border-rail-border"
           >
             <Menu className="w-5 h-5" />
           </button>
-          <span className="font-headline text-body-lg text-heading">
+          <span className="font-headline text-body-lg text-rail-text">
             Velvet Hour
           </span>
-          <span className="font-label text-label-sm text-sage-accent tabular-nums">
+          <span className="font-label text-label-sm text-champagne tabular-nums">
             {stats.totalDays.toLocaleString()}d
           </span>
         </header>
 
         <main
-          className={`flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-8 transition-opacity duration-100 ${
+          key={sectionId}
+          className={`vh-stage-enter flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-8 transition-opacity duration-150 ${
             pendingHref ? 'opacity-80' : 'opacity-100'
           }`}
         >

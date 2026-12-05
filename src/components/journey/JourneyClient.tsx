@@ -190,16 +190,16 @@ export function JourneyClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      {/* Sunset Orange Storytelling Header */}
+      <div className="rounded-2xl bg-gradient-to-r from-[#FFE7D4] via-[#FFD8BA] to-[#FFC89F] border border-[#EB9E6B] p-6 sm:p-7 shadow-[0_14px_38px_rgba(196,77,27,0.12)] flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="font-label text-label-md text-sage-accent uppercase tracking-widest">
+          <span className="font-label text-label-md text-[#B54314] uppercase tracking-widest">
             Interactive Map &amp; Timeline
           </span>
-          <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-heading">
+          <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-[#471808]">
             Our Journey
           </h1>
-          <p className="font-quote italic text-quote-md text-on-surface-variant">
+          <p className="font-quote italic text-quote-md text-[#703922]">
             Every city, café, and milestone plotted across your shared story.
           </p>
         </div>

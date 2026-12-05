@@ -49,11 +49,11 @@ interface CalendarClientProps {
 }
 
 const CATEGORY_COLORS: Record<SharedCalendarCategory, string> = {
-  'Video Call': 'bg-velvet-red/75 border-champagne/50 text-soft-ivory',
-  'Special Day': 'bg-champagne/20 border-champagne text-champagne',
-  Birthday: 'bg-dusty-rose/25 border-dusty-rose text-rose-accent',
-  'Date Night': 'bg-oxblood/80 border-champagne/45 text-warm-cream',
-  Travel: 'bg-muted-teal/80 border-champagne/45 text-warm-ivory',
+  'Video Call': 'bg-[#2D6A4F] border-[#2D6A4F] text-white',
+  'Special Day': 'bg-[#E5F2E8] border-[#6BA381] text-[#1A4B33]',
+  Birthday: 'bg-[#F8E7EB] border-[#C97B8E] text-[#7D2B42]',
+  'Date Night': 'bg-[#EDE9F9] border-[#9682C7] text-[#3F2C73]',
+  Travel: 'bg-[#E2F1F8] border-[#66A4C2] text-[#1A4E69]',
   'Personal Reminder': 'bg-surface-container-high border-outline-variant text-on-surface',
 };
 
@@ -396,8 +396,8 @@ export function CalendarClient({
         key={ev.id}
         className={`rounded-xl border p-4 flex flex-col gap-3 transition-colors ${
           isMine
-            ? 'bg-surface-container-low border-champagne/40'
-            : 'bg-velvet-red/15 border-sage/50'
+            ? 'bg-surface-container border-[#9AC0A6]'
+            : 'bg-[#F0F7F2] border-[#6FA682]'
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -413,8 +413,8 @@ export function CalendarClient({
               <span
                 className={`rounded-full px-2.5 py-0.5 font-label text-[11px] border ${
                   isMine
-                    ? 'bg-champagne/15 text-champagne border-champagne/40'
-                    : 'bg-sage/15 text-sage-accent border-sage/45'
+                    ? 'bg-[#E3F0E6] text-[#1D5236] border-[#A7CBB3]'
+                    : 'bg-[#F8EAE6] text-[#8E3F2D] border-[#DFB0A3]'
                 }`}
               >
                 {isMine ? `Added by You (${creatorLabel})` : `Added by ${creatorLabel}`}
@@ -448,29 +448,29 @@ export function CalendarClient({
         </div>
 
         {/* Dual Timezone Display with Auto-DST */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg bg-dark-wine/50 border border-champagne/25 p-3 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg bg-[#EAF4EC] border border-[#BED7C5] p-3 text-xs">
           <div>
-            <span className="font-label text-[10px] uppercase tracking-wider text-champagne block">
+            <span className="font-label text-[10px] uppercase tracking-wider text-[#225B3E] block">
               Asia/Dhaka ({dhakaStart.zoneName})
             </span>
-            <span className="font-body text-soft-ivory">
+            <span className="font-body text-[#1A3324]">
               {dhakaStart.shortDateLabel} • {dhakaStart.timeLabel} – {dhakaEnd.timeLabel}
             </span>
           </div>
           <div>
-            <span className="font-label text-[10px] uppercase tracking-wider text-sage-accent block">
+            <span className="font-label text-[10px] uppercase tracking-wider text-[#286245] block">
               Europe/Malta ({maltaStart.zoneName})
             </span>
-            <span className="font-body text-soft-ivory">
+            <span className="font-body text-[#1A3324]">
               {maltaStart.shortDateLabel} • {maltaStart.timeLabel} – {maltaEnd.timeLabel}
             </span>
           </div>
           {viewerTz !== 'Asia/Dhaka' && viewerTz !== 'Europe/Malta' && (
-            <div className="sm:col-span-2 pt-1 border-t border-champagne/20">
-              <span className="font-label text-[10px] uppercase tracking-wider text-gold-accent block">
+            <div className="sm:col-span-2 pt-1 border-t border-[#BED7C5]">
+              <span className="font-label text-[10px] uppercase tracking-wider text-[#225B3E] block">
                 Your Zone ({viewerTz})
               </span>
-              <span className="font-body text-soft-ivory">
+              <span className="font-body text-[#1A3324]">
                 {viewerStart.shortDateLabel} • {viewerStart.timeLabel} – {viewerEnd.timeLabel}
               </span>
             </div>
@@ -519,44 +519,44 @@ export function CalendarClient({
         </Button>
       </div>
 
-      {/* Live Dual-Timezone Banner */}
-      <section className="rounded-xl bg-gradient-to-r from-dark-wine via-deep-burgundy to-card-burgundy border border-champagne/40 p-4 flex flex-wrap items-center justify-between gap-4">
+      {/* Live Dual-Timezone Banner (Clean Botanical Sage) */}
+      <section className="rounded-xl bg-gradient-to-r from-[#DFECE2] via-[#EAF4EC] to-[#D6E8DA] border border-[#A4C7AF] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-4 sm:gap-6">
           <div>
-            <span className="font-label text-[10px] uppercase tracking-widest text-champagne block">
+            <span className="font-label text-[10px] uppercase tracking-widest text-[#255C40] block">
               Asia/Dhaka Now
             </span>
-            <span className="font-headline text-body-lg text-soft-ivory tabular-nums">
+            <span className="font-headline text-body-lg text-[#152D1F] tabular-nums">
               {dhakaNow.formattedTime}{' '}
-              <span className="text-xs font-body text-warm-cream/80">
+              <span className="text-xs font-body text-[#375944]">
                 ({dhakaNow.formattedDate})
               </span>
             </span>
           </div>
-          <div className="hidden sm:block h-8 w-px bg-champagne/25" />
+          <div className="hidden sm:block h-8 w-px bg-[#9AC0A6]" />
           <div>
-            <span className="font-label text-[10px] uppercase tracking-widest text-sage-accent block">
+            <span className="font-label text-[10px] uppercase tracking-widest text-[#255C40] block">
               Europe/Malta Now ({maltaNow.shortZoneName})
             </span>
-            <span className="font-headline text-body-lg text-soft-ivory tabular-nums">
+            <span className="font-headline text-body-lg text-[#152D1F] tabular-nums">
               {maltaNow.formattedTime}{' '}
-              <span className="text-xs font-body text-warm-cream/80">
+              <span className="text-xs font-body text-[#375944]">
                 ({maltaNow.formattedDate})
               </span>
             </span>
           </div>
-          <span className="rounded-full bg-dark-wine/80 border border-champagne/35 px-3 py-1 font-label text-label-sm text-champagne">
+          <span className="rounded-full bg-white/80 border border-[#9EC3AA] px-3 py-1 font-label text-label-sm text-[#1F5438]">
             Live Difference: {dhakaMaltaDiffHours}h (Auto-DST)
           </span>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-lg bg-dark-wine/70 border border-champagne/30 px-3 py-1.5">
-          <Globe2 className="w-4 h-4 text-champagne shrink-0" />
+        <div className="inline-flex items-center gap-2 rounded-lg bg-white/85 border border-[#A4C7AF] px-3 py-1.5">
+          <Globe2 className="w-4 h-4 text-[#2D6A4F] shrink-0" />
           <select
             aria-label="Display calendar in timezone"
             value={viewerTz}
             onChange={(e) => setViewerTz(e.target.value)}
-            className="bg-transparent font-body text-body-sm text-soft-ivory focus:outline-none min-w-0"
+            className="bg-transparent font-body text-body-sm text-[#152D1F] focus:outline-none min-w-0"
           >
             {timezoneChoices.map((tz) => (
               <option
@@ -591,7 +591,7 @@ export function CalendarClient({
           onClick={() => setCategoryFilter('all')}
           className={`rounded-full px-3.5 py-1.5 font-label text-label-sm border transition-colors ${
             categoryFilter === 'all'
-              ? 'bg-deep-burgundy text-soft-ivory border-champagne/60'
+              ? 'bg-[#2D6A4F] text-white border-[#2D6A4F]'
               : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne'
           }`}
         >
@@ -604,7 +604,7 @@ export function CalendarClient({
             onClick={() => setCategoryFilter(cat)}
             className={`rounded-full px-3.5 py-1.5 font-label text-label-sm border transition-colors ${
               categoryFilter === cat
-                ? 'bg-oxblood text-soft-ivory border-champagne/60'
+                ? 'bg-[#2D6A4F] text-white border-[#2D6A4F]'
                 : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne/60'
             }`}
           >
@@ -678,15 +678,15 @@ export function CalendarClient({
                   onClick={() => setSelectedDate(cell.dateStr!)}
                   className={`h-14 sm:h-20 rounded-lg border p-1 sm:p-1.5 flex flex-col items-start justify-between text-left transition-colors ${
                     isSelected
-                      ? 'bg-velvet-red/45 border-champagne text-soft-ivory shadow-sm'
+                      ? 'bg-[#2D6A4F] border-[#1B4A35] text-white shadow-sm'
                       : isToday
-                        ? 'bg-surface-container-high border-champagne/55 text-heading'
+                        ? 'bg-surface-container-high border-champagne/70 text-heading'
                         : 'bg-surface-container-low/70 border-outline-variant/60 text-on-surface hover:border-champagne/50'
                   }`}
                 >
                   <span
                     className={`font-label text-xs tabular-nums ${
-                      isToday ? 'text-champagne font-bold' : ''
+                      isToday && !isSelected ? 'text-[#2D6A4F] font-bold' : ''
                     }`}
                   >
                     {cell.dayNum}
@@ -699,14 +699,20 @@ export function CalendarClient({
                           <span
                             key={ev.id}
                             className={`w-2 h-2 rounded-full ${
-                              ev.created_by === userId
-                                ? 'bg-champagne'
-                                : 'bg-sage-accent'
+                              isSelected
+                                ? 'bg-white'
+                                : ev.created_by === userId
+                                  ? 'bg-[#2D6A4F]'
+                                  : 'bg-[#B85A3A]'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="hidden sm:block text-[10px] text-warm-cream/90 truncate">
+                      <span
+                        className={`hidden sm:block text-[10px] truncate ${
+                          isSelected ? 'text-white/95' : 'text-on-surface-variant'
+                        }`}
+                      >
                         {dayEvents[0].title}
                       </span>
                     </div>
@@ -718,11 +724,11 @@ export function CalendarClient({
 
           <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-outline-variant/60 text-xs text-on-surface-muted">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-champagne" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#2D6A4F]" />
               Added by You ({myName})
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-sage-accent" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#B85A3A]" />
               Added by {partnerName}
             </span>
             <span className="text-[11px] ml-auto">
@@ -889,7 +895,7 @@ export function CalendarClient({
           </div>
 
           {liveConvertedPreview && (
-            <div className="rounded-lg bg-dark-wine/65 border border-champagne/30 px-3 py-2 text-xs text-champagne flex items-center gap-2">
+            <div className="rounded-lg bg-[#EAF4EC] border border-[#2D6A4F]/30 px-3 py-2 text-xs text-[#1D543C] flex items-center gap-2">
               <Clock className="w-3.5 h-3.5 shrink-0" />
               <span>{liveConvertedPreview}</span>
             </div>

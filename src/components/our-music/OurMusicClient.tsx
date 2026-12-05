@@ -217,19 +217,30 @@ export function OurMusicClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Header */}
-      <header className="rounded-2xl bg-surface-container/90 border border-champagne/35 p-6 sm:p-8 shadow-2xl shadow-dark-wine/50 flex flex-col gap-2">
-        <span className="font-label text-label-sm uppercase tracking-[0.2em] text-champagne flex items-center gap-2">
-          <Music2 className="w-3.5 h-3.5" />
-          Our Music · Shared YouTube Playlist
-        </span>
-        <h1 className="font-display text-display-md sm:text-display-lg text-heading leading-tight">
-          Songs Between Our Miles
-        </h1>
-        <p className="font-quote italic text-quote-md text-warm-cream/95">
-          Share a song you are listening to right now—played through YouTube’s
-          official player for both of you.
-        </p>
+      {/* Deep Violet Concert Stage Header + Vinyl Motif */}
+      <header className="relative rounded-2xl bg-gradient-to-br from-[#24104A] via-[#311768] to-[#190B36] border border-[#8E5DF5]/45 p-6 sm:p-8 shadow-[0_20px_55px_rgba(10,4,24,0.65)] flex items-center justify-between gap-6 overflow-hidden">
+        <div className="flex flex-col gap-2">
+          <span className="font-label text-label-sm uppercase tracking-[0.2em] text-[#C496FF] flex items-center gap-2">
+            <Music2 className="w-3.5 h-3.5" />
+            Our Music · Shared YouTube Playlist
+          </span>
+          <h1 className="font-display text-display-md sm:text-display-lg text-white leading-tight">
+            Songs Between Our Miles
+          </h1>
+          <p className="font-quote italic text-quote-md text-[#E4D8FF]">
+            Share a song you are listening to right now—played through YouTube’s
+            official player for both of you.
+          </p>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="hidden sm:flex items-center justify-center w-24 h-24 rounded-full bg-[#130829] border-4 border-[#9C6BFF]/40 shadow-[0_0_30px_rgba(166,107,255,0.35)] shrink-0 vh-vinyl-spin"
+        >
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#C496FF] to-[#7C3AED] border-2 border-[#130829] flex items-center justify-center">
+            <div className="w-2 h-2 rounded-full bg-[#130829]" />
+          </div>
+        </div>
       </header>
 
       {/* Active Minimal Music Player */}
@@ -384,10 +395,10 @@ export function OurMusicClient({
               <article
                 key={song.id}
                 onClick={() => setActiveSongId(song.id)}
-                className={`rounded-xl bg-surface-container border p-4 flex items-center gap-4 cursor-pointer transition-colors ${
+                className={`rounded-xl bg-surface-container border p-4 flex items-center gap-4 cursor-pointer transition-all ${
                   isActive
-                    ? 'border-champagne ring-1 ring-champagne/65'
-                    : 'border-champagne/30 hover:border-champagne/60'
+                    ? 'border-[#C496FF] ring-2 ring-[#C496FF]/45 shadow-[0_0_24px_rgba(166,107,255,0.28)]'
+                    : 'border-outline-variant hover:border-[#C496FF]/60'
                 }`}
               >
                 <div className="relative w-24 h-16 shrink-0 rounded-lg overflow-hidden border border-champagne/30 bg-dark-wine">

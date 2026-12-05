@@ -46,12 +46,12 @@ function syncDreamMarkers(
     const isSelected = dest.id === selectedId;
     const size = isSelected ? 34 : 28;
     const bg = dest.is_visited
-      ? '#D8B98B'
+      ? '#1D8A5A'
       : isSelected
-      ? '#7A161D'
-      : '#4A080C';
-    const fg = dest.is_visited ? '#380508' : '#FAF6F2';
-    const border = dest.is_visited ? '#FAF6F2' : '#D8B98B';
+      ? '#1764AA'
+      : '#3B82C4';
+    const fg = '#FFFFFF';
+    const border = '#FFFFFF';
     const glyph = dest.is_visited ? '✓' : '♡';
 
     const pinHtml = `
@@ -224,15 +224,15 @@ export function DreamMapWorld({
   }, []);
 
   return (
-    <div className="relative w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-champagne/40 shadow-2xl shadow-dark-wine/60 bg-dark-wine">
+    <div className="relative w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-[#1764AA]/30 shadow-xl shadow-[#1764AA]/15 bg-[#CBE6FC]">
       <div ref={containerRef} className="w-full h-full z-0" />
       <div className="pointer-events-none absolute top-3 right-3 z-10 flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-midnight-plum/90 border border-champagne/45 px-3 py-1 font-label text-label-sm text-warm-ivory shadow">
+        <span className="rounded-full bg-[#FAFDFF]/95 border border-[#1764AA]/30 px-3 py-1 font-label text-label-sm text-[#0B2542] shadow-sm backdrop-blur-sm">
           ♡ Dreaming • ✓ Visited Together
         </span>
       </div>
-      <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-midnight-plum/85 border border-champagne/35 px-3 py-1">
-        <span className="font-label text-[11px] text-champagne">
+      <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-[#FAFDFF]/95 border border-[#1764AA]/25 px-3 py-1 shadow-sm backdrop-blur-sm">
+        <span className="font-label text-[11px] text-[#1764AA]">
           Tap anywhere on the world map to pin a dream destination
         </span>
       </div>

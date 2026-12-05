@@ -450,20 +450,31 @@ export function TimeCapsuleClient({
             return (
               <article
                 key={cap.id}
-                className="rounded-xl bg-surface-container border border-champagne/40 overflow-hidden shadow-lg flex flex-col justify-between"
+                className="rounded-2xl bg-surface-container/95 border border-[#2F467E] overflow-hidden shadow-[0_14px_40px_rgba(4,9,24,0.55)] flex flex-col justify-between backdrop-blur-md transition-transform hover:-translate-y-0.5"
               >
                 <div
-                  className="h-36 p-5 flex flex-col items-center justify-center gap-2 border-b border-champagne/30 text-center"
-                  style={{ backgroundColor: cap.envelope_theme }}
+                  className="relative h-40 p-5 flex flex-col items-center justify-center gap-2 border-b border-[#344E8C] text-center overflow-hidden"
+                  style={{
+                    background: `radial-gradient(circle at 50% 35%, rgba(232,197,123,0.18), transparent 60%), linear-gradient(145deg, ${cap.envelope_theme === '#4A080C' ? '#13224A' : cap.envelope_theme} 0%, #091229 100%)`,
+                  }}
                 >
-                  <div className="w-12 h-12 rounded-full bg-dark-wine border-2 border-champagne/80 flex items-center justify-center text-champagne shadow-md">
+                  <div
+                    aria-hidden="true"
+                    className="vh-stars-twinkle absolute top-3 left-6 w-1.5 h-1.5 rounded-full bg-[#E8C57B]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="vh-stars-twinkle absolute bottom-4 right-8 w-1 h-1 rounded-full bg-[#C7D9FF]"
+                    style={{ animationDelay: '1.4s' }}
+                  />
+                  <div className="relative z-10 w-13 h-13 p-3 rounded-full bg-[#0A132B] border-2 border-[#E8C57B] flex items-center justify-center text-[#E8C57B] shadow-[0_0_24px_rgba(232,197,123,0.35)]">
                     {isLocked ? (
                       <Lock className="w-5 h-5" />
                     ) : (
                       <Unlock className="w-5 h-5" />
                     )}
                   </div>
-                  <span className="font-label text-label-sm uppercase tracking-widest text-soft-ivory">
+                  <span className="relative z-10 rounded-full bg-[#0A132B]/75 border border-[#E8C57B]/35 px-3 py-0.5 font-label text-[11px] uppercase tracking-widest text-[#F5F8FF]">
                     {isLocked
                       ? getTimeRemainingLabel(cap.unlock_at, nowMs)
                       : p1Opened && p2Opened

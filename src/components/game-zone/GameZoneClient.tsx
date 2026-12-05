@@ -958,12 +958,12 @@ export function GameZoneClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* HERO HEADER (Muted Teal Contrast Anchor) */}
+      {/* HERO HEADER (Energetic Neon Arcade Anchor) */}
       <motion.section
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18 }}
-        className="rounded-xl bg-gradient-to-br from-midnight-plum via-[#2B151E] to-oxblood border border-champagne/40 p-6 sm:p-8 shadow-xl shadow-midnight-plum/25 text-warm-ivory"
+        className="rounded-2xl bg-gradient-to-br from-[#1C2454] via-[#2A1D5C] to-[#13294B] border border-[#34E5B8]/55 p-6 sm:p-8 shadow-[0_18px_50px_rgba(10,14,38,0.65)] text-white"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex flex-col gap-2 max-w-2xl">

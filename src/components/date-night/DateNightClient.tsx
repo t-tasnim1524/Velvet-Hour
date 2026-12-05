@@ -50,15 +50,15 @@ export function DateNightClient({
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <span className="font-label text-label-md text-gold-accent uppercase tracking-widest">
-          Shared Living Room
+      <div className="rounded-2xl bg-gradient-to-r from-[#450912] via-[#5B0F1A] to-[#32050B] border border-[#E5B475]/45 p-6 sm:p-7 shadow-[0_18px_45px_rgba(20,2,5,0.55)]">
+        <span className="font-label text-label-md text-[#E5B475] uppercase tracking-widest">
+          Candlelit Cinema &amp; Shared Living Room
         </span>
-        <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-heading">
+        <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-[#FFF7F0]">
           Virtual Date Night
         </h1>
-        <p className="font-quote italic text-quote-md text-on-surface-variant">
-          Synchronized cinema, playful rituals, and planned evenings for two.
+        <p className="font-quote italic text-quote-md text-[#EED5C6]">
+          Synchronized cinema, playful rituals, and candlelit evenings planned for two.
         </p>
       </div>
 
@@ -72,10 +72,10 @@ export function DateNightClient({
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-2 rounded-full px-5 py-2 font-label text-label-md border transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-full px-5 py-2 font-label text-label-md border transition-all ${
                 active
-                  ? 'bg-muted-teal text-warm-ivory border-champagne/55 shadow'
-                  : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-sage/60 hover:text-heading'
+                  ? 'bg-gradient-to-r from-[#8E1B2A] to-[#5F0E19] text-[#FFF7F0] border-[#E5B475] shadow-[0_0_20px_rgba(229,180,117,0.22)]'
+                  : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-[#E5B475]/60 hover:text-heading'
               }`}
             >
               <Icon className={`w-4 h-4 ${active ? 'text-champagne' : 'text-gold-accent'}`} />

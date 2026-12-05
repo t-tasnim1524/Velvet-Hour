@@ -402,19 +402,28 @@ export function VirtualTouchClient({
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Interactive Heart Pad */}
-        <section className="lg:col-span-7 rounded-2xl bg-gradient-to-br from-dark-wine via-deep-burgundy to-card-burgundy border border-champagne/45 p-6 sm:p-8 shadow-2xl shadow-dark-wine/60 flex flex-col items-center text-center gap-6 relative overflow-hidden">
+        {/* Interactive Blush Heart Pad */}
+        <section className="lg:col-span-7 rounded-[32px] bg-gradient-to-br from-[#FFF9FB] via-[#FFE5EE] to-[#FFD2E0] border border-[#F0A8BF] p-6 sm:p-8 shadow-[0_20px_60px_rgba(196,55,100,0.16)] flex flex-col items-center text-center gap-6 relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -left-16 w-56 h-56 rounded-full bg-[#FFB6CA]/45 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-[#FF94B2]/35 blur-3xl"
+          />
+
           {incomingPulse && (
             <div
               role="status"
               aria-live="polite"
-              className="w-full rounded-xl bg-velvet-red/85 border border-champagne/70 px-4 py-3 shadow-lg flex flex-col items-center gap-1 animate-fade-in-up"
+              className="relative z-10 w-full rounded-2xl bg-gradient-to-r from-[#D8416E] to-[#B82854] border border-white/60 px-4 py-3 shadow-lg flex flex-col items-center gap-1 animate-fade-in-up text-white"
             >
-              <span className="inline-flex items-center gap-2 font-headline text-body-lg text-soft-ivory">
-                <Sparkles className="w-4 h-4 text-champagne animate-pulse" />
+              <span className="inline-flex items-center gap-2 font-headline text-body-lg">
+                <Sparkles className="w-4 h-4 text-[#FFE3EC] animate-pulse" />
                 {incomingPulse.senderName} is thinking about you ❤️
               </span>
-              <span className="font-body text-body-sm text-warm-cream/90">
+              <span className="font-body text-body-sm text-white/90">
                 {incomingPulse.touchType === 'pulse'
                   ? `Long heart pulse (${(incomingPulse.durationMs / 1000).toFixed(1)}s)`
                   : 'Instant heartbeat'}
@@ -423,21 +432,21 @@ export function VirtualTouchClient({
             </div>
           )}
 
-          <div className="relative flex items-center justify-center py-6">
-            {/* Ambient Pulse Rings */}
+          <div className="relative z-10 flex items-center justify-center py-6">
+            {/* Soft Glowing Blush Pulse Rings */}
             <div
               aria-hidden="true"
-              className={`absolute w-64 h-64 rounded-full border border-champagne/25 transition-transform duration-500 ${
+              className={`absolute w-64 h-64 rounded-full border-2 border-[#E15880]/30 transition-transform duration-500 ${
                 isHolding || incomingPulse || selfRipple
-                  ? 'scale-125 border-champagne/65 animate-ping'
+                  ? 'scale-125 border-[#D83D6B]/70 animate-ping'
                   : 'scale-100'
               }`}
             />
             <div
               aria-hidden="true"
-              className={`absolute w-52 h-52 rounded-full bg-velvet-red/30 blur-xl transition-all duration-300 ${
+              className={`absolute w-52 h-52 rounded-full bg-[#FF7CA0]/35 blur-2xl transition-all duration-300 ${
                 isHolding || incomingPulse
-                  ? 'scale-125 bg-champagne/30'
+                  ? 'scale-125 bg-[#FF5E8A]/45'
                   : 'scale-100'
               }`}
             />
@@ -450,22 +459,22 @@ export function VirtualTouchClient({
               onPointerLeave={cancelHold}
               onPointerCancel={cancelHold}
               disabled={sending || cooldownRemainingSec > 0}
-              className={`relative z-10 w-44 h-44 sm:w-52 sm:h-52 rounded-full flex flex-col items-center justify-center gap-2 select-none touch-none border-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-champagne/60 ${
+              className={`relative z-10 w-44 h-44 sm:w-52 sm:h-52 rounded-full flex flex-col items-center justify-center gap-2 select-none touch-none border-4 transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E15880]/50 ${
                 isHolding
-                  ? 'scale-110 bg-gradient-to-br from-velvet-red to-crimson border-champagne shadow-[0_0_55px_rgba(216,185,139,0.55)]'
+                  ? 'scale-110 bg-gradient-to-br from-[#FF6E93] via-[#E1376A] to-[#B01F4B] border-white shadow-[0_0_60px_rgba(225,55,106,0.6)]'
                   : incomingPulse
-                    ? 'scale-105 bg-gradient-to-br from-crimson to-deep-burgundy border-champagne shadow-[0_0_50px_rgba(216,185,139,0.5)]'
-                    : 'bg-gradient-to-br from-velvet-red/90 to-dark-wine border-champagne/60 shadow-[0_14px_40px_rgba(20,2,4,0.65)] hover:scale-105 hover:border-champagne'
+                    ? 'scale-105 bg-gradient-to-br from-[#FF7B9D] to-[#C92E5E] border-white shadow-[0_0_55px_rgba(225,55,106,0.5)]'
+                    : 'bg-gradient-to-br from-[#FF87A5] via-[#DC4371] to-[#B62B57] border-white/85 shadow-[0_18px_45px_rgba(196,55,100,0.38)] hover:scale-105 hover:border-white'
               } disabled:opacity-75`}
             >
               <Heart
                 className={`w-16 h-16 sm:w-20 sm:h-20 transition-transform duration-200 ${
                   isHolding || incomingPulse || selfRipple
-                    ? 'text-champagne fill-champagne scale-110'
-                    : 'text-soft-ivory fill-velvet-red/80'
+                    ? 'text-white fill-white scale-110'
+                    : 'text-[#FFF4F7] fill-[#FFE3EC]/90'
                 }`}
               />
-              <span className="font-label text-label-sm uppercase tracking-widest text-warm-cream">
+              <span className="font-label text-label-sm uppercase tracking-widest text-white">
                 {isHolding
                   ? `Holding ${(holdElapsedMs / 1000).toFixed(1)}s...`
                   : cooldownRemainingSec > 0
@@ -475,7 +484,7 @@ export function VirtualTouchClient({
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="relative z-10 flex flex-wrap items-center justify-center gap-2.5">
             <Button
               type="button"
               size="sm"
@@ -499,7 +508,7 @@ export function VirtualTouchClient({
           </div>
 
           {/* Optional Whisper Note */}
-          <div className="w-full max-w-md flex flex-col gap-2.5 pt-3 border-t border-champagne/20">
+          <div className="relative z-10 w-full max-w-md flex flex-col gap-2.5 pt-3 border-t border-[#E89FB6]/45">
             <div className="flex flex-wrap justify-center gap-1.5">
               {WHISPER_PRESETS.map((preset) => (
                 <button
@@ -508,8 +517,8 @@ export function VirtualTouchClient({
                   onClick={() => setWhisper(preset)}
                   className={`rounded-full px-3 py-1 font-label text-label-sm border transition-colors ${
                     whisper === preset
-                      ? 'bg-champagne text-midnight-plum border-champagne'
-                      : 'bg-dark-wine/60 text-warm-cream/85 border-champagne/30 hover:border-champagne'
+                      ? 'bg-[#C43764] text-white border-[#C43764] shadow-sm'
+                      : 'bg-white/75 text-[#6D233D] border-[#EDB5C8] hover:border-[#C43764]'
                   }`}
                 >
                   {preset}
@@ -522,13 +531,13 @@ export function VirtualTouchClient({
               value={whisper}
               onChange={(e) => setWhisper(e.target.value)}
               placeholder={`Add a quiet whisper for ${partnerName} (optional)...`}
-              className="w-full min-w-0 rounded-xl bg-dark-wine/75 border border-champagne/35 px-4 py-2.5 text-body-sm text-soft-ivory placeholder:text-warm-cream/55 focus:outline-none focus:border-champagne"
+              className="w-full min-w-0 rounded-2xl bg-white/90 border border-[#EDB5C8] px-4 py-2.5 text-body-sm text-[#4B1528] placeholder:text-[#A4677B] focus:outline-none focus:border-[#C43764]"
             />
           </div>
         </section>
 
         {/* Recent Touch History */}
-        <section className="lg:col-span-5 rounded-xl bg-surface-container border border-champagne/35 p-5 sm:p-6 shadow-md flex flex-col gap-4">
+        <section className="lg:col-span-5 rounded-3xl bg-surface-container/95 backdrop-blur-md border border-outline-variant p-5 sm:p-6 shadow-md flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="font-headline text-headline-md text-heading">
@@ -555,18 +564,18 @@ export function VirtualTouchClient({
                 return (
                   <li
                     key={touch.id}
-                    className={`rounded-xl border p-3.5 flex items-start justify-between gap-3 ${
+                    className={`rounded-2xl border p-3.5 flex items-start justify-between gap-3 ${
                       isMine
                         ? 'bg-surface-container-low border-outline-variant'
-                        : 'bg-velvet-red/20 border-champagne/45'
+                        : 'bg-[#FFE5EE] border-[#E79DB5]'
                     }`}
                   >
                     <div className="flex items-start gap-3 min-w-0">
                       <div
                         className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border ${
                           isMine
-                            ? 'bg-surface-container text-gold-accent border-champagne/35'
-                            : 'bg-velvet-red text-soft-ivory border-champagne/60'
+                            ? 'bg-white text-[#C43764] border-[#F0B8CA]'
+                            : 'bg-gradient-to-br from-[#EE5B86] to-[#C43764] text-white border-white/70'
                         }`}
                       >
                         <Heart

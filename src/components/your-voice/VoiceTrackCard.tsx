@@ -260,8 +260,8 @@ export function VoiceTrackCard({
       <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
         <div className="flex flex-col gap-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-label-sm font-label">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-deep-burgundy border border-champagne/40 px-2.5 py-0.5 text-champagne">
-              <Heart className="w-3 h-3 fill-champagne/35" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#411E55] border border-[#B97DE0]/45 px-2.5 py-0.5 text-[#F2D5FF]">
+              <Heart className="w-3 h-3 fill-[#D092F0]/40" />
               {uploaderName}
             </span>
             {formattedDate && (
@@ -323,8 +323,14 @@ export function VoiceTrackCard({
         </blockquote>
       )}
 
-      {/* Custom Romantic Audio Player */}
-      <div className="rounded-xl bg-dark-wine/75 border border-champagne/25 p-3.5 sm:p-4 flex flex-col gap-3">
+      {/* Custom Deep Plum Studio Audio Player */}
+      <div
+        className={`rounded-xl bg-[#240E32] border p-3.5 sm:p-4 flex flex-col gap-3 transition-shadow duration-300 ${
+          isPlaying
+            ? 'border-[#C884F5]/75 shadow-[0_0_28px_rgba(182,102,240,0.3)]'
+            : 'border-[#592C73]/60'
+        }`}
+      >
         <div className="flex items-center gap-3.5 sm:gap-4">
           {/* Play / Pause Button (minimum 48x48 touch target) */}
           <button

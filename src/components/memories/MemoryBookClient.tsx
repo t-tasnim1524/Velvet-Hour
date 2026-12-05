@@ -356,7 +356,7 @@ export function MemoryBookClient({
               onClick={() => setViewMode('book')}
               className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label text-label-md transition-colors ${
                 viewMode === 'book'
-                  ? 'bg-velvet-red text-soft-ivory border border-champagne/45'
+                  ? 'bg-[#5D391F] text-[#FAF3E6] border border-[#A67C46]'
                   : 'text-on-surface-variant hover:text-heading border border-transparent'
               }`}
             >
@@ -368,7 +368,7 @@ export function MemoryBookClient({
               onClick={() => setViewMode('grid')}
               className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label text-label-md transition-colors ${
                 viewMode === 'grid'
-                  ? 'bg-velvet-red text-soft-ivory border border-champagne/45'
+                  ? 'bg-[#5D391F] text-[#FAF3E6] border border-[#A67C46]'
                   : 'text-on-surface-variant hover:text-heading border border-transparent'
               }`}
             >
@@ -473,11 +473,11 @@ export function MemoryBookClient({
         />
       ) : viewMode === 'book' ? (
         <div className="flex flex-col gap-5">
-          {/* Two-Page 3D Scrapbook (Midnight Plum & Oxblood Binding Frame) */}
+          {/* Two-Page 3D Scrapbook (Vintage Saddle Leather & Antique Brass Binding) */}
           <div
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="book-perspective relative rounded-2xl bg-gradient-to-b from-midnight-plum to-oxblood border border-champagne/45 p-3 sm:p-6 shadow-2xl shadow-midnight-plum/30"
+            className="book-perspective relative rounded-2xl bg-gradient-to-b from-[#6B4427] via-[#5B381F] to-[#4A2C17] border-2 border-[#B38950] p-3 sm:p-6 shadow-2xl shadow-[#382618]/25"
           >
             <AnimatePresence initial={false} custom={flipDirection}>
               <motion.div
