@@ -9,6 +9,9 @@ import {
   Film,
   Mail,
   Mic,
+  Globe2,
+  Camera,
+  Music2,
   Compass,
   HelpCircle,
   Gamepad2,
@@ -26,6 +29,7 @@ import { VelvetHourLogo } from '@/components/brand/VelvetHourLogo';
 import { ThemeProvider, useVelvetTheme } from '@/components/layout/ThemeProvider';
 import { useToast } from '@/components/ui/Toast';
 import { calculateRelationshipStats } from '@/lib/date-utils';
+import { getUtcHourSlot } from '@/lib/timezone';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import type { CoupleSpace, ThemeId, UserNotification } from '@/types/database';
 
@@ -264,10 +268,34 @@ function ShellInner({
       badge: unopenedCount > 0 ? unopenedCount : undefined,
     },
     { href: '/your-voice', label: 'Your Voice', icon: Mic },
+    { href: '/live-moments', label: 'Live Moments', icon: Camera },
+    { href: '/our-music', label: 'Our Music', icon: Music2 },
+    { href: '/dream-map', label: 'Dream Travel Map', icon: Globe2 },
     { href: '/journey', label: 'Our Journey', icon: Compass },
     { href: '/quiz-zone', label: 'Quiz Zone', icon: HelpCircle },
     { href: '/game-zone', label: 'Game Zone', icon: Gamepad2 },
   ];
+
+  // Hourly Live Moments reminder check while Velvet Hour is open in the browser
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+    let lastCheckedSlot = '';
+
+    async function checkHourlyPrompt() {
+      const slot = getUtcHourSlot();
+      if (slot === lastCheckedSlot) return;
+      lastCheckedSlot = slot;
+      try {
+        await fetch('/api/live-moments/tick', { method: 'POST' });
+      } catch {
+        // fail quietly if table/migration not yet applied
+      }
+    }
+
+    void checkHourlyPrompt();
+    const timer = window.setInterval(() => void checkHourlyPrompt(), 300000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const secondaryNav = [
     { href: '/our-space', label: 'Our Space', icon: Heart },

@@ -171,3 +171,58 @@ export const voiceRecordingSchema = z.object({
     .default([]),
   clientUploadId: z.string().trim().min(8).max(100).optional(),
 });
+
+export const dreamDestinationSchema = z.object({
+  placeName: z
+    .string()
+    .trim()
+    .min(1, 'Place or city name is required')
+    .max(140, 'Place name must be 140 characters or fewer'),
+  country: z
+    .string()
+    .trim()
+    .min(1, 'Country is required')
+    .max(100, 'Country must be 100 characters or fewer'),
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
+  targetDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Enter a valid date (YYYY-MM-DD)')
+    .nullable()
+    .optional(),
+  visitedAt: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Enter a valid date (YYYY-MM-DD)')
+    .nullable()
+    .optional(),
+  isVisited: z.boolean().default(false),
+  note: z.string().trim().max(2000).default(''),
+});
+
+export const liveMomentPreferenceSchema = z.object({
+  isEnabled: z.boolean(),
+  isPaused: z.boolean(),
+  timezone: z.string().trim().min(1).max(100),
+  quietStartHour: z.number().int().min(0).max(23),
+  quietEndHour: z.number().int().min(0).max(23),
+  pushEnabled: z.boolean().optional(),
+});
+
+export const liveMomentPublishSchema = z.object({
+  storagePath: z.string().trim().min(3).max(512),
+  mimeType: z.string().trim().min(1).max(100),
+  uploaderTimezone: z.string().trim().min(1).max(100),
+  localTimeLabel: z.string().trim().max(80).default(''),
+  caption: z.string().trim().max(300).default(''),
+  hourSlot: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}T\d{2}$/, 'Invalid hourly slot')
+    .optional(),
+  clientUploadId: z.string().trim().min(8).max(100).optional(),
+});
+
+export const sharedSongSchema = z.object({
+  youtubeUrl: z.string().trim().min(5, 'Paste a valid YouTube link').max(500),
+  title: z.string().trim().max(160).optional().default(''),
+  message: z.string().trim().max(600).default(''),
+});

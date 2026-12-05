@@ -432,3 +432,83 @@ export interface VoiceRecording {
   updated_at: string;
   signed_url?: string | null;
 }
+
+export interface DreamDestination {
+  id: string;
+  couple_space_id: string;
+  created_by: string;
+  place_name: string;
+  country: string;
+  latitude: number;
+  longitude: number;
+  target_date: string | null;
+  is_visited: boolean;
+  visited_at: string | null;
+  note: string;
+  image_path: string | null;
+  signed_image_url?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface LiveMomentPreference {
+  user_id: string;
+  couple_space_id: string;
+  is_enabled: boolean;
+  is_paused: boolean;
+  timezone: string;
+  quiet_start_hour: number;
+  quiet_end_hour: number;
+  push_enabled: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface LiveMoment {
+  id: string;
+  couple_space_id: string;
+  uploaded_by: string;
+  hour_slot: string;
+  uploader_timezone: string;
+  local_time_label: string;
+  caption: string;
+  storage_path: string;
+  mime_type: string;
+  client_upload_id: string | null;
+  signed_url?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface LiveMomentPrompt {
+  id: string;
+  couple_space_id: string;
+  user_id: string;
+  hour_slot: string;
+  partner_timezone: string;
+  partner_local_hour: number;
+  status: 'pending' | 'completed' | 'missed';
+  completed_moment_id: string | null;
+  notification_sent_at: string;
+  in_app_notified_at?: string | null;
+  push_claimed_at?: string | null;
+  push_sent_at?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SharedSong {
+  id: string;
+  couple_space_id: string;
+  added_by: string;
+  youtube_url: string;
+  youtube_video_id: string;
+  title: string;
+  channel_title: string;
+  thumbnail_url: string;
+  message: string;
+  favorited_by_partner1: boolean;
+  favorited_by_partner2: boolean;
+  created_at: string;
+  updated_at: string;
+}

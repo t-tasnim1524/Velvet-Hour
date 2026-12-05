@@ -8,6 +8,8 @@ const ALLOWED_BUCKETS: BucketName[] = [
   'letter-images',
   'letter-audio',
   'voice-recordings',
+  'dream-destination-images',
+  'live-moments',
 ];
 
 export async function POST(request: Request) {

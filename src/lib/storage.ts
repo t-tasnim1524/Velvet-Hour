@@ -9,7 +9,9 @@ export type BucketName =
   | 'memory-photos'
   | 'letter-images'
   | 'letter-audio'
-  | 'voice-recordings';
+  | 'voice-recordings'
+  | 'dream-destination-images'
+  | 'live-moments';
 
 const BUCKET_RULES: Record<
   BucketName,
@@ -20,6 +22,14 @@ const BUCKET_RULES: Record<
     allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
   },
   'memory-photos': {
+    maxBytes: 10 * 1024 * 1024,
+    allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/heic'],
+  },
+  'dream-destination-images': {
+    maxBytes: 10 * 1024 * 1024,
+    allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/heic'],
+  },
+  'live-moments': {
     maxBytes: 10 * 1024 * 1024,
     allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/heic'],
   },
