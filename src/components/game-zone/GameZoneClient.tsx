@@ -958,12 +958,12 @@ export function GameZoneClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* HERO HEADER (Warm Brick, Muted Coral & Deep Wine Parlor) */}
+      {/* HERO HEADER (Amarillo Florar, Lavanda Serena & Verde Oliva) */}
       <motion.section
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18 }}
-        className="rounded-2xl bg-gradient-to-br from-[#3D1216] via-[#4C171E] to-[#290B0E] border border-[#D47A6A]/55 p-6 sm:p-8 shadow-[0_18px_50px_rgba(18,5,7,0.6)] text-[#FBF0EC]"
+        className="rounded-2xl bg-gradient-to-br from-[#6B6482] via-[#7C7594] to-[#4F4D32] border border-[#EBD172]/65 p-6 sm:p-8 shadow-[0_18px_45px_rgba(41,40,29,0.22)] text-[#F7F6F3]"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex flex-col gap-2 max-w-2xl">

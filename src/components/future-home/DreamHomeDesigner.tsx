@@ -758,7 +758,7 @@ export function DreamHomeDesigner({
   return (
     <div className="flex flex-col gap-5">
       {/* Studio Top Bar: Saved Versions, Interior Style & Actions */}
-      <section className="rounded-2xl bg-gradient-to-br from-[#FAF7F2] via-[#EFE7DA] to-[#E5D9C6] border border-[#C9B7A6] p-4 sm:p-5 shadow-md flex flex-col gap-4">
+      <section className="rounded-2xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF2EB] to-[#DCECE6] border border-[#68AF9B] p-4 sm:p-5 shadow-md flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5 min-w-0 flex-1">
             <select
@@ -773,7 +773,7 @@ export function DreamHomeDesigner({
                   setHasUnsavedChanges(false);
                 }
               }}
-              className="max-w-xs rounded-lg bg-[#FFFFFF] border border-[#B09D8C] px-3 py-2 font-headline text-body-md text-[#2E231D] focus:outline-none focus:border-[#5E3A28]"
+              className="max-w-xs rounded-lg bg-[#FFFFFF] border border-[#68AF9B] px-3 py-2 font-headline text-body-md text-[#113E38] focus:outline-none focus:border-[#BF0034]"
             >
               {projects.map((proj) => (
                 <option key={proj.id} value={proj.id}>
@@ -791,7 +791,7 @@ export function DreamHomeDesigner({
               onChange={(e) =>
                 mutateActiveProject((p) => ({ ...p, title: e.target.value }))
               }
-              className="min-w-[180px] flex-1 max-w-sm rounded-lg bg-[#FFFFFF]/80 border border-[#D8CCC0] px-3 py-1.5 font-body text-body-sm text-[#2E231D] focus:outline-none focus:border-[#5E3A28]"
+              className="min-w-[180px] flex-1 max-w-sm rounded-lg bg-[#FFFFFF]/90 border border-[#C7DDD6] px-3 py-1.5 font-body text-body-sm text-[#113E38] focus:outline-none focus:border-[#199181]"
             />
           </div>
 
@@ -802,8 +802,8 @@ export function DreamHomeDesigner({
               title="Mark design as Favourite"
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm border transition-colors ${
                 activeProject.is_favorite
-                  ? 'bg-[#7D3B32] text-[#FAF7F2] border-[#7D3B32]'
-                  : 'bg-[#FFFFFF]/85 text-[#5E3A28] border-[#C9B7A6] hover:border-[#7D3B32]'
+                  ? 'bg-[#BF0034] text-white border-[#BF0034]'
+                  : 'bg-[#FFFFFF]/90 text-[#199181] border-[#68AF9B] hover:border-[#BF0034]'
               }`}
             >
               <Star
@@ -852,7 +852,7 @@ export function DreamHomeDesigner({
         </div>
 
         {/* Workspace View Mode & Room Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#C9B7A6]/60">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#68AF9B]/45">
           {/* Room Pills + Add Room */}
           <div className="flex flex-wrap items-center gap-1.5">
             {activeProject.rooms.map((room) => {
@@ -868,8 +868,8 @@ export function DreamHomeDesigner({
                   }}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label text-label-sm border transition-colors ${
                     isSelected
-                      ? 'bg-[#5E3A28] text-[#FAF7F2] border-[#5E3A28] shadow-sm'
-                      : 'bg-[#FAF7F2] text-[#5C4A40] border-[#D8CCC0] hover:border-[#5E3A28]'
+                      ? 'bg-[#199181] text-white border-[#199181] shadow-sm'
+                      : 'bg-[#FFFDF9] text-[#113E38] border-[#C7DDD6] hover:border-[#199181]'
                   }`}
                 >
                   <span>{room.name}</span>
@@ -882,7 +882,7 @@ export function DreamHomeDesigner({
             <button
               type="button"
               onClick={() => setAddRoomOpen(true)}
-              className="inline-flex items-center gap-1 rounded-full px-3 py-1 font-label text-label-sm border border-dashed border-[#7D3B32] text-[#7D3B32] hover:bg-[#7D3B32]/10"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-1 font-label text-label-sm border border-dashed border-[#BF0034] text-[#BF0034] hover:bg-[#BF0034]/10"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Room</span>
@@ -906,8 +906,8 @@ export function DreamHomeDesigner({
                   onClick={() => setWorkspaceMode(mode.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm border transition-colors ${
                     workspaceMode === mode.id
-                      ? 'bg-[#7D3B32] text-[#FAF7F2] border-[#7D3B32] shadow-sm'
-                      : 'bg-[#FAF7F2] text-[#2E231D] border-[#C9B7A6] hover:border-[#7D3B32]'
+                      ? 'bg-[#BF0034] text-white border-[#BF0034] shadow-sm'
+                      : 'bg-[#FFFDF9] text-[#113E38] border-[#C7DDD6] hover:border-[#BF0034]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -918,7 +918,7 @@ export function DreamHomeDesigner({
             <button
               type="button"
               onClick={() => setFullScreenPreview(true)}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm border border-[#5E3A28] text-[#5E3A28] bg-[#FAF7F2] hover:bg-[#5E3A28] hover:text-[#FAF7F2] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm border border-[#199181] text-[#199181] bg-[#FFFDF9] hover:bg-[#199181] hover:text-white transition-colors"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               <span>Full Screen</span>

@@ -3,7 +3,22 @@ export type ThemeId =
   | 'wine-red'
   | 'dusty-rose'
   | 'champagne'
-  | 'midnight-burgundy';
+  | 'midnight-burgundy'
+  | 'french-wine-butter'
+  | 'sunlit-olive-yellow'
+  | 'cherry-amour-blue'
+  | 'mint-aubergine'
+  | 'flame-saffron'
+  | 'underwater-lotus'
+  | 'flamingo-lagoon'
+  | 'coastal-surf-coral'
+  | 'coral-reef-abyss'
+  | 'ocean-blossom'
+  | 'luminous-poppies'
+  | 'rosy-lagoon'
+  | 'tulip-creamy-sand'
+  | 'santorini-aegean'
+  | 'amarillo-lavanda';
 
 export type PartnerRole = 'partner_1' | 'partner_2';
 

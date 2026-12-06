@@ -390,40 +390,40 @@ export function QuizZoneClient({
 
         {/* Result Banner when Completed */}
         {activeSession.status === 'completed' ? (
-          <div className="rounded-2xl bg-gradient-to-br from-[#6D213B] via-[#7A2843] to-[#52182C] border border-[#DFB98A]/55 p-6 sm:p-8 text-center flex flex-col items-center gap-4 text-[#FAF1F4] shadow-xl">
-            <Trophy className="w-10 h-10 text-[#DFB98A]" />
-            <span className="font-label text-label-md text-[#DFB98A] uppercase tracking-widest">
+          <div className="rounded-2xl bg-gradient-to-br from-[#0077C8] via-[#0062A6] to-[#486B1F] border border-[#F2C400]/65 p-6 sm:p-8 text-center flex flex-col items-center gap-4 text-white shadow-xl">
+            <Trophy className="w-10 h-10 text-[#F2C400]" />
+            <span className="font-label text-label-md text-[#F2C400] uppercase tracking-widest">
               {activeQuiz.title} — Results
             </span>
-            <h2 className="font-display text-display-md-mobile sm:text-display-md text-[#FAF1F4]">
+            <h2 className="font-display text-display-md-mobile sm:text-display-md text-white">
               {resultMsg.headline}
             </h2>
-            <p className="font-quote italic text-quote-md text-[#F4DFE6] max-w-lg">
+            <p className="font-quote italic text-quote-md text-white/95 max-w-lg">
               {resultMsg.note}
             </p>
 
             <div className="grid grid-cols-3 gap-3 sm:gap-4 w-full max-w-xl pt-4">
-              <div className="rounded-xl bg-[#FAF1F4]/10 border border-[#DFB98A]/35 backdrop-blur-sm p-4">
-                <span className="font-label text-label-sm text-[#F4DFE6]/90 block truncate">
+              <div className="rounded-xl bg-white/15 border border-[#F2C400]/40 backdrop-blur-sm p-4">
+                <span className="font-label text-label-sm text-white/90 block truncate">
                   {space.partner1_name}
                 </span>
-                <span className="font-display text-headline-md text-[#DFB98A] tabular-nums">
+                <span className="font-display text-headline-md text-[#F2C400] tabular-nums">
                   {activeSession.partner1_score}/{activeSession.total_questions}
                 </span>
               </div>
-              <div className="rounded-xl bg-[#FAF1F4]/15 border border-[#DFB98A]/50 backdrop-blur-sm p-4">
-                <span className="font-label text-label-sm text-[#FAF1F4]/95 block">
+              <div className="rounded-xl bg-white/20 border border-white/45 backdrop-blur-sm p-4">
+                <span className="font-label text-label-sm text-white block">
                   Matched
                 </span>
-                <span className="font-display text-headline-md text-[#FAF1F4] tabular-nums">
+                <span className="font-display text-headline-md text-white tabular-nums">
                   {activeSession.matching_answers}/{activeSession.total_questions}
                 </span>
               </div>
-              <div className="rounded-xl bg-[#FAF1F4]/10 border border-[#DFB98A]/35 backdrop-blur-sm p-4">
-                <span className="font-label text-label-sm text-[#F4DFE6]/90 block truncate">
+              <div className="rounded-xl bg-white/15 border border-[#F2C400]/40 backdrop-blur-sm p-4">
+                <span className="font-label text-label-sm text-white/90 block truncate">
                   {space.partner2_name}
                 </span>
-                <span className="font-display text-headline-md text-[#DFB98A] tabular-nums">
+                <span className="font-display text-headline-md text-[#F2C400] tabular-nums">
                   {activeSession.partner2_score}/{activeSession.total_questions}
                 </span>
               </div>
@@ -519,8 +519,8 @@ export function QuizZoneClient({
         </div>
 
         {activeSession.status !== 'completed' && (
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#7A2843] to-[#8C4A60] border border-[#DFB98A]/35 p-5 text-[#FAF1F4] shadow-md">
-            <p className="font-body text-body-sm text-[#FAF1F4]/95">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0077C8] to-[#005B9A] border border-[#F2C400]/50 p-5 text-white shadow-md">
+            <p className="font-body text-body-sm text-white/95">
               {myDone
                 ? 'All your answers are recorded. Submit now or wait for your partner!'
                 : `Select an option for all ${questions.length} questions before finalizing.`}
@@ -615,7 +615,7 @@ export function QuizZoneClient({
           onClick={() => setCategoryFilter('all')}
           className={`rounded-full px-4 py-1.5 font-label text-label-md border transition-colors ${
             categoryFilter === 'all'
-              ? 'bg-[#7A2843] text-[#FAF1F4] border-[#7A2843] shadow-sm'
+              ? 'bg-[#0077C8] text-white border-[#0077C8] shadow-sm'
               : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne/55'
           }`}
         >
@@ -628,7 +628,7 @@ export function QuizZoneClient({
             onClick={() => setCategoryFilter(cat)}
             className={`rounded-full px-4 py-1.5 font-label text-label-md border transition-colors ${
               categoryFilter === cat
-                ? 'bg-[#8C4A60] text-[#FAF1F4] border-[#8C4A60] shadow-sm'
+                ? 'bg-[#486B1F] text-white border-[#486B1F] shadow-sm'
                 : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne/55'
             }`}
           >
@@ -658,7 +658,7 @@ export function QuizZoneClient({
           {filteredQuizzes.map((quiz) => (
             <article
               key={quiz.id}
-              className="rounded-2xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-[0_10px_26px_rgba(61,24,38,0.10)] hover:-translate-y-1 hover:border-[#8C4A60] transition-all duration-200"
+              className="rounded-2xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-[0_10px_26px_rgba(10,45,77,0.10)] hover:-translate-y-1 hover:border-[#0077C8] transition-all duration-200"
             >
               <div className="flex flex-col gap-2">
                 <span className="font-label text-label-sm text-gold-accent uppercase tracking-wider">

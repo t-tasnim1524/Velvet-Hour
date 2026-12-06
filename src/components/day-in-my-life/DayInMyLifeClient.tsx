@@ -348,7 +348,7 @@ export function DayInMyLifeClient({
               {formatReadableDate(selectedDate)}
             </span>
             {selectedDate === localToday && (
-              <span className="rounded-full bg-[#873E2F] px-2.5 py-0.5 font-label text-[10px] uppercase tracking-widest text-[#FBF6F0]">
+              <span className="rounded-full bg-[#2A4038] px-2.5 py-0.5 font-label text-[10px] uppercase tracking-widest text-[#FCFBF4]">
                 Today
               </span>
             )}
@@ -393,9 +393,9 @@ export function DayInMyLifeClient({
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Daily Prompt Form (Warm Cream & Muted Terracotta Stationery — Exactly 3 Options) */}
-        <section className="lg:col-span-6 rounded-2xl bg-[#FBF6F0] border border-[#D4B8A8] p-5 sm:p-7 shadow-[0_12px_36px_rgba(61,34,27,0.08)] flex flex-col gap-4 relative overflow-hidden">
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#DFC8BC]">
+        {/* Daily Prompt Form (Sunlit Honey Yellow, Olive Slate & Ivory — Exactly 3 Options) */}
+        <section className="lg:col-span-6 rounded-2xl bg-[#FCFBF4] border border-[#D6CEAA] p-5 sm:p-7 shadow-[0_12px_36px_rgba(34,51,44,0.08)] flex flex-col gap-4 relative overflow-hidden">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#D6CEAA]">
             <div>
               <h2 className="font-headline text-headline-md text-heading">
                 {myEntryForSelectedDate
@@ -412,8 +412,8 @@ export function DayInMyLifeClient({
           </div>
 
           <form onSubmit={handleSave} className="flex flex-col gap-4">
-            <label className="rounded-xl bg-[#F6EDE4] border border-[#DFC8BC] p-3.5 flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-[#873E2F]">
+            <label className="rounded-xl bg-[#F4F1E4] border border-[#D6CEAA] p-3.5 flex flex-col gap-1.5">
+              <span className="font-label text-label-md text-[#8E6408]">
                 1. Best thing today
               </span>
               <textarea
@@ -422,12 +422,12 @@ export function DayInMyLifeClient({
                 value={bestThing}
                 onChange={(e) => setBestThing(e.target.value)}
                 placeholder="What brought a smile or warmth to your day..."
-                className="w-full rounded-lg bg-[#FFFBF7] border border-[#D8BEB0] px-3.5 py-2.5 text-body-md text-[#3D221B] placeholder:text-[#9A7267] focus:outline-none focus:border-[#873E2F] resize-y"
+                className="w-full rounded-lg bg-[#FFFFFF] border border-[#D6CEAA] px-3.5 py-2.5 text-body-md text-[#22332C] placeholder:text-[#637369] focus:outline-none focus:border-[#2A4038] resize-y"
               />
             </label>
 
-            <label className="rounded-xl bg-[#F2E6DD] border border-[#DABCB3] p-3.5 flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-[#9E4F3D]">
+            <label className="rounded-xl bg-[#ECE5C8] border border-[#D0C495] p-3.5 flex flex-col gap-1.5">
+              <span className="font-label text-label-md text-[#2A4038]">
                 2. Worst thing today
               </span>
               <textarea
@@ -436,12 +436,12 @@ export function DayInMyLifeClient({
                 value={worstThing}
                 onChange={(e) => setWorstThing(e.target.value)}
                 placeholder="Anything heavy, tiring, or frustrating you want to share..."
-                className="w-full rounded-lg bg-[#FFFBF7] border border-[#D8BEB0] px-3.5 py-2.5 text-body-md text-[#3D221B] placeholder:text-[#9A7267] focus:outline-none focus:border-[#873E2F] resize-y"
+                className="w-full rounded-lg bg-[#FFFFFF] border border-[#D6CEAA] px-3.5 py-2.5 text-body-md text-[#22332C] placeholder:text-[#637369] focus:outline-none focus:border-[#2A4038] resize-y"
               />
             </label>
 
-            <label className="rounded-xl bg-[#EDE0D4] border border-[#D1B0A2] p-3.5 flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-[#7A3528]">
+            <label className="rounded-xl bg-[#EFE6AE]/60 border border-[#DFB23E]/55 p-3.5 flex flex-col gap-1.5">
+              <span className="font-label text-label-md text-[#5B5675]">
                 3. Something I wanted to tell you
               </span>
               <textarea
@@ -450,7 +450,7 @@ export function DayInMyLifeClient({
                 value={wantedToTell}
                 onChange={(e) => setWantedToTell(e.target.value)}
                 placeholder={`A quiet thought just for ${partnerName}...`}
-                className="w-full rounded-lg bg-[#FFFBF7] border border-[#D8BEB0] px-3.5 py-2.5 text-body-md text-[#3D221B] placeholder:text-[#9A7267] focus:outline-none focus:border-[#873E2F] resize-y"
+                className="w-full rounded-lg bg-[#FFFFFF] border border-[#D6CEAA] px-3.5 py-2.5 text-body-md text-[#22332C] placeholder:text-[#637369] focus:outline-none focus:border-[#2A4038] resize-y"
               />
             </label>
 
@@ -470,25 +470,25 @@ export function DayInMyLifeClient({
           </form>
         </section>
 
-        {/* Partner's Reflection for Selected Day (Rose Beige Diary Sheet) */}
+        {/* Partner's Reflection for Selected Day (Honey Gold & Olive Diary Sheet) */}
         <section className="lg:col-span-6 flex flex-col gap-5">
-          <div className="rounded-2xl bg-gradient-to-br from-[#EDE0D4] via-[#F5EBE2] to-[#FBF6F0] border border-[#C48F7E] p-5 sm:p-7 shadow-[0_12px_36px_rgba(61,34,27,0.08)] flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#DFC8BC]">
+          <div className="rounded-2xl bg-gradient-to-br from-[#F2E488]/65 via-[#F4F1E4] to-[#FCFBF4] border border-[#D6CEAA] p-5 sm:p-7 shadow-[0_12px_36px_rgba(34,51,44,0.08)] flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#D6CEAA]">
               <div>
-                <span className="font-label text-label-sm uppercase tracking-widest text-[#873E2F]">
+                <span className="font-label text-label-sm uppercase tracking-widest text-[#8E6408]">
                   {partnerName}&apos;s Side
                 </span>
-                <h2 className="font-headline text-headline-md text-[#472017]">
+                <h2 className="font-headline text-headline-md text-[#22332C]">
                   {formatReadableDate(selectedDate)}
                 </h2>
               </div>
-              <Heart className="w-5 h-5 text-[#9E4F3D] fill-[#9E4F3D]/20 shrink-0" />
+              <Heart className="w-5 h-5 text-[#2A4038] fill-[#2A4038]/20 shrink-0" />
             </div>
 
             {!partnerEntryForSelectedDate ? (
-              <div className="rounded-xl bg-[#FFFBF7]/75 border border-dashed border-[#C48F7E] p-6 text-center flex flex-col items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#873E2F]" />
-                <p className="font-quote italic text-quote-md text-[#6E4337]">
+              <div className="rounded-xl bg-[#FCFBF4]/80 border border-dashed border-[#B98712] p-6 text-center flex flex-col items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#8E6408]" />
+                <p className="font-quote italic text-quote-md text-[#3F544A]">
                   {partnerName} hasn&apos;t written an entry for{' '}
                   {formatReadableDate(selectedDate)} yet.
                 </p>
@@ -496,36 +496,36 @@ export function DayInMyLifeClient({
             ) : (
               <div className="flex flex-col gap-3.5">
                 {partnerEntryForSelectedDate.best_thing && (
-                  <div className="rounded-xl bg-[#FFFBF7]/90 border border-[#DFC8BC] p-4 shadow-sm">
-                    <span className="font-label text-label-sm text-[#873E2F] block mb-1">
+                  <div className="rounded-xl bg-[#FFFFFF]/90 border border-[#D6CEAA] p-4 shadow-sm">
+                    <span className="font-label text-label-sm text-[#8E6408] block mb-1">
                       Best thing today
                     </span>
-                    <p className="font-body text-body-md text-[#3D221B] whitespace-pre-wrap">
+                    <p className="font-body text-body-md text-[#22332C] whitespace-pre-wrap">
                       {partnerEntryForSelectedDate.best_thing}
                     </p>
                   </div>
                 )}
                 {partnerEntryForSelectedDate.worst_thing && (
-                  <div className="rounded-xl bg-[#FFFBF7]/90 border border-[#DBBEB5] p-4 shadow-sm">
-                    <span className="font-label text-label-sm text-[#9E4F3D] block mb-1">
+                  <div className="rounded-xl bg-[#FFFFFF]/90 border border-[#D6CEAA] p-4 shadow-sm">
+                    <span className="font-label text-label-sm text-[#2A4038] block mb-1">
                       Worst thing today
                     </span>
-                    <p className="font-body text-body-md text-[#3D221B] whitespace-pre-wrap">
+                    <p className="font-body text-body-md text-[#22332C] whitespace-pre-wrap">
                       {partnerEntryForSelectedDate.worst_thing}
                     </p>
                   </div>
                 )}
                 {partnerEntryForSelectedDate.wanted_to_tell && (
-                  <div className="rounded-xl bg-[#F6EDE4] border border-[#C48F7E] p-4 shadow-sm">
-                    <span className="font-label text-label-sm text-[#7A3528] block mb-1">
+                  <div className="rounded-xl bg-[#F4F1E4] border border-[#DFB23E] p-4 shadow-sm">
+                    <span className="font-label text-label-sm text-[#5B5675] block mb-1">
                       Something I wanted to tell you
                     </span>
-                    <p className="font-quote italic text-quote-md text-[#472017] whitespace-pre-wrap">
+                    <p className="font-quote italic text-quote-md text-[#22332C] whitespace-pre-wrap">
                       “{partnerEntryForSelectedDate.wanted_to_tell}”
                     </p>
                   </div>
                 )}
-                <p className="font-label text-[11px] text-[#91675B]">
+                <p className="font-label text-[11px] text-[#637369]">
                   Written in {partnerEntryForSelectedDate.author_timezone}
                 </p>
               </div>

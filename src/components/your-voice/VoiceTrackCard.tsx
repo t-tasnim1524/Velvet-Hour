@@ -260,8 +260,8 @@ export function VoiceTrackCard({
       <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
         <div className="flex flex-col gap-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-label-sm font-label">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4F1B2E] border border-[#DDA08E]/40 px-2.5 py-0.5 text-[#FAF0EE]">
-              <Heart className="w-3 h-3 fill-[#DDA08E]/40" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#741353] border border-[#E9409B]/55 px-2.5 py-0.5 text-[#EAFBFB]">
+              <Heart className="w-3 h-3 fill-[#E9409B]" />
               {uploaderName}
             </span>
             {formattedDate && (
@@ -323,12 +323,12 @@ export function VoiceTrackCard({
         </blockquote>
       )}
 
-      {/* Custom Deep Wine & Rose Gold Studio Audio Player */}
+      {/* Custom Underwater Lotus Studio Audio Player */}
       <div
-        className={`rounded-xl bg-[#240914] border p-3.5 sm:p-4 flex flex-col gap-3 transition-shadow duration-300 ${
+        className={`rounded-xl bg-[#023A42] border p-3.5 sm:p-4 flex flex-col gap-3 transition-shadow duration-300 ${
           isPlaying
-            ? 'border-[#DDA08E]/75 shadow-[0_0_28px_rgba(221,160,142,0.22)]'
-            : 'border-[#6B293F]/60'
+            ? 'border-[#1CB6BB]/80 shadow-[0_0_28px_rgba(28,182,187,0.3)]'
+            : 'border-[#0E8594]/65'
         }`}
       >
         <div className="flex items-center gap-3.5 sm:gap-4">

@@ -450,31 +450,31 @@ export function TimeCapsuleClient({
             return (
               <article
                 key={cap.id}
-                className="rounded-2xl bg-surface-container/95 border border-[#5C293A] overflow-hidden shadow-[0_14px_40px_rgba(14,4,7,0.55)] flex flex-col justify-between backdrop-blur-md transition-transform hover:-translate-y-0.5"
+                className="rounded-2xl bg-surface-container/95 border border-[#8C252B] overflow-hidden shadow-[0_14px_40px_rgba(46,8,10,0.55)] flex flex-col justify-between backdrop-blur-md transition-transform hover:-translate-y-0.5"
               >
                 <div
-                  className="relative h-40 p-5 flex flex-col items-center justify-center gap-2 border-b border-[#6E344B]/60 text-center overflow-hidden"
+                  className="relative h-40 p-5 flex flex-col items-center justify-center gap-2 border-b border-[#FCA311]/35 text-center overflow-hidden"
                   style={{
-                    background: `radial-gradient(circle at 50% 35%, rgba(212,173,106,0.18), transparent 60%), linear-gradient(145deg, ${cap.envelope_theme === '#4A080C' ? '#33131E' : cap.envelope_theme} 0%, #1C080E 100%)`,
+                    background: `radial-gradient(circle at 50% 35%, rgba(252,163,17,0.22), transparent 60%), linear-gradient(145deg, ${cap.envelope_theme === '#4A080C' ? '#CC1122' : cap.envelope_theme} 0%, #2E080A 100%)`,
                   }}
                 >
                   <div
                     aria-hidden="true"
-                    className="vh-stars-twinkle absolute top-3 left-6 w-1.5 h-1.5 rounded-full bg-[#D4AD6A]"
+                    className="vh-stars-twinkle absolute top-3 left-6 w-1.5 h-1.5 rounded-full bg-[#FCA311]"
                   />
                   <div
                     aria-hidden="true"
-                    className="vh-stars-twinkle absolute bottom-4 right-8 w-1 h-1 rounded-full bg-[#F6EAE4]/80"
+                    className="vh-stars-twinkle absolute bottom-4 right-8 w-1 h-1 rounded-full bg-[#FFF4E6]/85"
                     style={{ animationDelay: '1.4s' }}
                   />
-                  <div className="relative z-10 w-13 h-13 p-3 rounded-full bg-[#1C080E] border-2 border-[#D4AD6A] flex items-center justify-center text-[#D4AD6A] shadow-[0_0_24px_rgba(212,173,106,0.3)]">
+                  <div className="relative z-10 w-13 h-13 p-3 rounded-full bg-[#2E080A] border-2 border-[#FCA311] flex items-center justify-center text-[#FCA311] shadow-[0_0_24px_rgba(252,163,17,0.35)]">
                     {isLocked ? (
                       <Lock className="w-5 h-5" />
                     ) : (
                       <Unlock className="w-5 h-5" />
                     )}
                   </div>
-                  <span className="relative z-10 rounded-full bg-[#1C080E]/80 border border-[#D4AD6A]/35 px-3 py-0.5 font-label text-[11px] uppercase tracking-widest text-[#FAF0EB]">
+                  <span className="relative z-10 rounded-full bg-[#2E080A]/85 border border-[#FCA311]/45 px-3 py-0.5 font-label text-[11px] uppercase tracking-widest text-[#FFF4E6]">
                     {isLocked
                       ? getTimeRemainingLabel(cap.unlock_at, nowMs)
                       : p1Opened && p2Opened

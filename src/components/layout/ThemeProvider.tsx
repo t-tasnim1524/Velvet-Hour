@@ -44,12 +44,25 @@ export function ThemeProvider({
   initialTheme: ThemeId;
   children: React.ReactNode;
 }) {
-  const [theme, setTheme] = useState<ThemeId>(initialTheme);
+  const [theme, setThemeState] = useState<ThemeId>(initialTheme);
   const appliedThemeRef = useRef<ThemeId | null>(null);
 
   useEffect(() => {
-    setTheme(initialTheme);
+    try {
+      const localOverride = window.localStorage.getItem('vh_custom_theme_override') as ThemeId | null;
+      if (localOverride && initialTheme === 'deep-burgundy') {
+        setThemeState(localOverride);
+        return;
+      }
+    } catch {
+      // ignore storage unavailability
+    }
+    setThemeState(initialTheme);
   }, [initialTheme]);
+
+  const setTheme = (next: ThemeId) => {
+    setThemeState(next);
+  };
 
   const config = useMemo(() => getThemeConfig(theme), [theme]);
 

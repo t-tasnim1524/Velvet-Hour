@@ -194,12 +194,29 @@ export function OurSpaceClient({
         .eq('id', initialSpace.id);
 
       if (error) {
+        if (error.message.includes('couple_spaces_theme_check')) {
+          try {
+            window.localStorage.setItem('vh_custom_theme_override', previewTheme);
+          } catch {
+            // ignore storage errors
+          }
+          toast(
+            `Applied "${previewConfig.name}" locally! Run migration 0011_custom_themes.sql in Supabase to sync this theme to your partner as well.`,
+            'info'
+          );
+          return;
+        }
         setSavedTheme(previousTheme);
         applyGlobalTheme(previousTheme);
         toast(error.message, 'error');
         return;
       }
 
+      try {
+        window.localStorage.removeItem('vh_custom_theme_override');
+      } catch {
+        // ignore
+      }
       toast(`Applied "${previewConfig.name}" theme for both of you!`, 'success');
     } finally {
       setSavingTheme(false);
@@ -448,7 +465,7 @@ export function OurSpaceClient({
       {/* THEME TAB */}
       {tab === 'theme' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 flex flex-col gap-3">
+          <div className="lg:col-span-7 flex flex-col gap-3 max-h-[680px] overflow-y-auto pr-1">
             {THEME_LIST.map((t) => {
               const isSelected = previewTheme === t.id;
               const isCurrent = savedTheme === t.id;

@@ -50,15 +50,15 @@ export function DateNightClient({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-2xl bg-gradient-to-r from-[#450912] via-[#5B0F1A] to-[#32050B] border border-[#E5B475]/45 p-6 sm:p-7 shadow-[0_18px_45px_rgba(20,2,5,0.55)]">
-        <span className="font-label text-label-md text-[#E5B475] uppercase tracking-widest">
-          Candlelit Cinema &amp; Shared Living Room
+      <div className="rounded-2xl bg-gradient-to-r from-[#F4EECA] via-[#F8E47A]/65 to-[#FEB25F]/45 border border-[#C0CA84] p-6 sm:p-7 shadow-[0_14px_38px_rgba(44,51,26,0.10)]">
+        <span className="font-label text-label-md text-[#A8570E] uppercase tracking-widest">
+          Sunlit Cinema &amp; Shared Living Room
         </span>
-        <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-[#FFF7F0]">
+        <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-[#2C331A]">
           Virtual Date Night
         </h1>
-        <p className="font-quote italic text-quote-md text-[#EED5C6]">
-          Synchronized cinema, playful rituals, and candlelit evenings planned for two.
+        <p className="font-quote italic text-quote-md text-[#4A542F]">
+          Synchronized cinema, playful rituals, and warm sunlit evenings planned for two.
         </p>
       </div>
 
@@ -74,11 +74,11 @@ export function DateNightClient({
               onClick={() => setTab(t.id)}
               className={`inline-flex items-center gap-2 rounded-full px-5 py-2 font-label text-label-md border transition-all ${
                 active
-                  ? 'bg-gradient-to-r from-[#8E1B2A] to-[#5F0E19] text-[#FFF7F0] border-[#E5B475] shadow-[0_0_20px_rgba(229,180,117,0.22)]'
-                  : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-[#E5B475]/60 hover:text-heading'
+                  ? 'bg-gradient-to-r from-[#C96E18] to-[#DF7224] text-[#FBF8E4] border-[#C96E18] shadow-sm'
+                  : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-[#C96E18]/60 hover:text-heading'
               }`}
             >
-              <Icon className={`w-4 h-4 ${active ? 'text-champagne' : 'text-gold-accent'}`} />
+              <Icon className={`w-4 h-4 ${active ? 'text-[#F8E47A]' : 'text-[#C96E18]'}`} />
               <span>{t.label}</span>
             </button>
           );

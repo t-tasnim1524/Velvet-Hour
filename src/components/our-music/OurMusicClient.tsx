@@ -217,17 +217,17 @@ export function OurMusicClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Deep Plum & Mulberry Listening Lounge Header + Vinyl Motif */}
-      <header className="relative rounded-2xl bg-gradient-to-br from-[#2E1023] via-[#3D172F] to-[#1D0916] border border-[#D692A3]/40 p-6 sm:p-8 shadow-[0_20px_55px_rgba(14,4,11,0.6)] flex items-center justify-between gap-6 overflow-hidden">
+      {/* Ocean Depth & Blossom Pink Listening Lounge Header + Vinyl Motif */}
+      <header className="relative rounded-2xl bg-gradient-to-br from-[#0D3A5C] via-[#144B73] to-[#08253C] border border-[#F7A8C1]/45 p-6 sm:p-8 shadow-[0_20px_55px_rgba(6,28,46,0.6)] flex items-center justify-between gap-6 overflow-hidden">
         <div className="flex flex-col gap-2">
-          <span className="font-label text-label-sm uppercase tracking-[0.2em] text-[#D692A3] flex items-center gap-2">
+          <span className="font-label text-label-sm uppercase tracking-[0.2em] text-[#C8D24A] flex items-center gap-2">
             <Music2 className="w-3.5 h-3.5" />
             Our Music · Shared YouTube Playlist
           </span>
-          <h1 className="font-display text-display-md sm:text-display-lg text-[#FCF4F8] leading-tight">
+          <h1 className="font-display text-display-md sm:text-display-lg text-[#FFF5F8] leading-tight">
             Songs Between Our Miles
           </h1>
-          <p className="font-quote italic text-quote-md text-[#E4C8D8]">
+          <p className="font-quote italic text-quote-md text-[#FFD6E3]">
             Share a song you are listening to right now—played through YouTube’s
             official player for both of you.
           </p>
@@ -235,10 +235,10 @@ export function OurMusicClient({
 
         <div
           aria-hidden="true"
-          className="hidden sm:flex items-center justify-center w-24 h-24 rounded-full bg-[#190813] border-4 border-[#D692A3]/40 shadow-[0_0_30px_rgba(214,146,163,0.22)] shrink-0 vh-vinyl-spin"
+          className="hidden sm:flex items-center justify-center w-24 h-24 rounded-full bg-[#08253C] border-4 border-[#F7A8C1]/55 shadow-[0_0_30px_rgba(247,168,193,0.28)] shrink-0 vh-vinyl-spin"
         >
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#D692A3] to-[#802A52] border-2 border-[#190813] flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-[#190813]" />
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#F7A8C1] to-[#C8D24A] border-2 border-[#08253C] flex items-center justify-center">
+            <div className="w-2 h-2 rounded-full bg-[#08253C]" />
           </div>
         </div>
       </header>
@@ -397,8 +397,8 @@ export function OurMusicClient({
                 onClick={() => setActiveSongId(song.id)}
                 className={`rounded-xl bg-surface-container border p-4 flex items-center gap-4 cursor-pointer transition-all ${
                   isActive
-                    ? 'border-[#D692A3] ring-2 ring-[#D692A3]/40 shadow-[0_0_24px_rgba(214,146,163,0.22)]'
-                    : 'border-outline-variant hover:border-[#D692A3]/60'
+                    ? 'border-[#F7A8C1] ring-2 ring-[#F7A8C1]/45 shadow-[0_0_24px_rgba(247,168,193,0.28)]'
+                    : 'border-outline-variant hover:border-[#C8D24A]/65'
                 }`}
               >
                 <div className="relative w-24 h-16 shrink-0 rounded-lg overflow-hidden border border-champagne/30 bg-dark-wine">

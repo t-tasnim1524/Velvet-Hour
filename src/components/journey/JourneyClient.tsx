@@ -190,16 +190,16 @@ export function JourneyClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Burnt Sienna, Antique Rose & Warm Caramel Header */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#FAF2EC] via-[#EEDDD0] to-[#E3C9B7] border border-[#C28C6E] p-6 sm:p-7 shadow-[0_14px_36px_rgba(61,30,20,0.10)] flex flex-col md:flex-row md:items-end justify-between gap-4">
+      {/* Rosy Lagoon Wedding Header */}
+      <div className="rounded-2xl bg-gradient-to-r from-[#CBEAE7] via-[#F8CEDE]/75 to-[#80D6EE]/55 border border-[#4FA19D] p-6 sm:p-7 shadow-[0_14px_36px_rgba(18,61,59,0.10)] flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="font-label text-label-md text-[#8F4128] uppercase tracking-widest">
+          <span className="font-label text-label-md text-[#276E6A] uppercase tracking-widest">
             Interactive Map &amp; Timeline
           </span>
-          <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-[#471C12]">
+          <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-[#123D3B]">
             Our Journey
           </h1>
-          <p className="font-quote italic text-quote-md text-[#6E3F30]">
+          <p className="font-quote italic text-quote-md text-[#2D605D]">
             Every city, café, and milestone plotted across your shared story.
           </p>
         </div>

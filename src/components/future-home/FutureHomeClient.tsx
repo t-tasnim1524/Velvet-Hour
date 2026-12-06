@@ -721,13 +721,13 @@ export function FutureHomeClient({
         </Button>
       </div>
 
-      {/* Visual Summary Dashboard (Warm Ivory, Mushroom Beige & Walnut Brown) */}
+      {/* Visual Summary Dashboard (Coastal Surf Coral & Deep Seafoam) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="rounded-xl bg-gradient-to-br from-[#EDE6DB] to-[#FAF7F2] border border-[#C9B7A6] p-4 shadow-sm">
-          <span className="font-label text-[10px] uppercase tracking-widest text-[#5E3A28] block">
+        <div className="rounded-xl bg-gradient-to-br from-[#DCECE6] to-[#FFFDF9] border border-[#68AF9B] p-4 shadow-sm">
+          <span className="font-label text-[10px] uppercase tracking-widest text-[#199181] block">
             Studio Blueprint
           </span>
-          <span className="font-headline text-headline-md text-[#2E231D] tabular-nums">
+          <span className="font-headline text-headline-md text-[#113E38] tabular-nums">
             {studioStats.roomCount} rooms · {studioStats.furnitureCount} pieces
           </span>
         </div>
@@ -792,7 +792,7 @@ export function FutureHomeClient({
           onClick={() => setActiveView('studio')}
           className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-md border transition-colors ${
             activeView === 'studio'
-              ? 'bg-[#5E3A28] text-[#FAF7F2] border-[#5E3A28] shadow-sm'
+              ? 'bg-[#BF0034] text-white border-[#BF0034] shadow-sm'
               : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne'
           }`}
         >
@@ -804,7 +804,7 @@ export function FutureHomeClient({
           onClick={() => setActiveView('rooms')}
           className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-md border transition-colors ${
             activeView === 'rooms'
-              ? 'bg-[#5E3A28] text-[#FAF7F2] border-[#5E3A28] shadow-sm'
+              ? 'bg-[#199181] text-white border-[#199181] shadow-sm'
               : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne'
           }`}
         >
@@ -816,7 +816,7 @@ export function FutureHomeClient({
           onClick={() => setActiveView('wishlist')}
           className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-md border transition-colors ${
             activeView === 'wishlist'
-              ? 'bg-[#5E3A28] text-[#FAF7F2] border-[#5E3A28] shadow-sm'
+              ? 'bg-[#F97958] text-white border-[#F97958] shadow-sm'
               : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne'
           }`}
         >
@@ -846,7 +846,7 @@ export function FutureHomeClient({
               onClick={() => setSectionFilter('all')}
               className={`rounded-full px-3.5 py-1.5 font-label text-label-sm border transition-colors ${
                 sectionFilter === 'all'
-                  ? 'bg-[#5E3A28] text-[#FAF7F2] border-[#5E3A28]'
+                  ? 'bg-[#199181] text-white border-[#199181]'
                   : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne'
               }`}
             >
@@ -857,8 +857,8 @@ export function FutureHomeClient({
               onClick={() => setSectionFilter('favorites')}
               className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-label text-label-sm border transition-colors ${
                 sectionFilter === 'favorites'
-                  ? 'bg-[#7D3B32] text-[#FAF7F2] border-[#7D3B32]'
-                  : 'bg-surface-container text-[#7D3B32] border-[#C9B0A6] hover:border-[#7D3B32]'
+                  ? 'bg-[#BF0034] text-white border-[#BF0034]'
+                  : 'bg-surface-container text-[#BF0034] border-[#E84E5E]/50 hover:border-[#BF0034]'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
@@ -871,7 +871,7 @@ export function FutureHomeClient({
                 onClick={() => setSectionFilter(sec)}
                 className={`rounded-full px-3.5 py-1.5 font-label text-label-sm border transition-colors ${
                   sectionFilter === sec
-                    ? 'bg-[#5E3A28] text-[#FAF7F2] border-[#5E3A28]'
+                    ? 'bg-[#199181] text-white border-[#199181]'
                     : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne/60'
                 }`}
               >
@@ -1240,10 +1240,10 @@ export function FutureHomeClient({
                         className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-label text-label-sm border transition-colors ${
                           item.status === st.key
                             ? st.key === 'completed'
-                              ? 'bg-[#566345] text-[#FAF7F2] border-[#566345] font-semibold'
+                              ? 'bg-[#199181] text-white border-[#199181] font-semibold'
                               : st.key === 'planned'
-                                ? 'bg-[#7D3B32] text-[#FAF7F2] border-[#7D3B32] font-semibold'
-                                : 'bg-[#5E3A28] text-[#FAF7F2] border-[#5E3A28]'
+                                ? 'bg-[#F97958] text-white border-[#F97958] font-semibold'
+                                : 'bg-[#BF0034] text-white border-[#BF0034]'
                             : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-champagne/60'
                         }`}
                       >
