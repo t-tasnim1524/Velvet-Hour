@@ -189,12 +189,12 @@ export function YouTubeMusicPlayer({
   return (
     <section
       aria-label="Now playing"
-      className="rounded-2xl bg-surface-container border border-champagne/40 p-5 sm:p-6 shadow-2xl shadow-dark-wine/60 flex flex-col gap-5"
+      className="rounded-2xl bg-gradient-to-br from-[#163640]/95 via-[#102931]/95 to-[#0B1E24]/97 border border-[#F0B962]/45 ring-1 ring-inset ring-[#45BFC6]/15 p-5 sm:p-6 shadow-[0_22px_56px_rgba(6,17,21,0.75)] flex flex-col gap-5"
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         {/* Official Compliant YouTube Embed Stage (visible, unobscured minimal frame) */}
         <div className="md:col-span-5">
-          <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-champagne/35 bg-dark-wine shadow-lg">
+          <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-[#F0B962]/40 bg-[#0A1D23] shadow-lg">
             <div ref={playerMountRef} className="w-full h-full" />
           </div>
         </div>
@@ -203,13 +203,13 @@ export function YouTubeMusicPlayer({
         <div className="md:col-span-7 flex flex-col gap-3 min-w-0">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <span className="font-label text-label-sm uppercase tracking-widest text-champagne">
-                Now Playing · Shared by {sharedByLabel}
+              <span className="font-label text-label-sm uppercase tracking-widest text-[#F9D28A]">
+                Spinning Now · Shared by {sharedByLabel}
               </span>
-              <h2 className="font-headline text-headline-md sm:text-headline-lg text-heading mt-1 line-clamp-2">
+              <h2 className="font-headline text-headline-md sm:text-headline-lg text-[#F7FCFC] mt-1 line-clamp-2">
                 {song.title}
               </h2>
-              <p className="font-label text-label-sm text-on-surface-muted">
+              <p className="font-label text-label-sm text-[#8EB2B8]">
                 {song.channel_title}
               </p>
             </div>
@@ -220,8 +220,8 @@ export function YouTubeMusicPlayer({
               onClick={onToggleFavorite}
               className={`shrink-0 w-10 h-10 rounded-full border flex items-center justify-center transition-colors touch-manipulation ${
                 isFavorite
-                  ? 'bg-velvet-red border-champagne text-champagne'
-                  : 'bg-surface-container-low border-outline-variant text-on-surface-muted hover:border-champagne hover:text-champagne'
+                  ? 'bg-[#B91C22] border-[#F0B962] text-[#FFE09E]'
+                  : 'bg-[#102B33] border-[#2A636E] text-[#8EB2B8] hover:border-[#F0B962] hover:text-[#F0B962]'
               }`}
             >
               <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />

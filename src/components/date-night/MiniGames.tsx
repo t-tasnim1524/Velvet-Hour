@@ -28,7 +28,7 @@ function checkWinner(board: Array<'X' | 'O' | null>): 'X' | 'O' | 'draw' | null 
   return null;
 }
 
-const DOODLE_COLORS = ['#D8B98B', '#FAF6F2', '#D9C5BE', '#7A161D'];
+const DOODLE_COLORS = ['#F6C87A', '#FFF7ED', '#E88B4D', '#C9A97E'];
 
 export function MiniGames({
   spaceId,
@@ -53,7 +53,7 @@ export function MiniGames({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
   const lastPtRef = useRef<{ x: number; y: number } | null>(null);
-  const [brushColor, setBrushColor] = useState('#D8B98B');
+  const [brushColor, setBrushColor] = useState('#F6C87A');
   const channelRef = useRef<ReturnType<ReturnType<typeof createClient>['channel']> | null>(null);
 
   const drawSegment = (

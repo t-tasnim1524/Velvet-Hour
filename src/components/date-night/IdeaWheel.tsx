@@ -8,12 +8,12 @@ import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import type { DateIdea } from '@/types/database';
 
 const WHEEL_COLORS = [
-  '#4A080C',
-  '#380508',
-  '#5D0E12',
-  '#7A161D',
-  '#591015',
-  '#6B161C',
+  '#4E2C1B',
+  '#381E12',
+  '#693A22',
+  '#874D2C',
+  '#5B321E',
+  '#784326',
 ];
 
 export function IdeaWheel({
@@ -212,14 +212,14 @@ export function IdeaWheel({
                   <path
                     d={`M100,100 L${x1},${y1} A100,100 0 ${largeArc},1 ${x2},${y2} Z`}
                     fill={WHEEL_COLORS[index % WHEEL_COLORS.length]}
-                    stroke="#D8B98B"
+                    stroke="#F6C87A"
                     strokeOpacity="0.45"
                     strokeWidth="0.8"
                   />
                   <text
                     x="100"
                     y="100"
-                    fill="#FAF6F2"
+                    fill="#FFF7ED"
                     fontSize="6.8"
                     fontFamily="Inter, sans-serif"
                     textAnchor="middle"
@@ -236,8 +236,8 @@ export function IdeaWheel({
               cx="100"
               cy="100"
               r="14"
-              fill="#380508"
-              stroke="#D8B98B"
+              fill="#241309"
+              stroke="#F6C87A"
               strokeWidth="2"
             />
           </svg>

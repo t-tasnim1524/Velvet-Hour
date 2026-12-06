@@ -217,28 +217,39 @@ export function OurMusicClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Ocean Depth & Blossom Pink Listening Lounge Header + Vinyl Motif */}
-      <header className="relative rounded-2xl bg-gradient-to-br from-[#0D3A5C] via-[#144B73] to-[#08253C] border border-[#F7A8C1]/45 p-6 sm:p-8 shadow-[0_20px_55px_rgba(6,28,46,0.6)] flex items-center justify-between gap-6 overflow-hidden">
-        <div className="flex flex-col gap-2">
-          <span className="font-label text-label-sm uppercase tracking-[0.2em] text-[#C8D24A] flex items-center gap-2">
-            <Music2 className="w-3.5 h-3.5" />
-            Our Music · Shared YouTube Playlist
+      {/* Translucent Ruby Vinyl & Ice-Teal Turntable Listening Lounge Header */}
+      <header className="relative rounded-2xl bg-gradient-to-br from-[#142F38]/92 via-[#1D424E]/92 to-[#0B2027]/95 border border-[#F0B962]/50 ring-1 ring-inset ring-[#45BFC6]/15 p-6 sm:p-8 shadow-[0_22px_60px_rgba(6,17,21,0.75)] flex items-center justify-between gap-6 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-[#B91C22]/22 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-12 w-72 h-72 rounded-full bg-[#F0B962]/14 blur-3xl"
+        />
+        <div className="relative flex flex-col gap-2">
+          <span className="font-label text-label-sm uppercase tracking-[0.22em] text-[#F9D28A] flex items-center gap-2">
+            <Music2 className="w-3.5 h-3.5 text-[#45BFC6]" />
+            Our Music · Crimson Vinyl Lounge
           </span>
-          <h1 className="font-display text-display-md sm:text-display-lg text-[#FFF5F8] leading-tight">
+          <h1 className="font-display text-display-md sm:text-display-lg text-[#F7FCFC] leading-tight">
             Songs Between Our Miles
           </h1>
-          <p className="font-quote italic text-quote-md text-[#FFD6E3]">
-            Share a song you are listening to right now—played through YouTube’s
-            official player for both of you.
+          <p className="font-quote italic text-quote-md text-[#C6E0E3]">
+            Share a song you are listening to right now—spinning on your shared
+            ruby turntable between cities.
           </p>
         </div>
 
+        {/* Spinning Ruby-Crimson Vinyl with Emerald-Teal Center Label */}
         <div
           aria-hidden="true"
-          className="hidden sm:flex items-center justify-center w-24 h-24 rounded-full bg-[#08253C] border-4 border-[#F7A8C1]/55 shadow-[0_0_30px_rgba(247,168,193,0.28)] shrink-0 vh-vinyl-spin"
+          className="relative hidden sm:flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-[#D0232B] via-[#8F1218] to-[#560A0E] border-2 border-[#EA4C4E]/65 shadow-[0_0_34px_rgba(208,35,43,0.38)] shrink-0 vh-vinyl-spin"
         >
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#F7A8C1] to-[#C8D24A] border-2 border-[#08253C] flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-[#08253C]" />
+          <div className="absolute inset-2 rounded-full border border-[#FFE09E]/20" />
+          <div className="absolute inset-4 rounded-full border border-[#FFE09E]/15" />
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#169AA3] to-[#0B6168] border-2 border-[#F0B962]/75 flex items-center justify-center shadow-inner">
+            <div className="w-2 h-2 rounded-full bg-[#F9D28A]" />
           </div>
         </div>
       </header>
@@ -395,10 +406,10 @@ export function OurMusicClient({
               <article
                 key={song.id}
                 onClick={() => setActiveSongId(song.id)}
-                className={`rounded-xl bg-surface-container border p-4 flex items-center gap-4 cursor-pointer transition-all ${
+                className={`rounded-xl bg-gradient-to-br from-[#173842]/95 to-[#102931]/96 border p-4 flex items-center gap-4 cursor-pointer transition-all ${
                   isActive
-                    ? 'border-[#F7A8C1] ring-2 ring-[#F7A8C1]/45 shadow-[0_0_24px_rgba(247,168,193,0.28)]'
-                    : 'border-outline-variant hover:border-[#C8D24A]/65'
+                    ? 'border-[#F0B962] ring-2 ring-[#EA4C4E]/45 shadow-[0_0_26px_rgba(234,76,78,0.24)]'
+                    : 'border-[#2A636E] hover:border-[#45BFC6]/70'
                 }`}
               >
                 <div className="relative w-24 h-16 shrink-0 rounded-lg overflow-hidden border border-champagne/30 bg-dark-wine">

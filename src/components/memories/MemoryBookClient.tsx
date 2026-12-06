@@ -335,29 +335,38 @@ export function MemoryBookClient({
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span className="font-label text-label-md text-gold-accent uppercase tracking-widest">
-            Digital Scrapbook
+      {/* Golden-Hour Analog Silhouette Header */}
+      <div className="relative rounded-2xl bg-gradient-to-br from-[#541C11]/94 via-[#3B120B]/95 to-[#220905]/96 border border-[#F5B787]/45 ring-1 ring-inset ring-[#F5B787]/15 p-6 sm:p-8 shadow-[0_22px_56px_rgba(18,7,5,0.74)] flex flex-col md:flex-row md:items-end justify-between gap-4 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-[#E86333]/24 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-10 w-64 h-64 rounded-full bg-[#F5B787]/16 blur-3xl"
+        />
+        <div className="relative">
+          <span className="font-label text-label-sm text-[#FAD4B4] uppercase tracking-[0.22em] block mb-1.5">
+            Golden-Hour Film Archive · Digital Scrapbook
           </span>
-          <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-heading">
+          <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-[#FFF5EC]">
             Our Memory Book
           </h1>
-          <p className="font-quote italic text-quote-md text-on-surface-variant">
-            Polaroids, handwritten notes, and the evenings worth keeping forever.
+          <p className="font-quote italic text-quote-md text-[#F4CDB6] mt-1">
+            Sunlit silhouettes, film-grain polaroids, and the evenings worth
+            keeping forever.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-full bg-surface-container border border-outline-variant p-1">
+        <div className="relative flex flex-wrap items-center gap-3">
+          <div className="inline-flex rounded-full bg-[#240B07]/90 border border-[#7D3928] p-1">
             <button
               type="button"
               onClick={() => setViewMode('book')}
               className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label text-label-md transition-colors ${
                 viewMode === 'book'
-                  ? 'bg-[#CE1F1B] text-[#F6F4EF] border border-[#B8181B]'
-                  : 'text-on-surface-variant hover:text-heading border border-transparent'
+                  ? 'bg-gradient-to-r from-[#E86333] to-[#C74323] text-[#FFF5EC] border border-[#F5B787]/50'
+                  : 'text-[#F4CDB6] hover:text-[#FFF5EC] border border-transparent'
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -368,8 +377,8 @@ export function MemoryBookClient({
               onClick={() => setViewMode('grid')}
               className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label text-label-md transition-colors ${
                 viewMode === 'grid'
-                  ? 'bg-[#CE1F1B] text-[#F6F4EF] border border-[#B8181B]'
-                  : 'text-on-surface-variant hover:text-heading border border-transparent'
+                  ? 'bg-gradient-to-r from-[#E86333] to-[#C74323] text-[#FFF5EC] border border-[#F5B787]/50'
+                  : 'text-[#F4CDB6] hover:text-[#FFF5EC] border border-transparent'
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -473,11 +482,11 @@ export function MemoryBookClient({
         />
       ) : viewMode === 'book' ? (
         <div className="flex flex-col gap-5">
-          {/* Two-Page 3D Scrapbook (Cherry Amour & Baby Blue Binding) */}
+          {/* Two-Page 3D Scrapbook (Golden-Hour Analog Film Binding) */}
           <div
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="book-perspective relative rounded-2xl bg-gradient-to-b from-[#B8181B] via-[#9C1417] to-[#781014] border-2 border-[#B8D6EC] p-3 sm:p-6 shadow-2xl shadow-[#16293D]/25"
+            className="book-perspective relative rounded-2xl bg-gradient-to-b from-[#8F2917] via-[#6B1C10] to-[#461009] border-2 border-[#F5B787]/55 p-3 sm:p-6 shadow-2xl shadow-[#180A07]/65"
           >
             <AnimatePresence initial={false} custom={flipDirection}>
               <motion.div
