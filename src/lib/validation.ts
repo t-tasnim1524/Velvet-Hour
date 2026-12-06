@@ -342,3 +342,97 @@ export const timeCapsuleReflectionSchema = z.object({
     .trim()
     .max(2000, 'Reflection must be 2000 characters or fewer'),
 });
+
+export const DREAM_HOME_STYLES_ENUM = [
+  'Modern Minimalist',
+  'Scandinavian',
+  'Luxury Contemporary',
+  'Cozy Cottage',
+  'Japandi',
+  'Classic European',
+] as const;
+
+export const DREAM_HOME_ROOM_TYPES_ENUM = [
+  'Living Room',
+  'Bedroom',
+  'Kitchen',
+  'Bathroom',
+  'Dining Room',
+  'Garden',
+] as const;
+
+export const dreamHomePlacedItemSchema = z.object({
+  id: z.string().min(1).max(80),
+  catalogId: z.string().min(1).max(60),
+  label: z.string().trim().min(1).max(100),
+  category: z.string().trim().min(1).max(60),
+  x: z.number().finite().min(0).max(700),
+  y: z.number().finite().min(0).max(500),
+  width: z.number().finite().min(12).max(400),
+  height: z.number().finite().min(12).max(320),
+  rotation: z.number().finite().min(-360).max(360),
+  color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  zIndex: z.number().int().min(0).max(50).optional(),
+});
+
+export const dreamHomeRoomSchema = z.object({
+  id: z.string().min(1).max(80),
+  name: z.string().trim().min(1).max(80),
+  type: z.enum(DREAM_HOME_ROOM_TYPES_ENUM),
+  width: z.number().finite().min(320).max(800),
+  height: z.number().finite().min(240).max(600),
+  wallColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  wallpaper: z.enum([
+    'smooth',
+    'linen',
+    'wainscoting',
+    'botanical',
+    'fluted-wood',
+    'herringbone',
+  ]),
+  floorMaterial: z.enum([
+    'warm-oak',
+    'walnut-parquet',
+    'travertine-stone',
+    'terracotta-tile',
+    'charcoal-slate',
+    'garden-lawn',
+    'boucle-carpet',
+  ]),
+  floorColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  lightingMood: z.enum(['daylight', 'golden-hour', 'candlelit']),
+  floorX: z.number().int().min(0).max(10),
+  floorY: z.number().int().min(0).max(10),
+  items: z.array(dreamHomePlacedItemSchema).max(60),
+});
+
+export const dreamHomeProjectCreateSchema = z.object({
+  title: z.string().trim().min(1, 'Design title is required').max(160),
+  templateKey: z.string().trim().min(1).max(60).default('paris-apartment'),
+  styleKey: z.enum(DREAM_HOME_STYLES_ENUM).default('Classic European'),
+  rooms: z.array(dreamHomeRoomSchema).min(1).max(16),
+  isFavorite: z.boolean().optional().default(false),
+  isActive: z.boolean().optional().default(true),
+});
+
+export const dreamHomeProjectUpdateSchema = z.object({
+  title: z.string().trim().min(1).max(160).optional(),
+  templateKey: z.string().trim().min(1).max(60).optional(),
+  styleKey: z.enum(DREAM_HOME_STYLES_ENUM).optional(),
+  rooms: z.array(dreamHomeRoomSchema).min(1).max(16).optional(),
+  isFavorite: z.boolean().optional(),
+  isActive: z.boolean().optional(),
+});
+
+export const dreamHomeCommentSchema = z.object({
+  action: z.literal('comment'),
+  roomId: z.string().max(80).nullable().optional(),
+  body: z.string().trim().min(1, 'Write a note before posting').max(1500),
+});
+
+export const dreamHomeVoteSchema = z.object({
+  action: z.literal('vote'),
+  targetType: z.enum(['style', 'room', 'item', 'material']),
+  targetId: z.string().trim().min(1).max(120),
+  vote: z.union([z.literal(1), z.literal(-1)]),
+});

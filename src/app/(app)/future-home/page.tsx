@@ -6,6 +6,9 @@ import {
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { FutureHomeClient } from '@/components/future-home/FutureHomeClient';
 import type {
+  FutureHomeDesignComment,
+  FutureHomeDesignProject,
+  FutureHomeDesignVote,
   FutureHomeFavorite,
   FutureHomeIdea,
   FutureHomeIdeaComment,
@@ -24,6 +27,9 @@ export default async function FutureHomePage() {
     { data: reactionsData },
     { data: favoritesData },
     { data: wishlistData },
+    { data: designsData, error: designsError },
+    { data: designCommentsData },
+    { data: designVotesData },
   ] = await Promise.all([
     supabase
       .from('future_home_ideas')
@@ -48,6 +54,20 @@ export default async function FutureHomePage() {
       .select('*')
       .eq('couple_space_id', spaceId)
       .order('created_at', { ascending: false }),
+    supabase
+      .from('future_home_projects')
+      .select('*')
+      .eq('couple_space_id', spaceId)
+      .order('updated_at', { ascending: false }),
+    supabase
+      .from('future_home_design_comments')
+      .select('*')
+      .eq('couple_space_id', spaceId)
+      .order('created_at', { ascending: true }),
+    supabase
+      .from('future_home_design_votes')
+      .select('*')
+      .eq('couple_space_id', spaceId),
   ]);
 
   const rawIdeas = (ideasData as FutureHomeIdea[]) ?? [];
@@ -79,7 +99,11 @@ export default async function FutureHomePage() {
       partner2Name={ctx.space.partner2_name}
       initialIdeas={hydratedIdeas}
       initialWishlist={(wishlistData as FutureHomeWishlistItem[]) ?? []}
+      initialDesigns={(designsData as FutureHomeDesignProject[]) ?? []}
+      initialDesignComments={(designCommentsData as FutureHomeDesignComment[]) ?? []}
+      initialDesignVotes={(designVotesData as FutureHomeDesignVote[]) ?? []}
       migrationPending={Boolean(ideasError)}
+      designerMigrationPending={Boolean(designsError)}
     />
   );
 }

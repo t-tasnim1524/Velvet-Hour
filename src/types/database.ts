@@ -630,6 +630,108 @@ export interface FutureHomeWishlistItem {
   updated_at: string;
 }
 
+export type DreamHomeRoomType =
+  | 'Living Room'
+  | 'Bedroom'
+  | 'Kitchen'
+  | 'Bathroom'
+  | 'Dining Room'
+  | 'Garden';
+
+export type DreamHomeStyleId =
+  | 'Modern Minimalist'
+  | 'Scandinavian'
+  | 'Luxury Contemporary'
+  | 'Cozy Cottage'
+  | 'Japandi'
+  | 'Classic European';
+
+export type DreamHomeWallpaper =
+  | 'smooth'
+  | 'linen'
+  | 'wainscoting'
+  | 'botanical'
+  | 'fluted-wood'
+  | 'herringbone';
+
+export type DreamHomeFloorMaterial =
+  | 'warm-oak'
+  | 'walnut-parquet'
+  | 'travertine-stone'
+  | 'terracotta-tile'
+  | 'charcoal-slate'
+  | 'garden-lawn'
+  | 'boucle-carpet';
+
+export interface DreamHomePlacedItem {
+  id: string;
+  catalogId: string;
+  label: string;
+  category: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rotation: number;
+  color: string;
+  zIndex?: number;
+}
+
+export interface DreamHomeRoom {
+  id: string;
+  name: string;
+  type: DreamHomeRoomType;
+  width: number;
+  height: number;
+  wallColor: string;
+  wallpaper: DreamHomeWallpaper;
+  floorMaterial: DreamHomeFloorMaterial;
+  floorColor: string;
+  lightingMood: 'daylight' | 'golden-hour' | 'candlelit';
+  floorX: number;
+  floorY: number;
+  items: DreamHomePlacedItem[];
+}
+
+export interface FutureHomeDesignProject {
+  id: string;
+  couple_space_id: string;
+  created_by: string;
+  title: string;
+  template_key: string;
+  style_key: DreamHomeStyleId;
+  is_active: boolean;
+  is_favorite: boolean;
+  rooms: DreamHomeRoom[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FutureHomeDesignComment {
+  id: string;
+  project_id: string;
+  couple_space_id: string;
+  room_id: string | null;
+  user_id: string;
+  body: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export type DreamHomeVoteTargetType = 'style' | 'room' | 'item' | 'material';
+
+export interface FutureHomeDesignVote {
+  id: string;
+  project_id: string;
+  couple_space_id: string;
+  target_type: DreamHomeVoteTargetType;
+  target_id: string;
+  user_id: string;
+  vote: 1 | -1;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface TimeCapsuleMetadata {
   id: string;
   couple_space_id: string;

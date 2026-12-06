@@ -9,12 +9,14 @@ import {
   ImagePlus,
   ListChecks,
   MessageCircle,
+  Paintbrush,
   Pencil,
   Plus,
   Send,
   Sparkles,
   Trash2,
 } from 'lucide-react';
+import { DreamHomeDesigner } from '@/components/future-home/DreamHomeDesigner';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { EmptyState } from '@/components/ui/States';
@@ -27,6 +29,9 @@ import {
   FUTURE_HOME_SECTIONS,
 } from '@/lib/validation';
 import type {
+  FutureHomeDesignComment,
+  FutureHomeDesignProject,
+  FutureHomeDesignVote,
   FutureHomeFavorite,
   FutureHomeIdea,
   FutureHomeIdeaComment,
@@ -46,7 +51,11 @@ interface FutureHomeClientProps {
   partner2Name: string;
   initialIdeas: FutureHomeIdea[];
   initialWishlist: FutureHomeWishlistItem[];
+  initialDesigns?: FutureHomeDesignProject[];
+  initialDesignComments?: FutureHomeDesignComment[];
+  initialDesignVotes?: FutureHomeDesignVote[];
   migrationPending?: boolean;
+  designerMigrationPending?: boolean;
 }
 
 function formatName(name: string): string {
@@ -63,7 +72,11 @@ export function FutureHomeClient({
   partner2Name,
   initialIdeas,
   initialWishlist,
+  initialDesigns = [],
+  initialDesignComments = [],
+  initialDesignVotes = [],
   migrationPending = false,
+  designerMigrationPending = false,
 }: FutureHomeClientProps) {
   const { toast } = useToast();
   const myName = formatName(
@@ -76,7 +89,18 @@ export function FutureHomeClient({
   const [ideas, setIdeas] = useState<FutureHomeIdea[]>(initialIdeas);
   const [wishlist, setWishlist] =
     useState<FutureHomeWishlistItem[]>(initialWishlist);
-  const [activeView, setActiveView] = useState<'rooms' | 'wishlist'>('rooms');
+  const [activeView, setActiveView] = useState<'studio' | 'rooms' | 'wishlist'>(
+    'studio'
+  );
+  const [studioStats, setStudioStats] = useState(() => {
+    const active = initialDesigns.find((d) => d.is_active) ?? initialDesigns[0];
+    return {
+      roomCount: active?.rooms?.length ?? 6,
+      furnitureCount:
+        active?.rooms?.reduce((sum, r) => sum + (r.items?.length ?? 0), 0) ?? 31,
+      savedVersionsCount: initialDesigns.length,
+    };
+  });
   const [sectionFilter, setSectionFilter] = useState<string>('all');
 
   // Add / Edit Idea Modal
@@ -677,14 +701,14 @@ export function FutureHomeClient({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span className="font-label text-label-md text-gold-accent uppercase tracking-widest">
-            Dream Sanctuary Planner
+            Collaborative Architectural Studio
           </span>
           <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-heading">
-            Our Future Home
+            Our Future Home Designer
           </h1>
           <p className="font-quote italic text-quote-md text-on-surface-variant">
-            Collect inspiration photos, room-by-room notes, and our shared home
-            wishlist for the home we&apos;ll live in together someday.
+            Design rooms in 2D together, choose finishes and styles, save home
+            versions, and keep all private inspiration photos and wishlist plans.
           </p>
         </div>
 
@@ -693,7 +717,7 @@ export function FutureHomeClient({
           icon={<Plus className="w-4 h-4" />}
           onClick={openNewIdeaModal}
         >
-          Add Home Idea
+          Add Inspiration Photo
         </Button>
       </div>
 
@@ -701,26 +725,26 @@ export function FutureHomeClient({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="rounded-xl bg-gradient-to-br from-[#EDE6DB] to-[#FAF7F2] border border-[#C9B7A6] p-4 shadow-sm">
           <span className="font-label text-[10px] uppercase tracking-widest text-[#5E3A28] block">
-            Home Ideas
+            Studio Blueprint
           </span>
           <span className="font-headline text-headline-md text-[#2E231D] tabular-nums">
-            {stats.totalIdeas}
+            {studioStats.roomCount} rooms · {studioStats.furnitureCount} pieces
           </span>
         </div>
         <div className="rounded-xl bg-surface-container border border-champagne/30 p-4">
           <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-muted block">
-            Private Photos
+            Inspiration &amp; Photos
           </span>
           <span className="font-headline text-headline-md text-heading tabular-nums">
-            {stats.photosCount}
+            {stats.totalIdeas} ({stats.photosCount} photos)
           </span>
         </div>
         <div className="rounded-xl bg-surface-container border border-champagne/30 p-4">
           <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-muted block">
-            Saved Favourites
+            Saved Versions &amp; Pins
           </span>
           <span className="font-headline text-headline-md text-rose-accent tabular-nums">
-            {stats.savedCount}
+            {studioStats.savedVersionsCount} plans · {stats.savedCount} pins
           </span>
         </div>
         <div className="rounded-xl bg-surface-container border border-champagne/30 p-4">
@@ -746,8 +770,35 @@ export function FutureHomeClient({
         </div>
       )}
 
-      {/* Main Mode Tabs: Room Boards vs Shared Wishlist */}
+      {designerMigrationPending && (
+        <div className="rounded-xl bg-[#EFE7DA] border border-[#C9B7A6] p-4 flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-[#7D3B32] shrink-0 mt-0.5" />
+          <p className="font-body text-body-sm text-[#2E231D]">
+            Run{' '}
+            <code className="font-mono text-xs">
+              supabase/migrations/0010_dream_home_designer.sql
+            </code>{' '}
+            in your Supabase SQL Editor to persist multi-version 2D Dream Home
+            designs, partner room votes, and collaborative comments across sessions.
+            You can design live in the studio right now!
+          </p>
+        </div>
+      )}
+
+      {/* Main Mode Tabs: 2D Dream Home Studio / Inspiration Board / Shared Wishlist */}
       <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveView('studio')}
+          className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-md border transition-colors ${
+            activeView === 'studio'
+              ? 'bg-[#5E3A28] text-[#FAF7F2] border-[#5E3A28] shadow-sm'
+              : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne'
+          }`}
+        >
+          <Paintbrush className="w-4 h-4" />
+          <span>2D Dream Home Designer</span>
+        </button>
         <button
           type="button"
           onClick={() => setActiveView('rooms')}
@@ -758,7 +809,7 @@ export function FutureHomeClient({
           }`}
         >
           <Home className="w-4 h-4" />
-          <span>Rooms &amp; Inspiration Board</span>
+          <span>Inspiration &amp; Photos ({ideas.length})</span>
         </button>
         <button
           type="button"
@@ -774,7 +825,19 @@ export function FutureHomeClient({
         </button>
       </div>
 
-      {activeView === 'rooms' ? (
+      {activeView === 'studio' ? (
+        <DreamHomeDesigner
+          spaceId={spaceId}
+          userId={userId}
+          myName={myName}
+          partnerName={partnerName}
+          initialProjects={initialDesigns}
+          initialComments={initialDesignComments}
+          initialVotes={initialDesignVotes}
+          designerMigrationPending={designerMigrationPending}
+          onStatsChange={setStudioStats}
+        />
+      ) : activeView === 'rooms' ? (
         <>
           {/* Room / Section Filters */}
           <div className="flex flex-wrap gap-2">
