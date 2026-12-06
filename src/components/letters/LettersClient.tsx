@@ -192,7 +192,7 @@ export function LettersClient({
           onClick={() => setCategoryFilter('all')}
           className={`rounded-full px-4 py-1.5 font-label text-label-md border transition-colors ${
             categoryFilter === 'all'
-              ? 'bg-[#663E99] text-[#FBF8FF] border-[#663E99] shadow-sm'
+              ? 'bg-[#5D2643] text-[#F8F2F6] border-[#5D2643] shadow-sm'
               : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne'
           }`}
         >
@@ -205,7 +205,7 @@ export function LettersClient({
             onClick={() => setCategoryFilter(cat)}
             className={`rounded-full px-4 py-1.5 font-label text-label-md border transition-colors ${
               categoryFilter === cat
-                ? 'bg-[#774CA8] text-[#FBF8FF] border-[#774CA8] shadow-sm'
+                ? 'bg-[#854663] text-[#F8F2F6] border-[#854663] shadow-sm'
                 : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-champagne/60'
             }`}
           >
@@ -245,13 +245,13 @@ export function LettersClient({
             return (
               <article
                 key={letter.id}
-                className="rounded-2xl bg-surface-container border border-outline-variant overflow-hidden shadow-[0_10px_30px_rgba(102,62,153,0.12)] flex flex-col justify-between transition-transform hover:-translate-y-0.5"
+                className="rounded-2xl bg-surface-container border border-outline-variant overflow-hidden shadow-[0_10px_28px_rgba(56,27,44,0.10)] flex flex-col justify-between transition-transform hover:-translate-y-0.5"
               >
-                {/* Dreamy Lavender Envelope Visual */}
+                {/* Muted Mauve & Dusty Pink Envelope Visual */}
                 <div
                   className="relative h-40 p-5 flex flex-col items-center justify-center border-b border-outline-variant/80 overflow-hidden"
                   style={{
-                    background: `linear-gradient(135deg, ${letter.envelope_color === '#4A080C' ? '#D6C3F0' : letter.envelope_color} 0%, #EDE2FA 100%)`,
+                    background: `linear-gradient(135deg, ${letter.envelope_color === '#4A080C' ? '#D6BCCB' : letter.envelope_color} 0%, #EDE0E8 100%)`,
                   }}
                 >
                   <svg
@@ -260,9 +260,9 @@ export function LettersClient({
                     aria-hidden="true"
                     className="absolute top-0 left-0 w-full h-14 opacity-45 pointer-events-none"
                   >
-                    <polygon points="0,0 200,0 100,56" fill="#FAF7FE" />
+                    <polygon points="0,0 200,0 100,56" fill="#F8F2F6" />
                   </svg>
-                  <div className="relative z-10 w-12 h-12 rounded-full bg-[#FBF8FF] border-2 border-[#8D65C2] shadow-md flex items-center justify-center text-[#663E99]">
+                  <div className="relative z-10 w-12 h-12 rounded-full bg-[#F8F2F6] border-2 border-[#854663] shadow-md flex items-center justify-center text-[#5D2643]">
                     {isDateLocked ? (
                       <Lock className="w-5 h-5" />
                     ) : (
@@ -271,7 +271,7 @@ export function LettersClient({
                       />
                     )}
                   </div>
-                  <span className="relative z-10 mt-2 rounded-full bg-white/75 px-3 py-0.5 font-label text-[10px] uppercase tracking-widest text-[#371F5C]">
+                  <span className="relative z-10 mt-2 rounded-full bg-[#F8F2F6]/85 px-3 py-0.5 font-label text-[10px] uppercase tracking-widest text-[#381B2C]">
                     {isDateLocked
                       ? 'Date Locked'
                       : letter.is_opened

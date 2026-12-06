@@ -395,23 +395,23 @@ export function LiveMomentsClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Cinematic Dark Viewfinder Header */}
-      <header className="relative rounded-2xl bg-gradient-to-br from-[#161B24] via-[#1C2230] to-[#10131A] border border-[#384154] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col lg:flex-row lg:items-end justify-between gap-6 overflow-hidden">
+      {/* Dark Espresso & Oxblood Gallery Viewfinder Header */}
+      <header className="relative rounded-2xl bg-gradient-to-br from-[#221310] via-[#2E1915] to-[#160C0A] border border-[#593029] p-6 sm:p-8 shadow-[0_20px_50px_rgba(14,7,5,0.6)] flex flex-col lg:flex-row lg:items-end justify-between gap-6 overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#E0A95B]/60 rounded-tl-sm"
+          className="pointer-events-none absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#D9BA8C]/60 rounded-tl-sm"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-[#E0A95B]/60 rounded-tr-sm"
+          className="pointer-events-none absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-[#D9BA8C]/60 rounded-tr-sm"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-[#E0A95B]/60 rounded-bl-sm"
+          className="pointer-events-none absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-[#D9BA8C]/60 rounded-bl-sm"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-[#E0A95B]/60 rounded-br-sm"
+          className="pointer-events-none absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-[#D9BA8C]/60 rounded-br-sm"
         />
         <div className="flex flex-col gap-2 max-w-2xl">
           <span className="font-label text-label-sm uppercase tracking-[0.2em] text-champagne flex items-center gap-2">

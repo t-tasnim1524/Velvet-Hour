@@ -222,10 +222,10 @@ export function InteractiveJourneyMap({
   }, []);
 
   return (
-    <div className="relative w-full h-[420px] sm:h-[480px] rounded-xl overflow-hidden border border-[#C9511B]/35 shadow-xl shadow-[#C9511B]/10 bg-[#FFE7D4]">
+    <div className="relative w-full h-[420px] sm:h-[480px] rounded-xl overflow-hidden border border-[#C28C6E] shadow-xl shadow-[#3D1E14]/10 bg-[#E9D6C7]">
       <div ref={containerRef} className="w-full h-full z-0" />
-      <div className="pointer-events-none absolute top-3 right-3 z-10 rounded-full bg-[#FFF8F2]/95 border border-[#C9511B]/30 px-3 py-1 backdrop-blur-md shadow-sm">
-        <span className="font-label text-label-sm text-[#451707]">
+      <div className="pointer-events-none absolute top-3 right-3 z-10 rounded-full bg-[#FAF2EC]/95 border border-[#C28C6E] px-3 py-1 backdrop-blur-md shadow-sm">
+        <span className="font-label text-label-sm text-[#471C12]">
           Click anywhere on the map to pin a place
         </span>
       </div>

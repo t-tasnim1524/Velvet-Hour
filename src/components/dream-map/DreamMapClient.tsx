@@ -227,17 +227,17 @@ export function DreamMapClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Sky Blue Horizon Header */}
-      <header className="rounded-2xl bg-gradient-to-br from-[#FAFDFF] via-[#DCEFFD] to-[#C6E4FC] border border-[#8AC1EB] p-6 sm:p-8 shadow-[0_14px_40px_rgba(23,100,170,0.12)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      {/* Dusty Terracotta & Sand Beige Header */}
+      <header className="rounded-2xl bg-gradient-to-br from-[#FAF3EC] via-[#EDE0D3] to-[#E3CEBA] border border-[#C4977E] p-6 sm:p-8 shadow-[0_14px_38px_rgba(59,33,24,0.10)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="flex flex-col gap-2 max-w-2xl">
-          <span className="font-label text-label-sm uppercase tracking-[0.2em] text-[#1764AA] flex items-center gap-2">
+          <span className="font-label text-label-sm uppercase tracking-[0.2em] text-[#964532] flex items-center gap-2">
             <Globe2 className="w-3.5 h-3.5" />
             Our Shared Horizons
           </span>
-          <h1 className="font-display text-display-md sm:text-display-lg text-[#0D2540] leading-tight">
+          <h1 className="font-display text-display-md sm:text-display-lg text-[#421C16] leading-tight">
             Dream Travel Map
           </h1>
-          <p className="font-quote italic text-quote-md text-[#2F5278]">
+          <p className="font-quote italic text-quote-md text-[#6B4538]">
             Cities we dream of wandering together, side by side with the places
             our footsteps already touched.
           </p>
@@ -312,7 +312,7 @@ export function DreamMapClient({
                     className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-label text-label-sm border ${
                       selectedDestination.is_visited
                         ? 'bg-success/15 border-success/45 text-success'
-                        : 'bg-[#1764AA] border-[#1764AA] text-white'
+                        : 'bg-[#75252D] border-[#75252D] text-[#FAF3EC]'
                     }`}
                   >
                     {selectedDestination.is_visited ? (
@@ -467,8 +467,8 @@ export function DreamMapClient({
               className="relative rounded-xl bg-surface-container border border-champagne/35 p-5 cursor-pointer hover:border-champagne transition-colors"
             >
               <span
-                className={`absolute -left-[33px] top-6 w-4 h-4 rounded-full border-2 border-[#1764AA] ${
-                  dest.is_visited ? 'bg-[#1D8A5A] border-[#1D8A5A]' : 'bg-white'
+                className={`absolute -left-[33px] top-6 w-4 h-4 rounded-full border-2 border-[#75252D] ${
+                  dest.is_visited ? 'bg-[#536446] border-[#536446]' : 'bg-[#FAF3EC]'
                 }`}
               />
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
@@ -521,7 +521,7 @@ export function DreamMapClient({
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-label text-[11px] border ${
                         dest.is_visited
                           ? 'bg-success/15 border-success/45 text-success'
-                          : 'bg-[#E5F2FC] border-[#1764AA]/30 text-[#1764AA]'
+                          : 'bg-[#EDE0D3] border-[#A6523E]/40 text-[#75252D]'
                       }`}
                     >
                       {dest.is_visited ? 'Visited Together' : 'Dream List'}

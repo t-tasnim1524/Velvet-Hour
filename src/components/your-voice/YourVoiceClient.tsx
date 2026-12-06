@@ -172,20 +172,20 @@ export function YourVoiceClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Deep Plum Acoustic Studio Header */}
-      <header className="rounded-2xl bg-gradient-to-br from-[#2B123A] via-[#341646] to-[#1D0B28] border border-[#8E5AB5]/55 p-6 sm:p-8 shadow-[0_18px_50px_rgba(14,5,22,0.65)] relative overflow-hidden">
+      {/* Deep Wine Acoustic Salon Header */}
+      <header className="rounded-2xl bg-gradient-to-br from-[#330F1D] via-[#401425] to-[#210812] border border-[#DDA08E]/45 p-6 sm:p-8 shadow-[0_18px_50px_rgba(16,4,9,0.6)] relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#B266FF]/20 blur-3xl"
+          className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#8C3252]/30 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden sm:flex items-end gap-1.5 absolute bottom-5 right-8 h-14 opacity-35"
+          className="pointer-events-none hidden sm:flex items-end gap-1.5 absolute bottom-5 right-8 h-14 opacity-40"
         >
           {[0.45, 0.85, 0.6, 1, 0.5, 0.9, 0.7, 0.4, 0.8, 0.55].map((h, i) => (
             <span
               key={i}
-              className="vh-eq-bar w-1.5 rounded-full bg-gradient-to-t from-[#B266FF] to-[#E5B98A]"
+              className="vh-eq-bar w-1.5 rounded-full bg-gradient-to-t from-[#8C3252] to-[#DDA08E]"
               style={{
                 height: `${Math.round(h * 100)}%`,
                 animationDelay: `${i * 0.14}s`,
