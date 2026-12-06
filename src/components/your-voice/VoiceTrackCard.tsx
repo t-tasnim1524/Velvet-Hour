@@ -217,14 +217,18 @@ export function VoiceTrackCard({
   return (
     <article
       id={`voice-recording-${recording.id}`}
-      className={`rounded-xl bg-surface-container/92 border p-5 sm:p-6 shadow-xl shadow-dark-wine/40 transition-colors ${
+      className={`rounded-2xl bg-gradient-to-br from-[#4B0C12]/94 via-[#37070C]/95 to-[#220407]/96 border ring-1 ring-inset ring-[#D8B178]/20 p-5 sm:p-6 shadow-[0_20px_52px_rgba(14,3,5,0.72)] transition-all duration-200 relative overflow-hidden ${
         highlighted
-          ? 'border-champagne ring-2 ring-champagne/75'
+          ? 'border-[#E8CA98] ring-2 ring-[#D8B178]/70'
           : isPlaying
-          ? 'border-champagne/65'
-          : 'border-champagne/30 hover:border-champagne/50'
+          ? 'border-[#D8B178]/85 shadow-[0_22px_56px_rgba(18,4,6,0.82),0_0_28px_rgba(216,177,120,0.16)]'
+          : 'border-[#D8B178]/45 hover:border-[#D8B178]/75'
       }`}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#A81D24]/20 blur-2xl"
+      />
       <audio
         ref={audioRef}
         src={audioUrl || undefined}
@@ -256,24 +260,33 @@ export function VoiceTrackCard({
         onError={() => void handleAudioElementError()}
       />
 
+      {/* Ornamental Now Playing Top Divider */}
+      <div className="relative flex items-center justify-center gap-3 mb-4 text-[#E8CA98]/90">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D8B178]/45 to-[#D8B178]/75" />
+        <span className="font-label text-[10px] uppercase tracking-[0.28em]">
+          {isPlaying ? 'Now Playing' : 'Voice Note'}
+        </span>
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#D8B178]/45 to-[#D8B178]/75" />
+      </div>
+
       {/* Top Meta Row */}
-      <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-        <div className="flex flex-col gap-1 min-w-0">
+      <div className="relative flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div className="flex flex-col gap-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-label-sm font-label">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#741353] border border-[#E9409B]/55 px-2.5 py-0.5 text-[#EAFBFB]">
-              <Heart className="w-3 h-3 fill-[#E9409B]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5B1018]/90 border border-[#D8B178]/45 px-2.5 py-0.5 text-[#F7ECE6]">
+              <Heart className="w-3 h-3 fill-[#D89195] text-[#D89195]" />
               {uploaderName}
             </span>
             {formattedDate && (
-              <span className="text-on-surface-muted">{formattedDate}</span>
+              <span className="text-[#C9A39D]">{formattedDate}</span>
             )}
             {highlighted && (
-              <span className="rounded-full bg-champagne/20 border border-champagne/55 px-2.5 py-0.5 text-champagne">
+              <span className="rounded-full bg-[#D8B178]/20 border border-[#D8B178]/60 px-2.5 py-0.5 text-[#E8CA98]">
                 New Note
               </span>
             )}
           </div>
-          <h2 className="font-headline text-headline-md sm:text-headline-lg text-heading break-words">
+          <h2 className="font-headline text-headline-md sm:text-headline-lg text-[#FAF1EC] break-words">
             {recording.title}
           </h2>
         </div>
@@ -307,7 +320,7 @@ export function VoiceTrackCard({
                 type="button"
                 aria-label={`Delete ${recording.title}`}
                 onClick={() => setConfirmDelete(true)}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant/60 text-on-surface-muted hover:text-error hover:border-error/50 hover:bg-error/10 transition-colors touch-manipulation"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#D8B178]/35 text-[#C9A39D] hover:text-[#F28B8C] hover:border-[#F28B8C]/55 hover:bg-[#F28B8C]/10 transition-colors touch-manipulation"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -318,21 +331,21 @@ export function VoiceTrackCard({
 
       {/* Optional personal message */}
       {recording.message && (
-        <blockquote className="mb-4 rounded-lg bg-surface-container-low/80 border-l-2 border-champagne/65 px-4 py-2.5 font-quote italic text-quote-md text-warm-cream/95 whitespace-pre-wrap">
+        <blockquote className="relative mb-4 rounded-lg bg-[#270609]/85 border-l-2 border-[#D8B178]/70 px-4 py-2.5 font-quote italic text-quote-md text-[#EDD6CA] whitespace-pre-wrap">
           “{recording.message}”
         </blockquote>
       )}
 
-      {/* Custom Underwater Lotus Studio Audio Player */}
+      {/* Custom Crimson Velvet & Brushed Gold Audio Player */}
       <div
-        className={`rounded-xl bg-[#023A42] border p-3.5 sm:p-4 flex flex-col gap-3 transition-shadow duration-300 ${
+        className={`relative rounded-xl bg-gradient-to-b from-[#2E060A]/94 to-[#1B0406]/96 border p-3.5 sm:p-4 flex flex-col gap-3 transition-shadow duration-300 ${
           isPlaying
-            ? 'border-[#1CB6BB]/80 shadow-[0_0_28px_rgba(28,182,187,0.3)]'
-            : 'border-[#0E8594]/65'
+            ? 'border-[#D8B178]/85 shadow-[0_0_28px_rgba(216,177,120,0.22)]'
+            : 'border-[#D8B178]/40'
         }`}
       >
         <div className="flex items-center gap-3.5 sm:gap-4">
-          {/* Play / Pause Button (minimum 48x48 touch target) */}
+          {/* Play / Pause Gold Disc Button (minimum 48x48 touch target) */}
           <button
             type="button"
             aria-label={
@@ -341,7 +354,7 @@ export function VoiceTrackCard({
                 : `Play ${recording.title}`
             }
             onClick={() => void togglePlayPause()}
-            className="shrink-0 w-12 h-12 rounded-full bg-primary text-on-primary border border-soft-ivory shadow-md shadow-dark-wine/60 flex items-center justify-center hover:bg-warm-cream active:scale-95 transition-[transform,background-color] duration-100 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            className="shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-[#F1D5A2] via-[#D8B178] to-[#AC7F44] text-[#270508] border border-[#F6E4BE]/75 shadow-[0_0_24px_rgba(216,177,120,0.34)] flex items-center justify-center hover:brightness-105 active:scale-95 transition-[transform,filter] duration-100 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CA98]"
           >
             {isBuffering ? (
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -385,8 +398,8 @@ export function VoiceTrackCard({
                     aria-hidden="true"
                     className={`flex-1 rounded-full transition-[background-color,height] duration-150 ${
                       isPlayed
-                        ? 'bg-champagne'
-                        : 'bg-dusty-rose/30 hover:bg-dusty-rose/55'
+                        ? 'bg-gradient-to-t from-[#B8884B] via-[#D8B178] to-[#F3DCB0]'
+                        : 'bg-[#D89195]/28 hover:bg-[#D89195]/55'
                     }`}
                     style={{ height: `${heightPct}%` }}
                   />
@@ -396,7 +409,7 @@ export function VoiceTrackCard({
 
             {/* Accessible hairline scrubber + timestamps */}
             <div className="flex items-center gap-2.5">
-              <span className="font-label text-[11px] tabular-nums text-champagne shrink-0">
+              <span className="font-label text-[11px] tabular-nums text-[#E8CA98] shrink-0">
                 {formatAudioTime(currentTime)}
               </span>
               <input
@@ -408,9 +421,9 @@ export function VoiceTrackCard({
                 disabled={effectiveDuration <= 0}
                 value={effectiveDuration > 0 ? currentTime : 0}
                 onChange={(e) => seekToTime(Number(e.target.value))}
-                className="flex-1 min-w-0 h-1.5 accent-champagne cursor-pointer disabled:opacity-40"
+                className="flex-1 min-w-0 h-1.5 accent-[#D8B178] cursor-pointer disabled:opacity-40"
               />
-              <span className="font-label text-[11px] tabular-nums text-on-surface-muted shrink-0">
+              <span className="font-label text-[11px] tabular-nums text-[#C9A39D] shrink-0">
                 {effectiveDuration > 0
                   ? formatAudioTime(effectiveDuration)
                   : '--:--'}
@@ -420,13 +433,13 @@ export function VoiceTrackCard({
         </div>
 
         {/* Speed & Volume Secondary Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-champagne/15">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#D8B178]/20">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={cyclePlaybackSpeed}
               aria-label={`Playback speed ${playbackRate}x`}
-              className="rounded-full bg-surface-container border border-champagne/35 px-3 py-1 font-label text-label-sm text-champagne hover:border-champagne hover:text-heading transition-colors touch-manipulation"
+              className="rounded-full bg-[#3A080D]/90 border border-[#D8B178]/40 px-3 py-1 font-label text-label-sm text-[#E8CA98] hover:border-[#E8CA98] hover:text-[#FAF1EC] transition-colors touch-manipulation"
             >
               {playbackRate}x Speed
             </button>
@@ -437,7 +450,7 @@ export function VoiceTrackCard({
               type="button"
               aria-label={muted ? 'Unmute audio' : 'Mute audio'}
               onClick={() => setMuted((prev) => !prev)}
-              className="inline-flex items-center justify-center w-8 h-8 rounded-full text-champagne hover:bg-surface-container-high/70 transition-colors touch-manipulation"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full text-[#E8CA98] hover:bg-[#4E0D14]/80 transition-colors touch-manipulation"
             >
               {muted || volume === 0 ? (
                 <VolumeX className="w-4 h-4" />
@@ -457,7 +470,7 @@ export function VoiceTrackCard({
                 setVolume(next);
                 if (next > 0 && muted) setMuted(false);
               }}
-              className="w-20 sm:w-24 h-1.5 accent-champagne cursor-pointer"
+              className="w-20 sm:w-24 h-1.5 accent-[#D8B178] cursor-pointer"
             />
           </div>
         </div>
@@ -465,7 +478,7 @@ export function VoiceTrackCard({
         {audioError && (
           <p
             role="alert"
-            className="font-body text-body-sm text-dusty-rose pt-1"
+            className="font-body text-body-sm text-[#F28B8C] pt-1"
           >
             {audioError}
           </p>

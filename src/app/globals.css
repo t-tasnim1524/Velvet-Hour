@@ -668,63 +668,71 @@
   background-size: 280px 280px, 340px 340px, 380px 380px, 300px 300px, 100% 100%, 100% 100%;
 }
 
-/* 7. YOUR VOICE — Image 6: Underwater Lotus (#024F5B, #1CB6BB, #741353, #E9409B, #8B920A, #A0E5E5) */
+/* 7. YOUR VOICE — Crimson Oil Floral & Antique Gold "Now Playing" Studio */
 .vh-stage[data-section='your-voice'] {
   color-scheme: dark;
-  --vh-surface: #02414B;
-  --vh-surface-rgb: 2 65 75;
-  --vh-surface-container-low: #024F5B;
-  --vh-surface-container-low-rgb: 2 79 91;
-  --vh-surface-container: #046270;
-  --vh-surface-container-rgb: 4 98 112;
-  --vh-surface-container-high: #077A8C;
-  --vh-surface-container-high-rgb: 7 122 140;
-  --vh-on-surface: #EAFBFB;
-  --vh-on-surface-rgb: 234 251 251;
-  --vh-on-surface-variant: #A0E5E5;
-  --vh-on-surface-variant-rgb: 160 229 229;
-  --vh-on-surface-muted: #7CD0D4;
-  --vh-on-surface-muted-rgb: 124 208 212;
-  --vh-heading: #FFFFFF;
-  --vh-heading-rgb: 255 255 255;
-  --vh-champagne: #A0E5E5;
-  --vh-champagne-rgb: 160 229 229;
-  --vh-champagne-text: #A0E5E5;
-  --vh-champagne-text-rgb: 160 229 229;
-  --vh-sage-text: #C5CE38;
-  --vh-sage-text-rgb: 197 206 56;
-  --vh-rose-text: #F075B8;
-  --vh-rose-text-rgb: 240 117 184;
-  --vh-primary: #E9409B;
-  --vh-primary-rgb: 233 64 155;
-  --vh-on-primary: #FFFFFF;
-  --vh-on-primary-rgb: 255 255 255;
-  --vh-outline: #1CB6BB;
-  --vh-outline-rgb: 28 182 187;
-  --vh-outline-variant: #0E8594;
-  --vh-outline-variant-rgb: 14 133 148;
-  --vh-input-bg: #023A42;
-  --vh-input-bg-rgb: 2 58 66;
-  --vh-input-text: #EAFBFB;
-  --vh-input-text-rgb: 234 251 251;
-  --vh-input-placeholder: #7CD0D4;
-  --vh-error: #FF8FA3;
-  --vh-error-rgb: 255 143 163;
-  --vh-success: #A0E5E5;
-  --vh-success-rgb: 160 229 229;
-  --vh-dark-wine: #01343D;
-  --vh-dark-wine-rgb: 1 52 61;
-  --vh-warm-ivory: #EAFBFB;
-  --vh-warm-ivory-rgb: 234 251 251;
-  --vh-soft-ivory: #FFFFFF;
-  --vh-soft-ivory-rgb: 255 255 255;
-  --vh-warm-cream: #A0E5E5;
-  --vh-warm-cream-rgb: 160 229 229;
-  background-color: #02414B;
+  --vh-surface: #14100D;
+  --vh-surface-rgb: 20 16 13;
+  --vh-surface-container-low: #270609;
+  --vh-surface-container-low-rgb: 39 6 9;
+  --vh-surface-container: #3D0A0F;
+  --vh-surface-container-rgb: 61 10 15;
+  --vh-surface-container-high: #541017;
+  --vh-surface-container-high-rgb: 84 16 23;
+  --vh-on-surface: #F7ECE6;
+  --vh-on-surface-rgb: 247 236 230;
+  --vh-on-surface-variant: #E7C7C3;
+  --vh-on-surface-variant-rgb: 231 199 195;
+  --vh-on-surface-muted: #C29A94;
+  --vh-on-surface-muted-rgb: 194 154 148;
+  --vh-heading: #FAF1EC;
+  --vh-heading-rgb: 250 241 236;
+  --vh-champagne: #D8B178;
+  --vh-champagne-rgb: 216 177 120;
+  --vh-champagne-text: #E8CA98;
+  --vh-champagne-text-rgb: 232 202 152;
+  --vh-sage-text: #9BA87C;
+  --vh-sage-text-rgb: 155 168 124;
+  --vh-rose-text: #DF9499;
+  --vh-rose-text-rgb: 223 148 153;
+  --vh-primary: #D8B178;
+  --vh-primary-rgb: 216 177 120;
+  --vh-on-primary: #290509;
+  --vh-on-primary-rgb: 41 5 9;
+  --vh-outline: #D8B178;
+  --vh-outline-rgb: 216 177 120;
+  --vh-outline-variant: #7C4E3C;
+  --vh-outline-variant-rgb: 124 78 60;
+  --vh-input-bg: #220608;
+  --vh-input-bg-rgb: 34 6 8;
+  --vh-input-text: #F7ECE6;
+  --vh-input-text-rgb: 247 236 230;
+  --vh-input-placeholder: #AD847E;
+  --vh-error: #F28B8C;
+  --vh-error-rgb: 242 139 140;
+  --vh-success: #A6B884;
+  --vh-success-rgb: 166 184 132;
+  --vh-dark-wine: #1B0407;
+  --vh-dark-wine-rgb: 27 4 7;
+  --vh-deep-burgundy: #30060B;
+  --vh-deep-burgundy-rgb: 48 6 11;
+  --vh-dusty-rose: #D89195;
+  --vh-dusty-rose-rgb: 216 145 149;
+  --vh-warm-ivory: #F7ECE6;
+  --vh-warm-ivory-rgb: 247 236 230;
+  --vh-soft-ivory: #FAF1EC;
+  --vh-soft-ivory-rgb: 250 241 236;
+  --vh-warm-cream: #EDD6CA;
+  --vh-warm-cream-rgb: 237 214 202;
+  background-color: #14100D;
   background-image:
-    radial-gradient(ellipse at 82% 16%, rgba(233, 64, 155, 0.24), transparent 48%),
-    radial-gradient(ellipse at 16% 84%, rgba(28, 182, 187, 0.28), transparent 52%),
-    radial-gradient(ellipse at 50% 45%, rgba(139, 146, 10, 0.14), transparent 58%);
+    radial-gradient(ellipse at 50% 42%, rgba(42, 7, 11, 0.72) 0%, rgba(20, 14, 12, 0.84) 68%, rgba(15, 11, 9, 0.92) 100%),
+    radial-gradient(ellipse at 16% 18%, rgba(162, 26, 34, 0.24), transparent 46%),
+    radial-gradient(ellipse at 86% 78%, rgba(216, 145, 149, 0.14), transparent 48%),
+    url('/images/voice-floral-impasto.jpg');
+  background-size: cover, cover, cover, cover;
+  background-position: center, center, center, center;
+  background-attachment: scroll, scroll, scroll, fixed;
 }
 
 /* 8. OUR SHARED CALENDAR — Image 7: Flamingo Sunset Lagoon */

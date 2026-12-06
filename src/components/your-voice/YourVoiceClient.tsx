@@ -172,20 +172,24 @@ export function YourVoiceClient({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Underwater Lotus Studio Header */}
-      <header className="rounded-2xl bg-gradient-to-br from-[#024F5B] via-[#046270] to-[#01343D] border border-[#1CB6BB]/55 p-6 sm:p-8 shadow-[0_18px_50px_rgba(1,36,42,0.65)] relative overflow-hidden">
+      {/* Crimson Floral Oil & Antique Gold Studio Header */}
+      <header className="rounded-2xl bg-gradient-to-br from-[#4E0D14]/94 via-[#39080D]/95 to-[#220508]/96 border border-[#D8B178]/55 ring-1 ring-inset ring-[#D8B178]/20 p-6 sm:p-8 shadow-[0_22px_60px_rgba(14,3,5,0.72)] relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#E9409B]/28 blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full bg-[#B21F28]/24 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden sm:flex items-end gap-1.5 absolute bottom-5 right-8 h-14 opacity-45"
+          className="pointer-events-none -bottom-24 -left-20 w-72 h-72 rounded-full bg-[#D89195]/14 blur-3xl absolute"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden sm:flex items-end gap-1.5 absolute bottom-6 right-8 h-14 opacity-60"
         >
           {[0.45, 0.85, 0.6, 1, 0.5, 0.9, 0.7, 0.4, 0.8, 0.55].map((h, i) => (
             <span
               key={i}
-              className="vh-eq-bar w-1.5 rounded-full bg-gradient-to-t from-[#E9409B] to-[#A0E5E5]"
+              className="vh-eq-bar w-1.5 rounded-full bg-gradient-to-t from-[#8F1920] via-[#D89195] to-[#E8CA98]"
               style={{
                 height: `${Math.round(h * 100)}%`,
                 animationDelay: `${i * 0.14}s`,
@@ -193,19 +197,26 @@ export function YourVoiceClient({
             />
           ))}
         </div>
+
+        {/* Ornamental Filigree Header Strip */}
+        <div className="relative flex items-center gap-3 mb-4 text-[#E8CA98]">
+          <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[#D8B178]/70" />
+          <span className="font-label text-[11px] uppercase tracking-[0.26em] flex items-center gap-2">
+            <Mic className="w-3.5 h-3.5 text-[#D8B178]" />
+            Now Playing · Your Voice Vault
+          </span>
+          <span className="h-px flex-1 bg-gradient-to-r from-[#D8B178]/55 via-[#D8B178]/20 to-transparent" />
+        </div>
+
         <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="flex flex-col gap-3 max-w-2xl">
-            <span className="font-label text-label-sm uppercase tracking-[0.2em] text-champagne flex items-center gap-2">
-              <Mic className="w-3.5 h-3.5" />
-              Your Voice · Private Audio Vault
-            </span>
-            <h1 className="font-display text-display-md sm:text-display-lg text-heading leading-tight">
+            <h1 className="font-display text-display-md sm:text-display-lg text-[#FAF1EC] leading-tight">
               A Little Piece of My Voice
             </h1>
-            <p className="font-quote italic text-quote-md text-warm-cream">
+            <p className="font-quote italic text-quote-md text-[#E8CA98]">
               Songs, melodies, and little moments recorded just for you.
             </p>
-            <p className="font-body text-body-md text-on-surface-variant">
+            <p className="font-body text-body-md text-[#E7C7C3]">
               “Sometimes, I want to send you a song. Sometimes, I just want you
               to hear my voice.”
             </p>
@@ -218,10 +229,11 @@ export function YourVoiceClient({
               variant="primary"
               onClick={() => setUploadModalOpen(true)}
               icon={<Upload className="w-4 h-4" />}
+              className="bg-gradient-to-br from-[#F1D5A2] via-[#D8B178] to-[#B08347] text-[#270508] border-[#F6E4BE]/70 shadow-[0_10px_28px_rgba(18,4,6,0.55)]"
             >
               Upload Recording
             </Button>
-            <span className="font-label text-label-sm text-champagne/85">
+            <span className="font-label text-label-sm text-[#E8CA98]/90 tracking-wide">
               {recordingCountLabel}
             </span>
           </div>
